@@ -1,0 +1,1086 @@
+{
+  "stage": "completed_one_ablation_fold",
+  "signature": {
+    "protocol_sha256": "04c88b8a3b7d84a6b2214a0b7c9a3585cbb41a6a41a4a065a16bbd3b753fbbff",
+    "ablation_plan_sha256": "a402799d1a35192a850f1dea1be77e25f7c6f598f3aa49bdffcfb327ed8d19e3",
+    "selection_report_sha256": "c7c9fa0aef8e6135a849213589c4d4b838569e49c6f7fc644ed6bc8da0aaed76",
+    "code_sha256": "e29abd4f2692b178d9de90d0c77d56ab0f62a1ce91b3104c14c1ef1fe4031d39",
+    "baseline_signature": {
+      "protocol_sha256": "04c88b8a3b7d84a6b2214a0b7c9a3585cbb41a6a41a4a065a16bbd3b753fbbff",
+      "experiment_code_sha256": "47137ca2649b464be2113944ef5ac10c530fe8800d288b26b522dec4d4a78337",
+      "fold": {
+        "id": "2022Q1",
+        "fit_end": "20211231",
+        "development_start": "20220101",
+        "development_end": "20220331",
+        "observed_type4_positives": 18,
+        "observed_type7_positives": 23
+      },
+      "configuration": 2,
+      "parameters": {
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 40,
+        "l2_regularization": 10.0,
+        "random_state": 42,
+        "early_stopping": false,
+        "class_weight": null
+      },
+      "population": {
+        "fit_rows": 400340,
+        "development_rows": 385429,
+        "fit_sample_rate": 1.0,
+        "fit_positive_types": {
+          "1.0": 98,
+          "2.0": 398,
+          "3.0": 188,
+          "5.0": 16
+        },
+        "development_positive_types": {
+          "1.0": 195,
+          "2.0": 529,
+          "3.0": 253,
+          "4.0": 18,
+          "5.0": 16,
+          "7.0": 23
+        },
+        "unseen_positive_types": [
+          "4.0",
+          "7.0"
+        ],
+        "category_vocabulary_from_fit_only": {
+          "2": [
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ],
+          "3": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0
+          ]
+        },
+        "raw_category_mappings": {
+          "자금구분": {
+            "0": 0,
+            "3": 1,
+            "4": 2,
+            "1": 3
+          },
+          "매체구분": {
+            "4": 0,
+            "7": 1,
+            "2": 2,
+            "6": 3,
+            "5": 4,
+            "3": 5,
+            "1": 6
+          }
+        },
+        "fit_unknown_categories": {
+          "fund_code": 0,
+          "channel_code": 0
+        },
+        "development_unknown_categories": {
+          "fund_code": 0,
+          "channel_code": 0
+        },
+        "verified_rows": 785769,
+        "ordered_source_identity_sha256": "f6d4021377dd95b7de0095708abb0b0a7c24b3de88f5e99304faaf6c3621faee"
+      },
+      "cache_provenance": {
+        "source_manifest": [
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+            "bytes": 5587928,
+            "sha256": "b45bc854d7cac9920594743aa0d38b84096e327e10b67d07e7d098b34e25f7d3"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+            "bytes": 18656936,
+            "sha256": "f03d6eee1ddbe78e87a4e35be0aa6d5ba51587d4184a6be8b3ae64310590d4db"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+            "bytes": 23336151,
+            "sha256": "30613b69f3287928543e86548d74619425629860c5c23240d7662ca45e088f43"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+            "bytes": 17492982,
+            "sha256": "fe0953e37103951fe866cc36db3801b191e34e781c3e7c437e700cd87c9eac10"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+            "bytes": 19924525,
+            "sha256": "d5fbb12c006504fa11e4e47a93b46531a1d19839ec2c8410e7ee3768604049ff"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+            "bytes": 17734519,
+            "sha256": "2df2b335faed8e37d74be91b4f0c4d3f2639ebdbb7cedb15aff897acea937457"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+            "bytes": 18706719,
+            "sha256": "fad53a94c8042c7c42c967c193b0dfad917350eef700d5f58284fe98dd0508ac"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+            "bytes": 20340346,
+            "sha256": "da804da5e0c290ce8fd03ea47784135e03898764f2b1ba6908ed12327fbeb552"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+            "bytes": 20529520,
+            "sha256": "811b561c86888dda0c5fab286678a5d93c473f916853893d430be92dfb9e0b04"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+            "bytes": 19564085,
+            "sha256": "b59d2cfd4c683bc3d1203341f22265a14c237ca8abdefa6b92d79cc0f3cca7fb"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+            "bytes": 22459446,
+            "sha256": "600cba06b5109bd8caa57517ed12fa39f0aa685e142c281bc89cbad7fd550560"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+            "bytes": 24286322,
+            "sha256": "88623e3209e5ee11b9d61c92570c92f330dd928673dca324f280b5df0877297c"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+            "bytes": 22089376,
+            "sha256": "ac2cee99844f19cc816793c77041d9131db5ca568d218624c836dd8172f449f6"
+          },
+          {
+            "split": "training",
+            "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+            "bytes": 17891603,
+            "sha256": "6360d8b96f73d49181e02e4714d9943aee688a5d8eef0ecd03077ca589a3df1a"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+            "bytes": 702990,
+            "sha256": "016e00aee8b9d1862c0185dd6000be4685471f19d94d5ea4d796ada64ad27439"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+            "bytes": 2302783,
+            "sha256": "9d37b56a32f4a4e0eac435acba42079331e7be06977ecf8c9cc69539a0805610"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+            "bytes": 2920859,
+            "sha256": "4827eb2cc8a637c7dbe190e008c64b3c5e78b8ebac82588fc49b9c2d9abd56a8"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+            "bytes": 2189505,
+            "sha256": "89b095c391e0c39f3cb76721154dfc26c3e182a8a84b8a84e645a8345dfa6161"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+            "bytes": 2464749,
+            "sha256": "c5ea4e8377da5a152473b8f35a3b487a1f68cec5bc58e782e651ae5655160a4f"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+            "bytes": 2220793,
+            "sha256": "d04d50d08d09bf1d5c434b1cfae29f10bbd551ffdbdcba19ab0b4fef619ef265"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+            "bytes": 2344508,
+            "sha256": "ba1a1f3e0c0d645a8c4f2cb304dd1327b2b420bf23951e5c77edee5c8a354989"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+            "bytes": 2549137,
+            "sha256": "4220562fad9c928788029af682482dd1c83b6baacd0dc3fa795fd51c0d73eff5"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+            "bytes": 2567196,
+            "sha256": "9eac8e76257c2ed34f87f458034b40be9fdc9276608613552cb7d0e6608f50c0"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+            "bytes": 2451034,
+            "sha256": "d0461a2cb014551959285f57db15d286b72188971e59c7b6385de1cf1247701b"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+            "bytes": 2800901,
+            "sha256": "793f6fa219d6cd54dfe68f8066aae84c50ea1c85ba128e6eff5ce8c701de9d2b"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+            "bytes": 3038822,
+            "sha256": "889395655013baa928dba8a4f0727c30606ec33bddb527c673e57257c376521b"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+            "bytes": 2780284,
+            "sha256": "cdcefce90f97ed5c209c3e6e36aa06a8301282632ada7d1bff0fc5e7a3a0645e"
+          },
+          {
+            "split": "validation",
+            "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+            "bytes": 2243608,
+            "sha256": "30b5b6a082f244ebaf67f4b8e5e852b2f56d03d717c5c48790a75a13c3718b62"
+          }
+        ],
+        "prior_code": {
+          "bank_context_features.py": "70c13f98793df84955312af7763661a2eff547677e95eac70c68663cad08de0d",
+          "bank_context_v2.py": "073bf338cc46cbd7c52371feb9f9e4b24d1a727ea885ded5cfe529b7d41f3f62"
+        },
+        "window_code": "6d2c6f0d72886a27c8e6d81677bf47835caeeb5b2157fdf7510195c9b035152e"
+      },
+      "fold_feature_sha256": "52d43991e58e6a1f6b27bfd0f9341b38be99a246dcd2ddf089c7e01ad90c06a8",
+      "fold_target_sha256": "02f893147bb010336538c4e4f402dfcbcd179fb2420c71bc35dc427d5305301b",
+      "environment": {
+        "numpy": "2.5.3",
+        "sklearn": "1.9.1",
+        "skops": "0.15.0"
+      }
+    },
+    "baseline_artifact_sha256": "4d6e3eacb786f7532bed2712a61a84e746de644a95b0c5a21d6686fd9f700c0f",
+    "variants": {
+      "current_amount_removed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "all_absolute_amount_features_removed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        49,
+        50,
+        51,
+        53,
+        54,
+        56,
+        58,
+        60,
+        61,
+        62,
+        65,
+        66,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        79,
+        80,
+        84,
+        85
+      ],
+      "past_context_removed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ]
+    }
+  },
+  "configuration": 2,
+  "fold": {
+    "id": "2022Q1",
+    "fit_end": "20211231",
+    "development_start": "20220101",
+    "development_end": "20220331",
+    "observed_type4_positives": 18,
+    "observed_type7_positives": 23
+  },
+  "fit_rows": 400340,
+  "development_rows": 385429,
+  "sample_rate": 1.0,
+  "variants": {
+    "current_amount_removed": {
+      "artifact_path": "models/bank_window_candidates/mechanism_ablations/2022Q1/current_amount_removed.skops",
+      "artifact_sha256": "a60e4aa04313dacd428a9449bfe830e7af08683a5fc2fedef8e972425d68e2f4",
+      "fit_seconds": 10.791,
+      "features": [
+        "time_bucket",
+        "fund_code",
+        "channel_code",
+        "same_institution",
+        "day_of_week",
+        "sender_7d_count_log",
+        "sender_30d_count_log",
+        "sender_90d_count_log",
+        "sender_30d_mean_amount_log",
+        "sender_90d_mean_amount_log",
+        "sender_90d_max_amount_log",
+        "amount_to_30d_mean",
+        "amount_to_90d_mean",
+        "amount_to_90d_max",
+        "sender_90d_distinct_recipients_log",
+        "recipient_90d_count_log",
+        "recipient_bank_90d_count_log",
+        "same_channel_90d_share",
+        "same_fund_90d_share",
+        "same_time_90d_share",
+        "days_since_sender",
+        "days_since_recipient",
+        "sender_all_count_log",
+        "sender_all_mean_amount_log",
+        "sender_all_max_amount_log",
+        "amount_to_all_mean",
+        "amount_to_all_max",
+        "sender_all_distinct_recipients_log",
+        "recipient_all_count_log",
+        "recipient_bank_all_count_log",
+        "same_channel_all_share",
+        "same_fund_all_share",
+        "days_since_first_sender",
+        "days_since_last_sender_all",
+        "days_since_last_recipient_all",
+        "graph_senderDayCount_log",
+        "graph_senderDayAmount_log",
+        "graph_senderDayDistinctRecipients_log",
+        "graph_senderPairDayCount_log",
+        "graph_sender24hCount_log",
+        "graph_sender24hAmount_log",
+        "graph_senderInflow7dCount_log",
+        "graph_senderInflow30dCount_log",
+        "graph_senderInflow90dCount_log",
+        "graph_senderInflow90dAmount_log",
+        "graph_senderInflow90dDistinctSources_log",
+        "graph_senderDayInflowCount_log",
+        "graph_senderDayInflowAmount_log",
+        "graph_recipientInflow7dCount_log",
+        "graph_recipientInflow30dCount_log",
+        "graph_recipientInflow90dCount_log",
+        "graph_recipientInflow90dAmount_log",
+        "graph_recipientInflow90dDistinctSources_log",
+        "graph_recipientDayInflowCount_log",
+        "graph_recipientDayInflowAmount_log",
+        "graph_recipientOutflow90dCount_log",
+        "graph_recipientOutflow90dAmount_log",
+        "graph_recipientDayOutflowCount_log",
+        "graph_recipientDayOutflowAmount_log",
+        "graph_amount_to_sender_day_mean",
+        "graph_amount_to_sender_inflow_90d_mean",
+        "graph_amount_to_sender_day_inflow",
+        "graph_recipient_net_90d_signed_log",
+        "graph_sender_net_day_signed_log",
+        "graph_sender_pair_day_share",
+        "window_sender_count_log",
+        "window_sender_amount_log",
+        "window_sender_mean_log",
+        "window_sender_max_log",
+        "window_sender_min_log",
+        "window_sender_std_log",
+        "window_sender_amount_cv",
+        "window_amount_sender_total_share",
+        "window_sender_distinct_recipients_log",
+        "window_sender_distinct_amounts_log",
+        "window_sender_same_amount_share",
+        "window_pair_count_log",
+        "window_pair_amount_log",
+        "window_sender_pair_share",
+        "window_recipient_count_log",
+        "window_recipient_amount_log",
+        "window_recipient_mean_log",
+        "window_recipient_std_log",
+        "window_recipient_distinct_senders_log",
+        "window_reciprocal_count_log"
+      ],
+      "iterations": 300,
+      "score_path": "data/.bank-mechanism-ablation-cache/2022Q1/current_amount_removed.npy",
+      "score_sha256": "3bd9b1b4e62b32bb9adefe7c31481c2c0aa299d3b19ea05a023fd5402362fae0",
+      "development_average_precision": 0.8831643476765396,
+      "f1_diagnostic_policy": {
+        "feasible": true,
+        "threshold": 0.3168825599415097,
+        "dev_f1": 0.7883777239709444,
+        "dev_alert_rate": 0.002674941428901302,
+        "max_alert_rate": 0.02
+      },
+      "f1_diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.7895247332686712,
+        "recall": 0.7872340425531915,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.0005645234719494271,
+        "alert_count": 1031,
+        "confusion": {
+          "tp": 814,
+          "fp": 217,
+          "fn": 220,
+          "tn": 384178
+        },
+        "precision_wilson_95": [
+          0.7635899993651525,
+          0.8133099643069077
+        ],
+        "recall_wilson_95": [
+          0.7612489778424575,
+          0.8110927752755631
+        ],
+        "alert_rate": 0.002674941428901302,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 110,
+            "missed": 85,
+            "recall": 0.5641025641025641,
+            "recall_wilson_95": [
+              0.4939297679933726,
+              0.6317985391125606
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 449,
+            "missed": 80,
+            "recall": 0.8487712665406427,
+            "recall_wilson_95": [
+              0.8157329345250933,
+              0.8767807464048506
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 239,
+            "missed": 14,
+            "recall": 0.9446640316205533,
+            "recall_wilson_95": [
+              0.9092720084329333,
+              0.9667547865911392
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 13,
+            "missed": 3,
+            "recall": 0.8125,
+            "recall_wilson_95": [
+              0.5699111903802586,
+              0.9340840092857187
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 3,
+            "missed": 20,
+            "recall": 0.13043478260869565,
+            "recall_wilson_95": [
+              0.04537659093631238,
+              0.32127482270095964
+            ]
+          }
+        }
+      }
+    },
+    "all_absolute_amount_features_removed": {
+      "artifact_path": "models/bank_window_candidates/mechanism_ablations/2022Q1/all_absolute_amount_features_removed.skops",
+      "artifact_sha256": "93dcd7284a16e086ef62d0168c1b3ae9fc12e8b164c13fb801e9c536a344f38e",
+      "fit_seconds": 13.592,
+      "features": [
+        "time_bucket",
+        "fund_code",
+        "channel_code",
+        "same_institution",
+        "day_of_week",
+        "sender_7d_count_log",
+        "sender_30d_count_log",
+        "sender_90d_count_log",
+        "amount_to_30d_mean",
+        "amount_to_90d_mean",
+        "amount_to_90d_max",
+        "sender_90d_distinct_recipients_log",
+        "recipient_90d_count_log",
+        "recipient_bank_90d_count_log",
+        "same_channel_90d_share",
+        "same_fund_90d_share",
+        "same_time_90d_share",
+        "days_since_sender",
+        "days_since_recipient",
+        "sender_all_count_log",
+        "amount_to_all_mean",
+        "amount_to_all_max",
+        "sender_all_distinct_recipients_log",
+        "recipient_all_count_log",
+        "recipient_bank_all_count_log",
+        "same_channel_all_share",
+        "same_fund_all_share",
+        "days_since_first_sender",
+        "days_since_last_sender_all",
+        "days_since_last_recipient_all",
+        "graph_senderDayCount_log",
+        "graph_senderDayDistinctRecipients_log",
+        "graph_senderPairDayCount_log",
+        "graph_sender24hCount_log",
+        "graph_senderInflow7dCount_log",
+        "graph_senderInflow30dCount_log",
+        "graph_senderInflow90dCount_log",
+        "graph_senderInflow90dDistinctSources_log",
+        "graph_senderDayInflowCount_log",
+        "graph_recipientInflow7dCount_log",
+        "graph_recipientInflow30dCount_log",
+        "graph_recipientInflow90dCount_log",
+        "graph_recipientInflow90dDistinctSources_log",
+        "graph_recipientDayInflowCount_log",
+        "graph_recipientOutflow90dCount_log",
+        "graph_recipientDayOutflowCount_log",
+        "graph_amount_to_sender_day_mean",
+        "graph_amount_to_sender_inflow_90d_mean",
+        "graph_amount_to_sender_day_inflow",
+        "graph_sender_pair_day_share",
+        "window_sender_count_log",
+        "window_sender_amount_cv",
+        "window_amount_sender_total_share",
+        "window_sender_distinct_recipients_log",
+        "window_sender_distinct_amounts_log",
+        "window_sender_same_amount_share",
+        "window_pair_count_log",
+        "window_sender_pair_share",
+        "window_recipient_count_log",
+        "window_recipient_distinct_senders_log",
+        "window_reciprocal_count_log"
+      ],
+      "iterations": 300,
+      "score_path": "data/.bank-mechanism-ablation-cache/2022Q1/all_absolute_amount_features_removed.npy",
+      "score_sha256": "59ad24def22e0106a8690a083646b2676292a96b7151614446c2d64ca0b04a1f",
+      "development_average_precision": 0.6660299410797957,
+      "f1_diagnostic_policy": {
+        "feasible": true,
+        "threshold": 0.09808318599159649,
+        "dev_f1": 0.6585230427540255,
+        "dev_alert_rate": 0.0019899903743620744,
+        "max_alert_rate": 0.02
+      },
+      "f1_diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.7731421121251629,
+        "recall": 0.5735009671179884,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.00045265937382119953,
+        "alert_count": 767,
+        "confusion": {
+          "tp": 593,
+          "fp": 174,
+          "fn": 441,
+          "tn": 384221
+        },
+        "precision_wilson_95": [
+          0.7421849891665182,
+          0.8013768486217938
+        ],
+        "recall_wilson_95": [
+          0.5431386167328401,
+          0.6033192056138587
+        ],
+        "alert_rate": 0.0019899903743620744,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 74,
+            "missed": 121,
+            "recall": 0.37948717948717947,
+            "recall_wilson_95": [
+              0.31432730097112305,
+              0.44930348166972256
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 302,
+            "missed": 227,
+            "recall": 0.5708884688090737,
+            "recall_wilson_95": [
+              0.5283490967421737,
+              0.6124057164549693
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 205,
+            "missed": 48,
+            "recall": 0.8102766798418972,
+            "recall_wilson_95": [
+              0.7574615403300248,
+              0.8538104899756614
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 12,
+            "missed": 4,
+            "recall": 0.75,
+            "recall_wilson_95": [
+              0.5050168346449122,
+              0.8981793250878696
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    },
+    "past_context_removed": {
+      "artifact_path": "models/bank_window_candidates/mechanism_ablations/2022Q1/past_context_removed.skops",
+      "artifact_sha256": "b05cbb8eeaaa031b631232ddf159eba6592fa9cc0aecb624cd62fe3ab543e6b7",
+      "fit_seconds": 3.908,
+      "features": [
+        "amount_log",
+        "time_bucket",
+        "fund_code",
+        "channel_code",
+        "same_institution",
+        "day_of_week",
+        "window_sender_count_log",
+        "window_sender_amount_log",
+        "window_sender_mean_log",
+        "window_sender_max_log",
+        "window_sender_min_log",
+        "window_sender_std_log",
+        "window_sender_amount_cv",
+        "window_amount_sender_total_share",
+        "window_sender_distinct_recipients_log",
+        "window_sender_distinct_amounts_log",
+        "window_sender_same_amount_share",
+        "window_pair_count_log",
+        "window_pair_amount_log",
+        "window_sender_pair_share",
+        "window_recipient_count_log",
+        "window_recipient_amount_log",
+        "window_recipient_mean_log",
+        "window_recipient_std_log",
+        "window_recipient_distinct_senders_log",
+        "window_reciprocal_count_log"
+      ],
+      "iterations": 300,
+      "score_path": "data/.bank-mechanism-ablation-cache/2022Q1/past_context_removed.npy",
+      "score_sha256": "747a47a74837928467fe430617efba7f115e543697710435b88e8a0948b0c730",
+      "development_average_precision": 0.7142834675942249,
+      "f1_diagnostic_policy": {
+        "feasible": true,
+        "threshold": 0.2853113369488192,
+        "dev_f1": 0.6578947368421052,
+        "dev_alert_rate": 0.0034299442958365873,
+        "max_alert_rate": 0.02
+      },
+      "f1_diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.586232980332829,
+        "recall": 0.7495164410058027,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.0014230153878172192,
+        "alert_count": 1322,
+        "confusion": {
+          "tp": 775,
+          "fp": 547,
+          "fn": 259,
+          "tn": 383848
+        },
+        "precision_wilson_95": [
+          0.5594716104257997,
+          0.6124946518170484
+        ],
+        "recall_wilson_95": [
+          0.7222156547904957,
+          0.7749701105443505
+        ],
+        "alert_rate": 0.0034299442958365873,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 109,
+            "missed": 86,
+            "recall": 0.558974358974359,
+            "recall_wilson_95": [
+              0.4888139554772413,
+              0.6268560870602172
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 392,
+            "missed": 137,
+            "recall": 0.7410207939508506,
+            "recall_wilson_95": [
+              0.7020465761309076,
+              0.7765197887393787
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 247,
+            "missed": 6,
+            "recall": 0.9762845849802372,
+            "recall_wilson_95": [
+              0.9492353089010875,
+              0.9890867248802525
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 13,
+            "missed": 3,
+            "recall": 0.8125,
+            "recall_wilson_95": [
+              0.5699111903802586,
+              0.9340840092857187
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 14,
+            "missed": 9,
+            "recall": 0.6086956521739131,
+            "recall_wilson_95": [
+              0.4078552239138171,
+              0.7784237720752205
+            ]
+          }
+        }
+      }
+    }
+  },
+  "baseline_average_precision": 0.8362431800366437,
+  "baseline_f1_diagnostic": {
+    "rows": 385429,
+    "positives": 1034,
+    "precision": 0.7366071428571429,
+    "recall": 0.7978723404255319,
+    "precision_defined": true,
+    "recall_defined": true,
+    "false_positive_rate": 0.0007674397429727234,
+    "alert_count": 1120,
+    "confusion": {
+      "tp": 825,
+      "fp": 295,
+      "fn": 209,
+      "tn": 384100
+    },
+    "precision_wilson_95": [
+      0.7100334170546252,
+      0.7615633511907436
+    ],
+    "recall_wilson_95": [
+      0.7723127567694383,
+      0.821226839056657
+    ],
+    "alert_rate": 0.002905852958651269,
+    "subtypes": {
+      "1.0": {
+        "name": "갑작스러운 거래패턴의 변화",
+        "positives": 195,
+        "detected": 115,
+        "missed": 80,
+        "recall": 0.5897435897435898,
+        "recall_wilson_95": [
+          0.5196196698744,
+          0.6563999600739066
+        ]
+      },
+      "2.0": {
+        "name": "신규 수신처 거래",
+        "positives": 529,
+        "detected": 454,
+        "missed": 75,
+        "recall": 0.8582230623818525,
+        "recall_wilson_95": [
+          0.8259103684309215,
+          0.885370620925308
+        ]
+      },
+      "3.0": {
+        "name": "분할 거래",
+        "positives": 253,
+        "detected": 238,
+        "missed": 15,
+        "recall": 0.9407114624505929,
+        "recall_wilson_95": [
+          0.9044952065607044,
+          0.9637446836187098
+        ]
+      },
+      "4.0": {
+        "name": "다중 거래의 동시 요청",
+        "positives": 18,
+        "detected": 0,
+        "missed": 18,
+        "recall": 0.0,
+        "recall_wilson_95": [
+          0.0,
+          0.17587922364665765
+        ]
+      },
+      "5.0": {
+        "name": "거액 입금 후 당일 인출",
+        "positives": 16,
+        "detected": 15,
+        "missed": 1,
+        "recall": 0.9375,
+        "recall_wilson_95": [
+          0.7167126242970107,
+          0.9888806552353576
+        ]
+      },
+      "7.0": {
+        "name": "심야·새벽 대량 거래",
+        "positives": 23,
+        "detected": 3,
+        "missed": 20,
+        "recall": 0.13043478260869565,
+        "recall_wilson_95": [
+          0.04537659093631238,
+          0.32127482270095964
+        ]
+      }
+    }
+  },
+  "operational_release_ready": false,
+  "runtime_model_changed": false,
+  "limits": [
+    "Absolute amount removal retains relative ratios and amount-based diversity; it does not remove every trace of monetary information",
+    "Per-variant thresholds selected from each development fold are diagnostic only; average precision also compared without threshold changes",
+    "Feature removal measures predictive dependence in these synthetic data, not a causal explanation",
+    "2024 labels and scores excluded; operational release stays false"
+  ],
+  "last_run_seconds": 41.3
+}

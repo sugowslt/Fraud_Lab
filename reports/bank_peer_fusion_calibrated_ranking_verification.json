@@ -1,0 +1,21 @@
+{
+  "stage": "calibrated_ranking_audit_direct_counts_verified",
+  "new_models_fit": 0,
+  "audit_sha256": "a97ced8ead38bcad4ba73fca28ba078cb51520d428d8cd363b00ec644051df03",
+  "protocol_sha256": "9c1e0a11f76e036f8bcb1e15f8592d0e3df96c8120bf5fa3370d360bd9666652",
+  "verification_code_sha256": "1e3e7a8fe2df5ad4a9b9a8c40f7a246464dfa6b560041ceecff6d87ff77dfe89",
+  "score_stages_verified": 4,
+  "original_changed_source_rows_verified": 69,
+  "manual_native_tree_paths_verified": 3450,
+  "maximum_manual_leaf_sum_error": 3.948807716369629e-07,
+  "inclusive_coverage_points_verified": 48,
+  "all_observed_types_and_four_goals_checked": true,
+  "direct_whole_tie_normal_ranks_checked": true,
+  "all_raw_encoded_source_case_arrays_exact": true,
+  "no_completed_models_refit": true,
+  "runtime_model_changed": false,
+  "common_policy_selected": false,
+  "independent_features_regenerated": false,
+  "independent_fraud_validation": false,
+  "operational_release_ready": false
+}

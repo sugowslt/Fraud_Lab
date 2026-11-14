@@ -34,6 +34,7 @@ class BankClosedWindowController(
     private val mapper: ObjectMapper,
     @Value("\${fraud.bank-v2-candidate-enabled:false}") private val enabled: Boolean = false,
     @Value("\${fraud.reports-dir:../reports}") private val reportsDir: String = "../reports",
+    @Value("\${fraud.dashboard-preview:false}") private val xgbPreview: Boolean = false,
 ) {
     private val client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build()
     private data class StoredEvent(val id: String, val transaction: BankContextualTransaction, val snapshot: Map<String, Double>, val contextStatus: String)
@@ -85,12 +86,29 @@ class BankClosedWindowController(
             )
             if (rows.isEmpty()) return@withLock error(HttpStatus.NOT_FOUND, "No stored transactions in this window")
             if (rows.size > 20000) return@withLock error(HttpStatus.PAYLOAD_TOO_LARGE, "Observation window exceeds 20000 transactions; no rows were truncated")
-            val payload = mapper.writeValueAsString(mapOf("events" to rows.map { it.transaction.modelInput() }, "priorSnapshots" to rows.map { it.snapshot }))
+            val requestValues = mutableMapOf<String, Any>("events" to rows.map { it.transaction.modelInput() }, "priorSnapshots" to rows.map { it.snapshot })
+            val priorRows = if (xgbPreview) jdbc.query(
+                """SELECT e.*,d.amount,d.time_bucket,d.channel,d.fund_type FROM bank_graph_event e
+                   JOIN bank_decision d ON d.id=e.decision_id
+                   WHERE e.transaction_date<? OR (e.transaction_date=? AND e.transaction_hour<?)
+                   ORDER BY e.transaction_date,e.transaction_hour,e.decision_id LIMIT 20001""".trimIndent(),
+                RowMapper { row, _ -> BankContextualTransaction(
+                    row.getString("source_account"), row.getString("destination_account"), row.getString("source_institution"),
+                    row.getString("destination_institution"), row.getString("fund_type"), row.getBigDecimal("amount"),
+                    row.getInt("time_bucket"), row.getString("channel"), row.getObject("transaction_date", LocalDate::class.java),
+                ).modelInput() }, day, day, hour,
+            ) else emptyList()
+            if (xgbPreview) {
+                if (priorRows.size + rows.size > 20000) return@withLock error(HttpStatus.PAYLOAD_TOO_LARGE, "Complete local ledger exceeds preview limit; no history was truncated")
+                requestValues["history"] = priorRows
+            }
+            val payload = mapper.writeValueAsString(requestValues)
             if (payload.toByteArray(StandardCharsets.UTF_8).size > 16 * 1024 * 1024) return@withLock error(HttpStatus.PAYLOAD_TOO_LARGE, "Observation window exceeds model request size")
             val file = activeReport()
             if (!Files.isRegularFile(file)) return@withLock error(HttpStatus.SERVICE_UNAVAILABLE, "Closed-window model report is unavailable")
             val report = mapper.readTree(Files.readString(file))
-            val request = HttpRequest.newBuilder(URI.create(modelUrl.trimEnd('/') + "/score/bank/window"))
+            val modelPath = if (xgbPreview) "/score/bank/window-xgb-preview" else "/score/bank/window"
+            val request = HttpRequest.newBuilder(URI.create(modelUrl.trimEnd('/') + modelPath))
                 .timeout(Duration.ofSeconds(30)).header("Content-Type", MediaType.APPLICATION_JSON_VALUE)
                 .POST(HttpRequest.BodyPublishers.ofString(payload, StandardCharsets.UTF_8)).build()
             val response = try { client.send(request, HttpResponse.BodyHandlers.ofInputStream()) }
@@ -115,12 +133,17 @@ class BankClosedWindowController(
                     specialistThreshold.doubleValue() != report["specialist_threshold"]?.doubleValue()
             } else result["decisionPolicy"] != null || result["specialistThreshold"] != null
             if (result["modelVersion"]?.isString != true || result["modelVersion"].stringValue() != report["model_version"]?.stringValue() ||
-                result["featureSchemaVersion"]?.stringValue() != "bank-closed-window-v1" ||
+                result["featureSchemaVersion"]?.stringValue() != (if (xgbPreview) "bank-closed-window-xgb-preview-v1" else "bank-closed-window-v1") ||
                 result["observationMode"]?.stringValue() != "closed_three_hour_bucket_including_self_and_peers" ||
                 threshold?.isNumber != true || !threshold.doubleValue().isFinite() || threshold.doubleValue() !in 0.0..1.0 ||
                 threshold.doubleValue() != expectedThreshold?.doubleValue() || hybridContractInvalid ||
                 result["items"]?.isArray != true || result["items"].size() != rows.size) {
                 return@withLock error(HttpStatus.BAD_GATEWAY, "Window model version or contract mismatch")
+            }
+            if (xgbPreview && (result["algorithm"]?.stringValue() != "XGBoost" ||
+                result["inputFeatureCount"]?.intValue() != 142 || result["priorLedgerRows"]?.intValue() != priorRows.size ||
+                result["releaseReady"]?.isBoolean != true || result["releaseReady"].booleanValue())) {
+                return@withLock error(HttpStatus.BAD_GATEWAY, "Invalid XGBoost preview input contract")
             }
             val items = mutableListOf<Map<String, Any>>()
             val observations = BankWindowObservations.calculate(rows.map { it.transaction })
@@ -162,6 +185,8 @@ class BankClosedWindowController(
             if (hybrid) savedReview.putAll(mapOf("generalModelVersion" to result["generalModelVersion"].stringValue(),
                 "specialistModelVersion" to result["specialistModelVersion"].stringValue(), "specialistThreshold" to specialistThreshold.doubleValue(),
                 "decisionPolicy" to "general_or_concurrent_specialist_v1"))
+            if (xgbPreview) savedReview.putAll(mapOf("algorithm" to "XGBoost", "inputFeatureCount" to 142,
+                "priorLedgerRows" to priorRows.size, "releaseReady" to false))
             val saved = mapper.writeValueAsString(savedReview)
             jdbc.update("INSERT INTO bank_closed_window_review(transaction_date,transaction_hour,reviewed_at,observed_rows,model_version,review_json) VALUES(?,?,?,?,?,?)",
                 day, hour, now, rows.size, version, saved)
@@ -169,7 +194,7 @@ class BankClosedWindowController(
         }
     }
 
-    private fun activeReport(): Path = Path.of(reportsDir, "bank_closed_window_hybrid.json").takeIf { Files.isRegularFile(it) }
+    private fun activeReport(): Path = if (xgbPreview) Path.of(reportsDir, "bank_closed_window_xgb_preview.json") else Path.of(reportsDir, "bank_closed_window_hybrid.json").takeIf { Files.isRegularFile(it) }
         ?: Path.of(reportsDir, "bank_closed_window.json")
     private fun stored(day: LocalDate, hour: Int): String? = jdbc.query("SELECT review_json FROM bank_closed_window_review WHERE transaction_date=? AND transaction_hour=?",
         RowMapper { row, _ -> row.getString(1) }, day, hour).singleOrNull()

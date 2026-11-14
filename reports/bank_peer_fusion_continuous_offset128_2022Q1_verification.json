@@ -1,0 +1,17 @@
+{
+  "record_sha256": "3fc8d0fc7922630508111926fbc38b4a48e051891335920bb1c28890fbfe8959",
+  "execution_sha256": "3c9ba398ae275499ca911068e49da4a8944d1bde3b2beaccb9a2cedc062ec4ac",
+  "verifier_sha256": "6121a00cff9fb615fb86b584632806e2ebbc415dd7733e65fc91ab850126590a",
+  "past_rows": 307971,
+  "development_rows": 385429,
+  "independent_full_input_reconstruction_exact": true,
+  "all_saved_scores_and_prefixes_exact": true,
+  "all_numeric_row_bounds_passed": true,
+  "original_first50_exact": true,
+  "five_comparisons_exact": true,
+  "all_positive_paths_verified": 827200,
+  "all_alert_exchanges_exact": true,
+  "new_models_fit": 0,
+  "independent_fraud_validation": false,
+  "operational_release_ready": false
+}

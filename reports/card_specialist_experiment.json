@@ -1,0 +1,641 @@
+{
+  "scope": "One subtype05 cost-sensitive objective hypothesis on strict-hour36 inputs; offline research only.",
+  "split": {
+    "fit": "2021Q1-2023Q3 combined training and validation partitions, all distinct rows after exact-duplicate audit",
+    "development_threshold": "2023Q4 combined training and validation partitions, excluded from fit",
+    "evaluation": "2024 all partitions in chronological raw state; validation targets and complete 2024 reported separately; excluded from model and threshold selection"
+  },
+  "source_partition_pooling": true,
+  "duplicate_audit": {
+    "fit": {
+      "source_rows": 1359347,
+      "unique_history_events": 1359347,
+      "retained_rows": 1359347
+    },
+    "development": {
+      "source_rows": 123622,
+      "unique_history_events": 123622,
+      "retained_rows": 123622
+    },
+    "evaluation": {
+      "source_rows": 469902,
+      "unique_history_events": 469902,
+      "retained_rows": 469902
+    }
+  },
+  "rows": {
+    "fit": 1359347,
+    "development": 123622,
+    "official_2024": 52396,
+    "all_2024": 469902
+  },
+  "fit_subtype_counts": {
+    "03": 22849,
+    "05": 1274,
+    "17": 19481,
+    "09": 8315
+  },
+  "feature_names": [
+    "통합승인금액_log",
+    "카드이용한도금액_log",
+    "한도대비승인금액",
+    "승인시간대",
+    "연령",
+    "할부가능개월수",
+    "국내해외여부",
+    "개인법인구분코드_회원",
+    "승인거래코드",
+    "승인발생경로코드",
+    "가맹점여부_신규",
+    "인터넷판매여부",
+    "가맹점상태코드",
+    "가맹점형태구분코드",
+    "일시불할부구분코드",
+    "카드구분코드",
+    "가맹점광역시도코드",
+    "카드_과거거래건수_log",
+    "카드_과거평균금액_log",
+    "현재금액_카드과거평균대비",
+    "카드_직전거래경과일",
+    "카드_최근7일건수_log",
+    "카드_최근30일건수_log",
+    "카드_최근30일금액_log",
+    "카드가맹점_과거거래건수_log",
+    "카드가맹점_첫거래여부",
+    "가맹점_과거거래건수_log",
+    "가맹점_과거승인누적금액_log",
+    "가맹점_과거평균금액_log",
+    "현재금액_가맹점과거평균대비",
+    "가맹점_직전거래경과일",
+    "카드_직전거래경과시간",
+    "카드_최근3시간거래건수_log",
+    "카드_당일과거거래건수_log",
+    "카드_당일과거가맹점종류수_log",
+    "가맹점_당일과거승인건수_log"
+  ],
+  "general_model_artifact": "models\\card_history_pooled_hour_candidates\\prior_hour_history__expressive.skops",
+  "training": {
+    "configuration": {
+      "max_iter": 240,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.5
+    },
+    "target": "label1 AND subtype05; all other fit rows are negative",
+    "positive_loss_weight": 32.6495232090314,
+    "sample_rate": 1.0,
+    "supervision_policy": "Types and labels never enter inputs or raw history."
+  },
+  "specialist_development": {
+    "average_precision": 0.27828173056678346,
+    "roc_auc": 0.9929012545615512,
+    "brier_score": 0.000854075052476309,
+    "calibration_bins": [
+      {
+        "score_from": 0.0,
+        "score_to": 0.01,
+        "rows": 122830,
+        "mean_model_score": 9.097306107443076e-05,
+        "observed_positive_rate": 0.00023609867296263127
+      },
+      {
+        "score_from": 0.01,
+        "score_to": 0.1,
+        "rows": 615,
+        "mean_model_score": 0.031208158751522032,
+        "observed_positive_rate": 0.06504065040650407
+      },
+      {
+        "score_from": 0.1,
+        "score_to": 0.5,
+        "rows": 154,
+        "mean_model_score": 0.21143516276420712,
+        "observed_positive_rate": 0.3051948051948052
+      },
+      {
+        "score_from": 0.5,
+        "score_to": 0.8,
+        "rows": 18,
+        "mean_model_score": 0.6366761781293677,
+        "observed_positive_rate": 0.4444444444444444
+      },
+      {
+        "score_from": 0.8,
+        "score_to": 0.9,
+        "rows": 4,
+        "mean_model_score": 0.8220056838962122,
+        "observed_positive_rate": 0.5
+      },
+      {
+        "score_from": 0.9,
+        "score_to": 0.95,
+        "rows": 1,
+        "mean_model_score": 0.904641828486738,
+        "observed_positive_rate": 0.0
+      },
+      {
+        "score_from": 0.95,
+        "score_to": 0.99,
+        "rows": 0,
+        "mean_model_score": null,
+        "observed_positive_rate": null
+      },
+      {
+        "score_from": 0.99,
+        "score_to": 1.0,
+        "rows": 0,
+        "mean_model_score": null,
+        "observed_positive_rate": null
+      }
+    ]
+  },
+  "specialist_all_2024": {
+    "average_precision": 0.07757890797916071,
+    "roc_auc": 0.9824885539374962,
+    "brier_score": 0.0007203699014651415,
+    "calibration_bins": [
+      {
+        "score_from": 0.0,
+        "score_to": 0.01,
+        "rows": 466447,
+        "mean_model_score": 8.746680481385612e-05,
+        "observed_positive_rate": 0.0003044290133712941
+      },
+      {
+        "score_from": 0.01,
+        "score_to": 0.1,
+        "rows": 2695,
+        "mean_model_score": 0.03225026855150583,
+        "observed_positive_rate": 0.034137291280148425
+      },
+      {
+        "score_from": 0.1,
+        "score_to": 0.5,
+        "rows": 688,
+        "mean_model_score": 0.211555854456359,
+        "observed_positive_rate": 0.11773255813953488
+      },
+      {
+        "score_from": 0.5,
+        "score_to": 0.8,
+        "rows": 60,
+        "mean_model_score": 0.6127020782750822,
+        "observed_positive_rate": 0.16666666666666666
+      },
+      {
+        "score_from": 0.8,
+        "score_to": 0.9,
+        "rows": 11,
+        "mean_model_score": 0.8526940301108984,
+        "observed_positive_rate": 0.0
+      },
+      {
+        "score_from": 0.9,
+        "score_to": 0.95,
+        "rows": 1,
+        "mean_model_score": 0.9329674654414822,
+        "observed_positive_rate": 0.0
+      },
+      {
+        "score_from": 0.95,
+        "score_to": 0.99,
+        "rows": 0,
+        "mean_model_score": null,
+        "observed_positive_rate": null
+      },
+      {
+        "score_from": 0.99,
+        "score_to": 1.0,
+        "rows": 0,
+        "mean_model_score": null,
+        "observed_positive_rate": null
+      }
+    ]
+  },
+  "development_combination": {
+    "baseline": {
+      "rows": 123622,
+      "positives": 3695,
+      "alerts": 2473,
+      "alert_rate": 0.02000452993803692,
+      "precision": 0.9822078447230085,
+      "recall": 0.6573748308525034,
+      "confusion": {
+        "tn": 119883,
+        "fp": 44,
+        "fn": 1266,
+        "tp": 2429
+      },
+      "precision_wilson_95": [
+        0.9762003910228778,
+        0.9867195373021176
+      ],
+      "recall_wilson_95": [
+        0.6419161515547592,
+        0.6725066245895314
+      ],
+      "false_alert_rate_among_normal": 0.00036688985799694814
+    },
+    "baseline_subtype_05_detected": 0,
+    "policy": {
+      "minimum_combined_precision": 0.9622078447230085,
+      "maximum_total_development_alert_rate": 0.03,
+      "maximum_added_false_alert_rate_among_normal": 0.001,
+      "minimum_incremental_precision": 0.5,
+      "objective": "Increase subtype05 detection; retain baseline if no eligible improvement."
+    },
+    "candidates": [
+      {
+        "rows": 123622,
+        "positives": 3695,
+        "alerts": 2486,
+        "alert_rate": 0.02010968921389397,
+        "precision": 0.9802896218825422,
+        "recall": 0.6595399188092016,
+        "confusion": {
+          "tn": 119878,
+          "fp": 49,
+          "fn": 1258,
+          "tp": 2437
+        },
+        "precision_wilson_95": [
+          0.9740386220452694,
+          0.9850585893615439
+        ],
+        "recall_wilson_95": [
+          0.6441022794560013,
+          0.6746461754658547
+        ],
+        "false_alert_rate_among_normal": 0.00040858188731478316,
+        "threshold": 0.6631931831043119,
+        "specialist_development_rate": 0.0001,
+        "subtype_05_detected": 8,
+        "additional_alerts": 13,
+        "additional_normal_false_alerts": 5,
+        "incremental_precision": 0.6153846153846154,
+        "eligible": true
+      },
+      {
+        "rows": 123622,
+        "positives": 3695,
+        "alerts": 2504,
+        "alert_rate": 0.02025529436508065,
+        "precision": 0.9752396166134185,
+        "recall": 0.660893098782138,
+        "confusion": {
+          "tn": 119865,
+          "fp": 62,
+          "fn": 1253,
+          "tp": 2442
+        },
+        "precision_wilson_95": [
+          0.9683864390028627,
+          0.9806368701177977
+        ],
+        "recall_wilson_95": [
+          0.6454687893117044,
+          0.67598321484613
+        ],
+        "false_alert_rate_among_normal": 0.0005169811635411542,
+        "threshold": 0.424082884470857,
+        "specialist_development_rate": 0.00025,
+        "subtype_05_detected": 13,
+        "additional_alerts": 31,
+        "additional_normal_false_alerts": 18,
+        "incremental_precision": 0.41935483870967744,
+        "eligible": false
+      },
+      {
+        "rows": 123622,
+        "positives": 3695,
+        "alerts": 2535,
+        "alert_rate": 0.02050605879212438,
+        "precision": 0.9696252465483235,
+        "recall": 0.6652232746955345,
+        "confusion": {
+          "tn": 119850,
+          "fp": 77,
+          "fn": 1237,
+          "tp": 2458
+        },
+        "precision_wilson_95": [
+          0.9622013816479329,
+          0.9756279545351889
+        ],
+        "recall_wilson_95": [
+          0.6498425561304134,
+          0.680260805582552
+        ],
+        "false_alert_rate_among_normal": 0.0006420572514946592,
+        "threshold": 0.2586000553898255,
+        "specialist_development_rate": 0.0005,
+        "subtype_05_detected": 29,
+        "additional_alerts": 62,
+        "additional_normal_false_alerts": 33,
+        "incremental_precision": 0.46774193548387094,
+        "eligible": false
+      },
+      {
+        "rows": 123622,
+        "positives": 3695,
+        "alerts": 2597,
+        "alert_rate": 0.02100758764621184,
+        "precision": 0.9522525991528686,
+        "recall": 0.6692828146143437,
+        "confusion": {
+          "tn": 119803,
+          "fp": 124,
+          "fn": 1222,
+          "tp": 2473
+        },
+        "precision_wilson_95": [
+          0.9433625695446546,
+          0.9598066690236635
+        ],
+        "recall_wilson_95": [
+          0.6539442661633602,
+          0.6842697432575403
+        ],
+        "false_alert_rate_among_normal": 0.0010339623270823083,
+        "threshold": 0.14651784905047688,
+        "specialist_development_rate": 0.001,
+        "subtype_05_detected": 44,
+        "additional_alerts": 124,
+        "additional_normal_false_alerts": 80,
+        "incremental_precision": 0.3548387096774194,
+        "eligible": false
+      },
+      {
+        "rows": 123622,
+        "positives": 3695,
+        "alerts": 2721,
+        "alert_rate": 0.02201064535438676,
+        "precision": 0.9187798603454612,
+        "recall": 0.6765899864682002,
+        "confusion": {
+          "tn": 119706,
+          "fp": 221,
+          "fn": 1195,
+          "tp": 2500
+        },
+        "precision_wilson_95": [
+          0.9079156151534121,
+          0.9284633208109382
+        ],
+        "recall_wilson_95": [
+          0.6613305614347212,
+          0.6914826138604627
+        ],
+        "false_alert_rate_among_normal": 0.0018427876958483078,
+        "threshold": 0.06625304182971876,
+        "specialist_development_rate": 0.002,
+        "subtype_05_detected": 71,
+        "additional_alerts": 248,
+        "additional_normal_false_alerts": 177,
+        "incremental_precision": 0.2862903225806452,
+        "eligible": false
+      },
+      {
+        "rows": 123622,
+        "positives": 3695,
+        "alerts": 3092,
+        "alert_rate": 0.025011729303845594,
+        "precision": 0.815653298835705,
+        "recall": 0.6825439783491204,
+        "confusion": {
+          "tn": 119357,
+          "fp": 570,
+          "fn": 1173,
+          "tp": 2522
+        },
+        "precision_wilson_95": [
+          0.8015966832461979,
+          0.8289265609071316
+        ],
+        "recall_wilson_95": [
+          0.6673521246164067,
+          0.6973566673170823
+        ],
+        "false_alert_rate_among_normal": 0.004752891342233192,
+        "threshold": 0.014293244384166036,
+        "specialist_development_rate": 0.005,
+        "subtype_05_detected": 93,
+        "additional_alerts": 619,
+        "additional_normal_false_alerts": 526,
+        "incremental_precision": 0.15024232633279483,
+        "eligible": false
+      },
+      {
+        "rows": 123622,
+        "positives": 3695,
+        "alerts": 3711,
+        "alert_rate": 0.03001892866965427,
+        "precision": 0.6812180005389383,
+        "recall": 0.6841677943166441,
+        "confusion": {
+          "tn": 118744,
+          "fp": 1183,
+          "fn": 1167,
+          "tp": 2528
+        },
+        "precision_wilson_95": [
+          0.6660440493283227,
+          0.6960171624109749
+        ],
+        "recall_wilson_95": [
+          0.6689948581878428,
+          0.6989581928288205
+        ],
+        "false_alert_rate_among_normal": 0.009864334136599765,
+        "threshold": 0.004791052168186954,
+        "specialist_development_rate": 0.01,
+        "subtype_05_detected": 99,
+        "additional_alerts": 1238,
+        "additional_normal_false_alerts": 1139,
+        "incremental_precision": 0.07996768982229402,
+        "eligible": false
+      },
+      {
+        "rows": 123622,
+        "positives": 3695,
+        "alerts": 4945,
+        "alert_rate": 0.04000097070100791,
+        "precision": 0.5134479271991911,
+        "recall": 0.6871447902571042,
+        "confusion": {
+          "tn": 117521,
+          "fp": 2406,
+          "fn": 1156,
+          "tp": 2539
+        },
+        "precision_wilson_95": [
+          0.4995120362074804,
+          0.5273629407152384
+        ],
+        "recall_wilson_95": [
+          0.6720070856367849,
+          0.7018937736990308
+        ],
+        "false_alert_rate_among_normal": 0.02006220450774221,
+        "threshold": 0.001696552336755557,
+        "specialist_development_rate": 0.02,
+        "subtype_05_detected": 109,
+        "additional_alerts": 2472,
+        "additional_normal_false_alerts": 2362,
+        "incremental_precision": 0.04449838187702265,
+        "eligible": false
+      },
+      {
+        "rows": 123622,
+        "positives": 3695,
+        "alerts": 6180,
+        "alert_rate": 0.04999110190742748,
+        "precision": 0.4121359223300971,
+        "recall": 0.6893098782138024,
+        "confusion": {
+          "tn": 116294,
+          "fp": 3633,
+          "fn": 1148,
+          "tp": 2547
+        },
+        "precision_wilson_95": [
+          0.3999222742153168,
+          0.42445873438073667
+        ],
+        "recall_wilson_95": [
+          0.6741982455546857,
+          0.7040282925586955
+        ],
+        "false_alert_rate_among_normal": 0.03029342850233892,
+        "threshold": 0.0008841300101507423,
+        "specialist_development_rate": 0.03,
+        "subtype_05_detected": 115,
+        "additional_alerts": 3707,
+        "additional_normal_false_alerts": 3589,
+        "incremental_precision": 0.03183166981386566,
+        "eligible": false
+      }
+    ],
+    "selected": {
+      "rows": 123622,
+      "positives": 3695,
+      "alerts": 2486,
+      "alert_rate": 0.02010968921389397,
+      "precision": 0.9802896218825422,
+      "recall": 0.6595399188092016,
+      "confusion": {
+        "tn": 119878,
+        "fp": 49,
+        "fn": 1258,
+        "tp": 2437
+      },
+      "precision_wilson_95": [
+        0.9740386220452694,
+        0.9850585893615439
+      ],
+      "recall_wilson_95": [
+        0.6441022794560013,
+        0.6746461754658547
+      ],
+      "false_alert_rate_among_normal": 0.00040858188731478316,
+      "threshold": 0.6631931831043119,
+      "specialist_development_rate": 0.0001,
+      "subtype_05_detected": 8,
+      "additional_alerts": 13,
+      "additional_normal_false_alerts": 5,
+      "incremental_precision": 0.6153846153846154,
+      "eligible": true
+    }
+  },
+  "combined_official_2024": {
+    "rows": 52396,
+    "positives": 1796,
+    "alerts": 1366,
+    "alert_rate": 0.026070692419268647,
+    "precision": 0.9655929721815519,
+    "recall": 0.7344097995545658,
+    "confusion": {
+      "tn": 50553,
+      "fp": 47,
+      "fn": 477,
+      "tp": 1319
+    },
+    "precision_wilson_95": [
+      0.9545470364947757,
+      0.9740275746832752
+    ],
+    "recall_wilson_95": [
+      0.7134997855344645,
+      0.7543191970061986
+    ],
+    "false_alert_rate_among_normal": 0.0009288537549407115,
+    "subtypes": {
+      "03": {
+        "positives": 850,
+        "detected": 656
+      },
+      "05": {
+        "positives": 30,
+        "detected": 2
+      },
+      "09": {
+        "positives": 265,
+        "detected": 247
+      },
+      "17": {
+        "positives": 651,
+        "detected": 414
+      }
+    },
+    "additional_alerts_over_general": 3,
+    "additional_normal_false_alerts_over_general": 3
+  },
+  "combined_all_2024": {
+    "rows": 469902,
+    "positives": 16394,
+    "alerts": 12446,
+    "alert_rate": 0.026486373754527538,
+    "precision": 0.9750120520649205,
+    "recall": 0.7402098328656825,
+    "confusion": {
+      "tn": 453197,
+      "fp": 311,
+      "fn": 4259,
+      "tp": 12135
+    },
+    "precision_wilson_95": [
+      0.9721197657080144,
+      0.9776112038878043
+    ],
+    "recall_wilson_95": [
+      0.7334414540531843,
+      0.7468656656234337
+    ],
+    "false_alert_rate_among_normal": 0.0006857651904707304,
+    "subtypes": {
+      "03": {
+        "positives": 7593,
+        "detected": 5874
+      },
+      "05": {
+        "positives": 325,
+        "detected": 5
+      },
+      "09": {
+        "positives": 2606,
+        "detected": 2422
+      },
+      "17": {
+        "positives": 5870,
+        "detected": 3834
+      }
+    },
+    "additional_alerts_over_general": 30,
+    "additional_normal_false_alerts_over_general": 28
+  },
+  "score_interpretation": "General and subtype05 rank scores remain separate; weighted specialist scores are not calibrated probabilities.",
+  "retrospective_warning": "2024 has been repeatedly inspected; this is exploratory retrospective evaluation, not a new blind holdout.",
+  "release_ready": false,
+  "elapsed_seconds": 150.60173959995154,
+  "specialist_artifact_path": "models\\card_specialist_candidates\\strict_hour36_subtype05.skops"
+}

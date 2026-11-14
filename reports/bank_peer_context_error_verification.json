@@ -1,0 +1,17 @@
+{
+  "stage": "peer_error_rank_counts_verified",
+  "audit_sha256": "7a65a9ada68c99c66b5d7ad7e801b44393f2c5cf8828f6b92c3b7228004454ec",
+  "code_sha256": "23190526396f54043ff3f53ffb22158bb6125d78f4aa84e1b482ab24da91bf6b",
+  "rows": 1337000,
+  "positives": 4951,
+  "direct_hard_case_threshold_checks": 76,
+  "matched_budgets_verified": true,
+  "night_maximum_precision_verified": {
+    "new194": 0.5596026490066225,
+    "old142": 0.6238406983087834
+  },
+  "new_models_fit": 0,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "limits": "Uses original cached targets and saved model scores. Does not independently reproduce native TreeSHAP, feature generation or training; no new independent evaluation population."
+}

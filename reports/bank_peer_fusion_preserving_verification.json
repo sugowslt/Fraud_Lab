@@ -1,0 +1,16 @@
+{
+  "stage": "preserving_audit_direct_counts_verified",
+  "audit_sha256": "16bccf0ab2fafc69d7c587c9d7a1b619b900465376c6450ce3982518735ee857",
+  "verification_code_sha256": "899793246f4a7933434a01a39b74f58038e6830584f8934df761a680c18a5f33",
+  "new_models_fit": 0,
+  "same_source_rows_targets_scores_verified": true,
+  "candidate_diagnostics_verified": 6,
+  "direct_exchange_cohorts_verified": 25,
+  "direct_oracle_bounds_verified": 2,
+  "context_and_category_mapping_verified": true,
+  "oracle_is_unavailable_label_bound_not_model": true,
+  "independent_features_regenerated": false,
+  "independent_fraud_validation": false,
+  "runtime_model_changed": false,
+  "common_policy_selected": false
+}

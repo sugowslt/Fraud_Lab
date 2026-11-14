@@ -1,0 +1,40 @@
+{
+  "id": "continuous-offset800-prefit-envelope-v1",
+  "prior_state_sha256": "f1ebe561fa599ce2620b7d6231d80c83e32a624d7dbc7c8271dd0361e2a67d90",
+  "learning_sha256": "85e1ee50f018071bb7378ec5fbfef2bacd46581c9d1bc7540b32cb32399a9814",
+  "code_sha256": "c223f4e6e55ce41e4bd6221dc4b31772b04fd0d0398f0f8f1a0115dbe2216fc1",
+  "test_sha256": "fd7c97bf37efb0a8af99d5d45ee64e06e94c89b2996b467f17ff1e805cbbf796",
+  "rounds": 800,
+  "leaf_limit": 0.02,
+  "frozen_scalar_b": 7.665956011585118,
+  "targets": {
+    "precision": 0.9,
+    "recall": 0.8,
+    "each_observed_type_recall": 0.5,
+    "maximum_alert_rate": 0.02
+  },
+  "existing_bindings": {
+    "scalar": {
+      "path": "models/bank_window_candidates/peer-fusion/context-xgb-calibrated50/2022Q1/scalar.json",
+      "sha256": "f5663ff2c79b3c97c0ea74505ae5ecb780316cec9f6bc75ffd409b54ed824434"
+    },
+    "processor": {
+      "path": "models/bank_window_candidates/peer-fusion/context-xgb-calibrated50/2022Q1/preprocessor.npz",
+      "sha256": "d0fe17cd5bcce54508faf7ff77dd638da7393010141215b2f5bdf0e6fcc54015"
+    },
+    "amount_scale": {
+      "path": "models/bank_window_candidates/peer-fusion/context-xgb-relative-amount128/2022Q1/amount-scale.npz",
+      "sha256": "c5d992b3fa40dcfa2d749f67c842bdc5c4c266ffecb4a5687e085f5c8843dc6e"
+    },
+    "relative_arrays": {
+      "path": "data/.bank-peer-fusion-cache/context128-relative-amount-inputs.npz",
+      "sha256": "abfe05889289dc767ca10d388a8ec16cdff82fe03d847712c15dab725fbc297a"
+    }
+  },
+  "rules": [
+    "All development rows; inclusive ties; no policy selection",
+    "Independent label-favourable corrections give a necessary bound, not achievable model performance",
+    "Include binary32 forward-error envelope; skip fit if no threshold meets all four goals"
+  ],
+  "new_models_fit": 0
+}

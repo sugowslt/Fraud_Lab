@@ -1,0 +1,413 @@
+{
+  "protocol_id": "bank-peer-learned-fusion-past-only-20261007",
+  "design_code_sha256": "341a57c704e458c3f825724dc67f28f1aecaa9c856b7836a189df53040dba46d",
+  "support_audit_sha256": "746b0b29944e697cf6b9d68a36c5e696b12ab42a8a625b2eb8ac7aa627ca7d61",
+  "normal_protocol_sha256": "4d6d6f2419c518c8a0ca5727f44c5970f1b14e6ab1fecabbd87b3b23992799b3",
+  "peer_protocol_sha256": "8ca339e345ec05193381c2f126ab4d72112dc08003940b191e4aa0326c4a8c7f",
+  "dependencies_sha256": {
+    "scripts/experiment_bank_peer_normal.py": "c0a1d87dc16a5b47b7278e0e0c9f66abe28cfb59fd55e95270ea423fcfbd9103",
+    "scripts/bank_peer_normal.py": "ea73b175ed9a26d8543372b7924104a4c2aa54c0c78cce17160a4a1483ce154d",
+    "scripts/experiment_bank_peer_context.py": "07198778d33e21b59512d33e3fd0d16ccd8252f32953b209e64550b839e1a019",
+    "scripts/build_bank_peer_context.py": "2df1b6acc0fbf0a7d35a2b6417711a87f0fe143d191e48501ea048e399926b35",
+    "scripts/experiment_bank_window_history.py": "dc60e7919f406e500301ec2ccc43b2c0a2193b7908a30fb77016148e392c556f",
+    "scripts/bank_gated_policy.py": "68731e8d91fb40581b12590fefe597dabd7cfe7a0e86a422409ea825c28ed730",
+    "scripts/audit_bank_peer_fusion.py": "eaf95ef81e9614a7a140d31f48293209231e3c37a3784bd6724ed6ca574439e8",
+    "scripts/audit_bank_peer_normal_pair.py": "2cbcd3b129d16345d1e1e06e6f3835429f27f2ba171a13424a24cb3dcad9e910"
+  },
+  "targets": {
+    "precision": 0.9,
+    "recall": 0.8,
+    "each_observed_type_recall": 0.5,
+    "maximum_alert_rate": 0.02
+  },
+  "development_folds": [
+    {
+      "fold": {
+        "id": "2022Q1",
+        "fit_end": "20211231",
+        "development_start": "20220101",
+        "development_end": "20220331",
+        "observed_type4_positives": 18,
+        "observed_type7_positives": 23
+      },
+      "coverage": {
+        "prediction_blocks": [
+          "20211001"
+        ],
+        "meta_rows": 307971,
+        "meta_positives": 609,
+        "warmup_rows_kept_in_base_and_history": 92369,
+        "warmup_positives_kept_in_base": 91
+      },
+      "target_sha256": "02f893147bb010336538c4e4f402dfcbcd179fb2420c71bc35dc427d5305301b"
+    },
+    {
+      "fold": {
+        "id": "2022Q4",
+        "fit_end": "20220930",
+        "development_start": "20221001",
+        "development_end": "20221231",
+        "observed_type4_positives": 271,
+        "observed_type7_positives": 0
+      },
+      "coverage": {
+        "prediction_blocks": [
+          "20211001",
+          "20220101"
+        ],
+        "meta_rows": 1310441,
+        "meta_positives": 4167,
+        "warmup_rows_kept_in_base_and_history": 92369,
+        "warmup_positives_kept_in_base": 91
+      },
+      "target_sha256": "1be6d7b3c79d36bb0c0c383e7f55ac733b5b032b8df155705457d5a2d0d7915d"
+    },
+    {
+      "fold": {
+        "id": "2023Q2",
+        "fit_end": "20230331",
+        "development_start": "20230401",
+        "development_end": "20230630",
+        "observed_type4_positives": 8,
+        "observed_type7_positives": 0
+      },
+      "coverage": {
+        "prediction_blocks": [
+          "20211001",
+          "20220101",
+          "20221001"
+        ],
+        "meta_rows": 1912312,
+        "meta_positives": 6279,
+        "warmup_rows_kept_in_base_and_history": 92369,
+        "warmup_positives_kept_in_base": 91
+      },
+      "target_sha256": "a61131dec27630d19160d8635ffb423c37c07243865b17405eae94354f727e40"
+    },
+    {
+      "fold": {
+        "id": "2023Q4",
+        "fit_end": "20230930",
+        "development_start": "20231001",
+        "development_end": "20231231",
+        "observed_type4_positives": 0,
+        "observed_type7_positives": 0
+      },
+      "coverage": {
+        "prediction_blocks": [
+          "20211001",
+          "20220101",
+          "20221001",
+          "20230401"
+        ],
+        "meta_rows": 2587461,
+        "meta_positives": 8624,
+        "warmup_rows_kept_in_base_and_history": 92369,
+        "warmup_positives_kept_in_base": 91
+      },
+      "target_sha256": "0413275eb3c5b20afa7da9e654e8ba5e249a056ef73f6b6676e7cbb03240f83c"
+    }
+  ],
+  "temporal_prediction_blocks": [
+    {
+      "prediction_start": "20211001",
+      "prediction_end": "20211231",
+      "base_fit_rows": 92369,
+      "base_fit_positives": 91,
+      "prediction_rows": 307971,
+      "prediction_positives": 609,
+      "base_fit_end": "20210930",
+      "reused_supervised_fold": null,
+      "supervised_record_sha256": null
+    },
+    {
+      "prediction_start": "20220101",
+      "prediction_end": "20220930",
+      "base_fit_rows": 400340,
+      "base_fit_positives": 700,
+      "prediction_rows": 1002470,
+      "prediction_positives": 3558,
+      "base_fit_end": "20211231",
+      "reused_supervised_fold": "2022Q1",
+      "supervised_record_sha256": "8e56aea46a669a6e6c5d0ead36239253b17b2a3b0a4ebde74f4951ba40fc1701"
+    },
+    {
+      "prediction_start": "20221001",
+      "prediction_end": "20230331",
+      "base_fit_rows": 1402810,
+      "base_fit_positives": 4258,
+      "prediction_rows": 601871,
+      "prediction_positives": 2112,
+      "base_fit_end": "20220930",
+      "reused_supervised_fold": "2022Q4",
+      "supervised_record_sha256": "f317ca3be29bae893fe3080e5b9941df09d42a31a23ed1bd07077017cbe38d74"
+    },
+    {
+      "prediction_start": "20230401",
+      "prediction_end": "20230930",
+      "base_fit_rows": 2004681,
+      "base_fit_positives": 6370,
+      "prediction_rows": 675149,
+      "prediction_positives": 2345,
+      "base_fit_end": "20230331",
+      "reused_supervised_fold": "2023Q2",
+      "supervised_record_sha256": "f0d697390a37a3b42721a3f811ccde407f3bb2dda23f9155c12f4085d127b29f"
+    }
+  ],
+  "normal_sources": [
+    {
+      "fold": "2022Q1",
+      "source_record": "reports/bank_peer_normal_peer-normal18_2022Q1.json",
+      "existing_record_sha256": "cc427f50cc1b209b2bc21024ce2ee2f715c747b34072d75dfd3c0a10bebbe1bb"
+    },
+    {
+      "fold": "2022Q4",
+      "source_record": "reports/bank_peer_normal_peer-normal18_2022Q4.json",
+      "existing_record_sha256": null
+    },
+    {
+      "fold": "2023Q2",
+      "source_record": "reports/bank_peer_normal_peer-normal18_2023Q2.json",
+      "existing_record_sha256": null
+    },
+    {
+      "fold": "2023Q4",
+      "source_record": "reports/bank_peer_normal_peer-normal18_2023Q4.json",
+      "existing_record_sha256": null
+    }
+  ],
+  "base_supervised": {
+    "configuration": "history142",
+    "algorithm": "xgboost",
+    "rounds": 800,
+    "parameters": {
+      "objective": "binary:logistic",
+      "tree_method": "hist",
+      "device": "cpu",
+      "max_depth": 6,
+      "eta": 0.04,
+      "min_child_weight": 5,
+      "lambda": 5.0,
+      "max_delta_step": 1,
+      "scale_pos_weight": 1,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "max_bin": 2048,
+      "seed": 42,
+      "nthread": 8
+    },
+    "parameters_source": "reports/bank_window_history_training_protocol.json",
+    "parameters_source_sha256": "58d32fa8192743b461befc3910821c68b1561090822f2afe630aff11c70e9c49",
+    "fit_sample_rate": 1.0,
+    "new_warmup_fit": true,
+    "reuse_completed_outer_models": true
+  },
+  "base_normal": {
+    "configuration": "peer-normal18",
+    "fit_sample_rate_of_normals": 1.0,
+    "normal_only_fit": true,
+    "retain_positives_in_supervised_and_history": true,
+    "new_warmup_fit": true,
+    "remaining_three_outer_normal_fits_purpose": "Inputs to learned fusion and strictly past OOF predictions; not the rejected common-OR experiment"
+  },
+  "meta_features": {
+    "score_names": [
+      "history142_logit",
+      "peer_normal18_novelty"
+    ],
+    "supervised_clip_epsilon": 1e-06,
+    "context_names": [
+      "time_bucket",
+      "fund_code",
+      "channel_code",
+      "same_institution",
+      "day_of_week",
+      "sender_7d_count_log",
+      "sender_30d_count_log",
+      "sender_90d_count_log",
+      "sender_90d_distinct_recipients_log",
+      "recipient_90d_count_log",
+      "recipient_bank_90d_count_log",
+      "same_channel_90d_share",
+      "same_fund_90d_share",
+      "same_time_90d_share",
+      "days_since_sender",
+      "days_since_recipient",
+      "sender_all_count_log",
+      "sender_all_distinct_recipients_log",
+      "recipient_all_count_log",
+      "recipient_bank_all_count_log",
+      "same_channel_all_share",
+      "same_fund_all_share",
+      "days_since_first_sender",
+      "days_since_last_sender_all",
+      "days_since_last_recipient_all",
+      "window_sender_count_log",
+      "window_sender_distinct_recipients_log",
+      "window_pair_count_log",
+      "window_sender_pair_share",
+      "window_recipient_count_log",
+      "window_recipient_distinct_senders_log",
+      "window_reciprocal_count_log",
+      "v3_sender_cold_start",
+      "v3_pair_cold_start",
+      "v3_sender_hour_entropy",
+      "v3_hour_surprisal",
+      "v3_hour_circular_distance",
+      "v3_sender_channel_entropy",
+      "v3_sender_fund_entropy",
+      "v3_sender_recipient_entropy",
+      "v3_sender_recipient_concentration",
+      "v3_channel_surprisal",
+      "v3_fund_surprisal",
+      "v3_recipient_surprisal",
+      "v3_window_sender_recipient_entropy",
+      "v3_window_sender_recipient_concentration",
+      "v3_window_sender_channel_entropy",
+      "v3_window_sender_fund_entropy",
+      "v3_window_sender_inflow_count_log",
+      "v3_window_recipient_outflow_count_log",
+      "v4_all_windows_cold",
+      "v4_all_windows_history_count_log",
+      "v4_all_windows_count_log_mean",
+      "v4_all_windows_count_log_std",
+      "v4_all_windows_count_log_zscore",
+      "v4_all_windows_count_log_percentile",
+      "v4_all_windows_recipients_log_mean",
+      "v4_all_windows_recipients_log_std",
+      "v4_all_windows_recipients_log_zscore",
+      "v4_all_windows_recipients_log_percentile",
+      "v4_same_hour_windows_cold",
+      "v4_same_hour_windows_history_count_log",
+      "v4_same_hour_windows_count_log_mean",
+      "v4_same_hour_windows_count_log_std",
+      "v4_same_hour_windows_count_log_zscore",
+      "v4_same_hour_windows_count_log_percentile",
+      "v4_same_hour_windows_recipients_log_mean",
+      "v4_same_hour_windows_recipients_log_std",
+      "v4_same_hour_windows_recipients_log_zscore",
+      "v4_same_hour_windows_recipients_log_percentile",
+      "v5_recipient_all_windows_cold",
+      "v5_recipient_all_windows_history_count_log",
+      "v5_recipient_all_windows_count_log_mean",
+      "v5_recipient_all_windows_count_log_std",
+      "v5_recipient_all_windows_count_log_zscore",
+      "v5_recipient_all_windows_parties_log_mean",
+      "v5_recipient_all_windows_parties_log_std",
+      "v5_recipient_all_windows_parties_log_zscore",
+      "v5_recipient_same_hour_windows_cold",
+      "v5_recipient_same_hour_windows_history_count_log",
+      "v5_recipient_same_hour_windows_count_log_mean",
+      "v5_recipient_same_hour_windows_count_log_std",
+      "v5_recipient_same_hour_windows_count_log_zscore",
+      "v5_recipient_same_hour_windows_parties_log_mean",
+      "v5_recipient_same_hour_windows_parties_log_std",
+      "v5_recipient_same_hour_windows_parties_log_zscore",
+      "v5_peer_all_windows_cold",
+      "v5_peer_all_windows_history_count_log",
+      "v5_peer_all_windows_count_log_mean",
+      "v5_peer_all_windows_count_log_std",
+      "v5_peer_all_windows_count_log_zscore",
+      "v5_peer_all_windows_parties_log_mean",
+      "v5_peer_all_windows_parties_log_std",
+      "v5_peer_all_windows_parties_log_zscore",
+      "v5_peer_same_hour_windows_cold",
+      "v5_peer_same_hour_windows_history_count_log",
+      "v5_peer_same_hour_windows_count_log_mean",
+      "v5_peer_same_hour_windows_count_log_std",
+      "v5_peer_same_hour_windows_count_log_zscore",
+      "v5_peer_same_hour_windows_parties_log_mean",
+      "v5_peer_same_hour_windows_parties_log_std",
+      "v5_peer_same_hour_windows_parties_log_zscore",
+      "v5_current_sender_peer_count_log",
+      "v5_current_sender_count_percentile",
+      "v5_current_sender_parties_percentile",
+      "v5_current_recipient_peer_count_log",
+      "v5_current_recipient_count_percentile",
+      "v5_current_recipient_parties_percentile"
+    ],
+    "categorical_one_hot": [
+      "time_bucket",
+      "fund_code",
+      "channel_code",
+      "same_institution",
+      "day_of_week"
+    ],
+    "categorical_vocabulary_fit_on": "meta_training_rows_only",
+    "unknown_category": "all_zero_one_hot_and_count_in_report",
+    "numeric_scaler_fit_on": "meta_training_rows_only",
+    "numeric_zero_std_scale": 1.0,
+    "keep_reference_absence_flags": true,
+    "raw_amount_inputs_in_meta": false,
+    "base_scores_still_depend_on_amount": true,
+    "never_features": [
+      "label",
+      "anomaly_type",
+      "account_identifier",
+      "outer_future_statistics"
+    ]
+  },
+  "configurations": [
+    {
+      "id": "score-linear",
+      "hidden_layer_sizes": [],
+      "context": false
+    },
+    {
+      "id": "context-linear",
+      "hidden_layer_sizes": [],
+      "context": true
+    },
+    {
+      "id": "context-mlp32x16",
+      "hidden_layer_sizes": [
+        32,
+        16
+      ],
+      "context": true
+    }
+  ],
+  "meta_training": {
+    "implementation": "MLPClassifier; an empty hidden layer tuple is the logistic control",
+    "epochs": 40,
+    "solver": "adam",
+    "activation": "relu",
+    "batch_size": 4096,
+    "learning_rate_init": 0.001,
+    "alpha": 0.001,
+    "random_state": 42,
+    "shuffle_within_past_training_only": true,
+    "early_stopping": false,
+    "tol": 0.0,
+    "n_iter_no_change": 41,
+    "sample_rate_of_eligible_oof_rows": 1.0,
+    "weights": "Normalize mean weight to1: negatives share half, observed positive subtypes equally share half; subtype is used only to create past training weights, never as a model input",
+    "warmup": "20210901-20210930 rows92369/positives91 remain in every later base fit and history. They have no earlier trained model and cannot receive honest OOF scores. Do not use in-sample or future-trained substitute scores."
+  },
+  "evaluation": {
+    "primary": "Original four development populations and all observed subtypes",
+    "controls": [
+      "frozen history142",
+      "frozen peer194",
+      "score-linear",
+      "context-linear"
+    ],
+    "policy": "All distinct inclusive meta-score thresholds; one common threshold for all development folds per candidate; exact integer verification of all four targets; select null on failure",
+    "selection_labels_already_viewed": true,
+    "independent_validation": false,
+    "probability_calibration_proven": false,
+    "no_2024_training_or_selection": true
+  },
+  "artifacts": {
+    "format": "Numeric npz only; allow_pickle=False; finite weights, names, scaler and one-hot schema validated",
+    "replay": "Compare original fitted predictions, exported NumPy forward pass, saved/reloaded forward pass on every development row",
+    "source_identity": "Bind all original temporal row/target hashes and artifact/code/protocol hashes",
+    "pause": "Check STOP between epochs/units and preserve optimizer state, permutation/RNG and completed epoch count before resuming; incomplete fit never counts as complete"
+  },
+  "stage27_next_unit": "27-16: implement OOF preparation and verify only the2021Q4 warmup block, including its two new base fits. Reuse existing outer models. Meta training is a later short unit.",
+  "training_started_at_freeze": false,
+  "new_models_fit_at_freeze": 0,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "limits": "Finite exploration after viewed synthetic labels, not a guaranteed improvement or independent fraud validation. First outer past contains no night positives. No type-specific runtime rules or lower targets."
+}

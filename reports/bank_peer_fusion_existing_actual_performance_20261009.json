@@ -1,0 +1,60 @@
+{
+  "stage": "existing_candidate_full_inference_measured_again",
+  "observed_at_utc": "2026-10-09 10:28:37 UTC",
+  "code_sha256": "9a7b6d120b3d45157537e542298a77e94ebb2301c1ec3be01280be57e0eb49ae",
+  "candidate_record_sha256": "4a6449bacbda061df3c7c9cae8bf87486eda02f50acd0a93b0c040fbc71eb6cf",
+  "score_sha256": "386c46e6d207f6b622b9142a2199c842259d1bd2712046fa0ceb420e67f98f7d",
+  "rows": 385429,
+  "positives": 1034,
+  "threshold": 0.999823525789582,
+  "confusion": {
+    "tp": 585,
+    "fp": 65,
+    "fn": 449,
+    "tn": 384330
+  },
+  "precision": 0.9,
+  "recall": 0.5657640232108317,
+  "average_precision": 0.8385540258246971,
+  "alert_rate": 0.0016864325206458258,
+  "all_saved_scores_exact": true,
+  "types": {
+    "1.0": {
+      "positive": 195,
+      "detected": 86
+    },
+    "2.0": {
+      "positive": 529,
+      "detected": 357
+    },
+    "3.0": {
+      "positive": 253,
+      "detected": 137
+    },
+    "4.0": {
+      "positive": 18,
+      "detected": 0
+    },
+    "5.0": {
+      "positive": 16,
+      "detected": 5
+    },
+    "7.0": {
+      "positive": 23,
+      "detected": 0
+    }
+  },
+  "numeric": {
+    "maximum_absolute_context": 0.9999995827674866,
+    "tree_vs_leaf_sum_max_error": 4.1816383600234985e-07,
+    "float64_addition_max_error": 0.0,
+    "scalar_separate_from_context_bound": true
+  },
+  "new_research_fits": 0,
+  "measurement_not_forecast": true,
+  "relative_amount_new_candidate_performance_measured": false,
+  "seen_synthetic_development_labels": true,
+  "independent_fraud_validation": false,
+  "runtime_model_changed": false,
+  "seconds": 28.872
+}

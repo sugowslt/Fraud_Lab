@@ -1,0 +1,95 @@
+{
+  "stage": "27-51_measured_next_period_support",
+  "daily_ledger_sha256": "962b91e559c4c151358803ff8f2211ac16b87b1556497f42a0bd119689270efb",
+  "original_verification_sha256": "bce08e49cacd39cb8a3405ed26850ff7399d56dac0d06a1afe62424c7ae326a4",
+  "periods": {
+    "initial_fit": {
+      "start": "00000000",
+      "end": "20220228",
+      "rows": 684154,
+      "positives": 1383,
+      "positive_types": {
+        "1.0": 200,
+        "2.0": 718,
+        "3.0": 400,
+        "4.0": 18,
+        "5.0": 30,
+        "7.0": 17
+      }
+    },
+    "calibration_first_half": {
+      "start": "20220301",
+      "end": "20220315",
+      "rows": 50632,
+      "positives": 162,
+      "positive_types": {
+        "1.0": 54,
+        "2.0": 86,
+        "3.0": 15,
+        "4.0": 0,
+        "5.0": 1,
+        "7.0": 6
+      }
+    },
+    "calibration_second_half": {
+      "start": "20220316",
+      "end": "20220331",
+      "rows": 50983,
+      "positives": 189,
+      "positive_types": {
+        "1.0": 39,
+        "2.0": 123,
+        "3.0": 26,
+        "4.0": 0,
+        "5.0": 1,
+        "7.0": 0
+      }
+    },
+    "calibration": {
+      "start": "20220301",
+      "end": "20220331",
+      "rows": 101615,
+      "positives": 351,
+      "positive_types": {
+        "1.0": 93,
+        "2.0": 209,
+        "3.0": 41,
+        "4.0": 0,
+        "5.0": 2,
+        "7.0": 6
+      }
+    },
+    "full_past_fit": {
+      "start": "00000000",
+      "end": "20220331",
+      "rows": 785769,
+      "positives": 1734,
+      "positive_types": {
+        "1.0": 293,
+        "2.0": 927,
+        "3.0": 441,
+        "4.0": 18,
+        "5.0": 32,
+        "7.0": 23
+      }
+    },
+    "development": {
+      "start": "20220401",
+      "end": "20231231",
+      "rows": 2216637,
+      "positives": 8805,
+      "positive_types": {
+        "1.0": 1715,
+        "2.0": 5512,
+        "3.0": 1016,
+        "4.0": 441,
+        "5.0": 117,
+        "7.0": 4
+      }
+    }
+  },
+  "model_performance_estimated": false,
+  "periods_previously_inspected": true,
+  "new_research_fits": 0,
+  "research_fits_total": 79
+}

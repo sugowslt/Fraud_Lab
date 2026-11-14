@@ -1,0 +1,1445 @@
+{
+  "scope": "synthetic AI Hub card label classification; no confirmed real-world fraud finding",
+  "completed_distinct_candidates": 27,
+  "training_scope": "Latest pooled candidates use every 2021Q1-2023Q3 row from both source partitions: 1,359,347 distinct rows, exact duplicates 0. 2023Q4 remains development, excluded from these fits.",
+  "development_scope": "Latest pooled candidates use both2023Q4 partitions:123,622 distinct rows, exact duplicates0.",
+  "retrospective_evaluation_scope": "Latest pooled candidates include all2024 arrivals in strictly prior raw state:469,902 rows,16,394 positives; official validation52,396 rows/1,796 positives reported separately. Neither2024 partition enters model/threshold selection. Already inspected, not new blind holdout.",
+  "official_guide": {
+    "title": "25-year application guide, v1.4(26.07.30)",
+    "url": "https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71925",
+    "sha256": "852196244a40999a62c680f962791952899338086335666fb2a862dc1422646e",
+    "bytes": 5797888,
+    "format": "HWP5",
+    "codebook": {
+      "03": "counterfeit",
+      "05": "electronic_commerce",
+      "09": "suspected_cash_financing",
+      "17": "suspected_illegal_deposit_taking"
+    },
+    "aggregate_provenance": {
+      "merchant_cumulative_bucket": "Amount boundaries confirmed; cumulative cutoff not defined.",
+      "previous_month_count_and_amount": "Field names listed; reference month, entity and update cutoff not defined.",
+      "days_since_last_use": "Reference date minus last-use date; reference date not explicitly approval timestamp."
+    },
+    "bank_time_bucket": "0,3,6,9,12,15,18,21 denote consecutive three-hour intervals; same-bucket ordering unknown.",
+    "card_time_bucket": "Approval hour00-23 gives true clock-hour ordering; same-hour sequence remains unknown."
+  },
+  "candidate_summary": {
+    "static__amount_only__standard": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\amount_only__standard.skops",
+      "feature_count": 1,
+      "tuning_ap": 0.5921151028922239,
+      "evaluation_ap": 0.6661212974535579,
+      "selected_rate": null,
+      "evaluation_at_development_threshold": null,
+      "anomaly_types": null
+    },
+    "static__amount_only__conservative": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\amount_only__conservative.skops",
+      "feature_count": 1,
+      "tuning_ap": 0.5921151028922239,
+      "evaluation_ap": 0.6661212974535579,
+      "selected_rate": null,
+      "evaluation_at_development_threshold": null,
+      "anomaly_types": null
+    },
+    "static__amount_only__expressive": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\amount_only__expressive.skops",
+      "feature_count": 1,
+      "tuning_ap": 0.5921151028922239,
+      "evaluation_ap": 0.6661212974535579,
+      "selected_rate": null,
+      "evaluation_at_development_threshold": null,
+      "anomaly_types": null
+    },
+    "static__all_21__standard": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\all_21__standard.skops",
+      "feature_count": 21,
+      "tuning_ap": 0.9913550654105296,
+      "evaluation_ap": 0.9928220206323265,
+      "selected_rate": "0.03",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1819,
+        "alert_rate": 0.0347163905641652,
+        "precision": 0.9488730071467839,
+        "recall": 0.9610244988864143,
+        "confusion": {
+          "tn": 50507,
+          "fp": 93,
+          "fn": 70,
+          "tp": 1726
+        }
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 796,
+          "missed": 54
+        },
+        "05": {
+          "positives": 30,
+          "detected": 14,
+          "missed": 16
+        },
+        "09": {
+          "positives": 265,
+          "detected": 265,
+          "missed": 0
+        },
+        "17": {
+          "positives": 651,
+          "detected": 651,
+          "missed": 0
+        }
+      }
+    },
+    "static__all_21__conservative": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\all_21__conservative.skops",
+      "feature_count": 21,
+      "tuning_ap": 0.9911310018028869,
+      "evaluation_ap": 0.9925614813961796,
+      "selected_rate": "0.03",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1822,
+        "alert_rate": 0.03477364684327048,
+        "precision": 0.9478594950603733,
+        "recall": 0.9615812917594655,
+        "confusion": {
+          "tn": 50505,
+          "fp": 95,
+          "fn": 69,
+          "tp": 1727
+        }
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 801,
+          "missed": 49
+        },
+        "05": {
+          "positives": 30,
+          "detected": 10,
+          "missed": 20
+        },
+        "09": {
+          "positives": 265,
+          "detected": 265,
+          "missed": 0
+        },
+        "17": {
+          "positives": 651,
+          "detected": 651,
+          "missed": 0
+        }
+      }
+    },
+    "static__all_21__expressive": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\all_21__expressive.skops",
+      "feature_count": 21,
+      "tuning_ap": 0.9914435112097197,
+      "evaluation_ap": 0.9925479535066097,
+      "selected_rate": "0.03",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1802,
+        "alert_rate": 0.034391938315901975,
+        "precision": 0.9489456159822419,
+        "recall": 0.9521158129175946,
+        "confusion": {
+          "tn": 50508,
+          "fp": 92,
+          "fn": 86,
+          "tp": 1710
+        }
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 779,
+          "missed": 71
+        },
+        "05": {
+          "positives": 30,
+          "detected": 15,
+          "missed": 15
+        },
+        "09": {
+          "positives": 265,
+          "detected": 265,
+          "missed": 0
+        },
+        "17": {
+          "positives": 651,
+          "detected": 651,
+          "missed": 0
+        }
+      }
+    },
+    "static__without_merchant_cumulative__standard": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\without_merchant_cumulative__standard.skops",
+      "feature_count": 20,
+      "tuning_ap": 0.9340100141522214,
+      "evaluation_ap": 0.9444147083542481,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1274,
+        "alert_rate": 0.02431483319337354,
+        "precision": 0.9513343799058085,
+        "recall": 0.6748329621380846,
+        "confusion": {
+          "tn": 50538,
+          "fp": 62,
+          "fn": 584,
+          "tp": 1212
+        }
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 683,
+          "missed": 167
+        },
+        "05": {
+          "positives": 30,
+          "detected": 1,
+          "missed": 29
+        },
+        "09": {
+          "positives": 265,
+          "detected": 265,
+          "missed": 0
+        },
+        "17": {
+          "positives": 651,
+          "detected": 263,
+          "missed": 388
+        }
+      }
+    },
+    "static__without_merchant_cumulative__conservative": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\without_merchant_cumulative__conservative.skops",
+      "feature_count": 20,
+      "tuning_ap": 0.9307156146833069,
+      "evaluation_ap": 0.9425331267641807,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1292,
+        "alert_rate": 0.02465837086800519,
+        "precision": 0.9473684210526315,
+        "recall": 0.6815144766146993,
+        "confusion": {
+          "tn": 50532,
+          "fp": 68,
+          "fn": 572,
+          "tp": 1224
+        }
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 696,
+          "missed": 154
+        },
+        "05": {
+          "positives": 30,
+          "detected": 1,
+          "missed": 29
+        },
+        "09": {
+          "positives": 265,
+          "detected": 265,
+          "missed": 0
+        },
+        "17": {
+          "positives": 651,
+          "detected": 262,
+          "missed": 389
+        }
+      }
+    },
+    "static__without_merchant_cumulative__expressive": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\without_merchant_cumulative__expressive.skops",
+      "feature_count": 20,
+      "tuning_ap": 0.9355700429495339,
+      "evaluation_ap": 0.9432535068731795,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1280,
+        "alert_rate": 0.02442934575158409,
+        "precision": 0.94921875,
+        "recall": 0.6765033407572383,
+        "confusion": {
+          "tn": 50535,
+          "fp": 65,
+          "fn": 581,
+          "tp": 1215
+        }
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 682,
+          "missed": 168
+        },
+        "05": {
+          "positives": 30,
+          "detected": 1,
+          "missed": 29
+        },
+        "09": {
+          "positives": 265,
+          "detected": 265,
+          "missed": 0
+        },
+        "17": {
+          "positives": 651,
+          "detected": 267,
+          "missed": 384
+        }
+      }
+    },
+    "static__without_precomputed_history__standard": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\without_precomputed_history__standard.skops",
+      "feature_count": 17,
+      "tuning_ap": 0.8992485421776572,
+      "evaluation_ap": 0.9188444504697441,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1286,
+        "alert_rate": 0.02454385830979464,
+        "precision": 0.9416796267496111,
+        "recall": 0.6742761692650334,
+        "confusion": {
+          "tn": 50525,
+          "fp": 75,
+          "fn": 585,
+          "tp": 1211
+        }
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 701,
+          "missed": 149
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 260,
+          "missed": 5
+        },
+        "17": {
+          "positives": 651,
+          "detected": 250,
+          "missed": 401
+        }
+      }
+    },
+    "static__without_precomputed_history__conservative": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\without_precomputed_history__conservative.skops",
+      "feature_count": 17,
+      "tuning_ap": 0.8967327127915541,
+      "evaluation_ap": 0.9177247586948228,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1294,
+        "alert_rate": 0.02469654172074204,
+        "precision": 0.9358578052550232,
+        "recall": 0.6742761692650334,
+        "confusion": {
+          "tn": 50517,
+          "fp": 83,
+          "fn": 585,
+          "tp": 1211
+        }
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 705,
+          "missed": 145
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 260,
+          "missed": 5
+        },
+        "17": {
+          "positives": 651,
+          "detected": 246,
+          "missed": 405
+        }
+      }
+    },
+    "static__without_precomputed_history__expressive": {
+      "source_report": "reports/card_retraining_experiment.json",
+      "artifact_path": "models\\card_candidates\\without_precomputed_history__expressive.skops",
+      "feature_count": 17,
+      "tuning_ap": 0.9004362077301808,
+      "evaluation_ap": 0.917034046511871,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1283,
+        "alert_rate": 0.024486602030689364,
+        "precision": 0.9392049883086516,
+        "recall": 0.670935412026726,
+        "confusion": {
+          "tn": 50522,
+          "fp": 78,
+          "fn": 591,
+          "tp": 1205
+        }
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 695,
+          "missed": 155
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 258,
+          "missed": 7
+        },
+        "17": {
+          "positives": 651,
+          "detected": 252,
+          "missed": 399
+        }
+      }
+    },
+    "history27__prior_day_history__standard": {
+      "source_report": "reports/card_history_experiment.json",
+      "artifact_path": "models\\card_candidates\\prior_day_history__standard.skops",
+      "feature_count": 27,
+      "tuning_ap": 0.891767010871935,
+      "evaluation_ap": 0.9172085776905647,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1371,
+        "alert_rate": 0.026166119551110773,
+        "precision": 0.9277899343544858,
+        "recall": 0.7082405345211581,
+        "confusion": {
+          "tn": 50501,
+          "fp": 99,
+          "fn": 524,
+          "tp": 1272
+        },
+        "precision_wilson_95": [
+          0.9128606583850214,
+          0.9403286257133583
+        ],
+        "recall_wilson_95": [
+          0.6867906745320144,
+          0.7288014857297623
+        ],
+        "false_alert_rate_among_normal": 0.001956521739130435
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 754,
+          "missed": 96
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 262,
+          "missed": 3
+        },
+        "17": {
+          "positives": 651,
+          "detected": 256,
+          "missed": 395
+        }
+      }
+    },
+    "history27__prior_day_history__conservative": {
+      "source_report": "reports/card_history_experiment.json",
+      "artifact_path": "models\\card_candidates\\prior_day_history__conservative.skops",
+      "feature_count": 27,
+      "tuning_ap": 0.8966545383240174,
+      "evaluation_ap": 0.9199644990468621,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1363,
+        "alert_rate": 0.02601343614016337,
+        "precision": 0.9310344827586207,
+        "recall": 0.7065701559020044,
+        "confusion": {
+          "tn": 50506,
+          "fp": 94,
+          "fn": 527,
+          "tp": 1269
+        },
+        "precision_wilson_95": [
+          0.9163351046424804,
+          0.9433110470141908
+        ],
+        "recall_wilson_95": [
+          0.6850887636399201,
+          0.7271697696678852
+        ],
+        "false_alert_rate_among_normal": 0.001857707509881423
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 758,
+          "missed": 92
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 260,
+          "missed": 5
+        },
+        "17": {
+          "positives": 651,
+          "detected": 251,
+          "missed": 400
+        }
+      }
+    },
+    "history27__prior_day_history__expressive": {
+      "source_report": "reports/card_history_experiment.json",
+      "artifact_path": "models\\card_candidates\\prior_day_history__expressive.skops",
+      "feature_count": 27,
+      "tuning_ap": 0.8823963446506279,
+      "evaluation_ap": 0.9075741259050402,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1352,
+        "alert_rate": 0.025803496450110694,
+        "precision": 0.9260355029585798,
+        "recall": 0.6971046770601337,
+        "confusion": {
+          "tn": 50500,
+          "fp": 100,
+          "fn": 544,
+          "tp": 1252
+        },
+        "precision_wilson_95": [
+          0.9108456561108406,
+          0.9388112064267641
+        ],
+        "recall_wilson_95": [
+          0.6754509831788518,
+          0.7179169973897819
+        ],
+        "false_alert_rate_among_normal": 0.001976284584980237
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 742,
+          "missed": 108
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 264,
+          "missed": 1
+        },
+        "17": {
+          "positives": 651,
+          "detected": 246,
+          "missed": 405
+        }
+      }
+    },
+    "history27__prior_day_history_without_amount__standard": {
+      "source_report": "reports/card_history_experiment.json",
+      "artifact_path": "models\\card_candidates\\prior_day_history_without_amount__standard.skops",
+      "feature_count": 21,
+      "tuning_ap": 0.4502023850349593,
+      "evaluation_ap": 0.49073069697463767,
+      "selected_rate": "0.01",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 735,
+        "alert_rate": 0.014027788380792426,
+        "precision": 0.85578231292517,
+        "recall": 0.3502227171492205,
+        "confusion": {
+          "tn": 50494,
+          "fp": 106,
+          "fn": 1167,
+          "tp": 629
+        },
+        "precision_wilson_95": [
+          0.8285333987426114,
+          0.8793315887403449
+        ],
+        "recall_wilson_95": [
+          0.3285014031326251,
+          0.37258337999459956
+        ],
+        "false_alert_rate_among_normal": 0.0020948616600790513
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 226,
+          "missed": 624
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 265,
+          "missed": 0
+        },
+        "17": {
+          "positives": 651,
+          "detected": 138,
+          "missed": 513
+        }
+      }
+    },
+    "history27__prior_day_history_without_amount__conservative": {
+      "source_report": "reports/card_history_experiment.json",
+      "artifact_path": "models\\card_candidates\\prior_day_history_without_amount__conservative.skops",
+      "feature_count": 21,
+      "tuning_ap": 0.4587168428857122,
+      "evaluation_ap": 0.5062568547812392,
+      "selected_rate": "0.01",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 774,
+        "alert_rate": 0.014772120009161005,
+        "precision": 0.8333333333333334,
+        "recall": 0.3591314031180401,
+        "confusion": {
+          "tn": 50471,
+          "fp": 129,
+          "fn": 1151,
+          "tp": 645
+        },
+        "precision_wilson_95": [
+          0.8054453943176614,
+          0.8579288629279234
+        ],
+        "recall_wilson_95": [
+          0.337266329902751,
+          0.38159779697898816
+        ],
+        "false_alert_rate_among_normal": 0.002549407114624506
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 232,
+          "missed": 618
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 265,
+          "missed": 0
+        },
+        "17": {
+          "positives": 651,
+          "detected": 148,
+          "missed": 503
+        }
+      }
+    },
+    "history27__prior_day_history_without_amount__expressive": {
+      "source_report": "reports/card_history_experiment.json",
+      "artifact_path": "models\\card_candidates\\prior_day_history_without_amount__expressive.skops",
+      "feature_count": 21,
+      "tuning_ap": 0.44509651845604614,
+      "evaluation_ap": 0.4949362384756043,
+      "selected_rate": null,
+      "evaluation_at_development_threshold": null,
+      "anomaly_types": null
+    },
+    "history31__prior_day_history__standard": {
+      "source_report": "reports/card_history_merchant_experiment.json",
+      "artifact_path": "models\\card_history_merchant_candidates\\prior_day_history__standard.skops",
+      "feature_count": 31,
+      "tuning_ap": 0.9566809976982841,
+      "evaluation_ap": 0.9561665055870426,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1290,
+        "alert_rate": 0.02462020001526834,
+        "precision": 0.9736434108527132,
+        "recall": 0.6993318485523385,
+        "confusion": {
+          "tn": 50566,
+          "fp": 34,
+          "fn": 540,
+          "tp": 1256
+        },
+        "precision_wilson_95": [
+          0.9633958424005298,
+          0.9810784528611356
+        ],
+        "recall_wilson_95": [
+          0.6777177286646151,
+          0.7200950878426472
+        ],
+        "false_alert_rate_among_normal": 0.0006719367588932806
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 642,
+          "missed": 208
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 247,
+          "missed": 18
+        },
+        "17": {
+          "positives": 651,
+          "detected": 367,
+          "missed": 284
+        }
+      }
+    },
+    "history31__prior_day_history__conservative": {
+      "source_report": "reports/card_history_merchant_experiment.json",
+      "artifact_path": "models\\card_history_merchant_candidates\\prior_day_history__conservative.skops",
+      "feature_count": 31,
+      "tuning_ap": 0.9504554971864084,
+      "evaluation_ap": 0.951513968381336,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1309,
+        "alert_rate": 0.024982823116268416,
+        "precision": 0.9648586707410237,
+        "recall": 0.7032293986636972,
+        "confusion": {
+          "tn": 50554,
+          "fp": 46,
+          "fn": 533,
+          "tp": 1263
+        },
+        "precision_wilson_95": [
+          0.9534454784808195,
+          0.9735514500692684
+        ],
+        "recall_wilson_95": [
+          0.6816859613997833,
+          0.7239053180000791
+        ],
+        "false_alert_rate_among_normal": 0.0009090909090909091
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 660,
+          "missed": 190
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 242,
+          "missed": 23
+        },
+        "17": {
+          "positives": 651,
+          "detected": 361,
+          "missed": 290
+        }
+      }
+    },
+    "history31__prior_day_history__expressive": {
+      "source_report": "reports/card_history_merchant_experiment.json",
+      "artifact_path": "models\\card_history_merchant_candidates\\prior_day_history__expressive.skops",
+      "feature_count": 31,
+      "tuning_ap": 0.9584014706439133,
+      "evaluation_ap": 0.9542979366729522,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1261,
+        "alert_rate": 0.024066722650584012,
+        "precision": 0.9770023790642347,
+        "recall": 0.6859688195991092,
+        "confusion": {
+          "tn": 50571,
+          "fp": 29,
+          "fn": 564,
+          "tp": 1232
+        },
+        "precision_wilson_95": [
+          0.9671668553407315,
+          0.983940488279746
+        ],
+        "recall_wilson_95": [
+          0.6641260173509201,
+          0.7070177835245705
+        ],
+        "false_alert_rate_among_normal": 0.0005731225296442688
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 602,
+          "missed": 248
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 242,
+          "missed": 23
+        },
+        "17": {
+          "positives": 651,
+          "detected": 388,
+          "missed": 263
+        }
+      }
+    },
+    "extra_trees__prior_day_history__standard__extra_trees": {
+      "source_report": "reports/card_history_extra_trees_experiment.json",
+      "artifact_path": "models\\card_history_extra_trees_candidates\\prior_day_history__standard__extra_trees.skops",
+      "feature_count": 31,
+      "tuning_ap": 0.9150281734048912,
+      "evaluation_ap": 0.9341381264984884,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1336,
+        "alert_rate": 0.025498129628215894,
+        "precision": 0.9505988023952096,
+        "recall": 0.7071269487750557,
+        "confusion": {
+          "tn": 50534,
+          "fp": 66,
+          "fn": 526,
+          "tp": 1270
+        },
+        "precision_wilson_95": [
+          0.9376316994775488,
+          0.9609820820811593
+        ],
+        "recall_wilson_95": [
+          0.685656029363622,
+          0.7277137129288405
+        ],
+        "false_alert_rate_among_normal": 0.0013043478260869566
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 721,
+          "missed": 129
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 265,
+          "missed": 0
+        },
+        "17": {
+          "positives": 651,
+          "detected": 284,
+          "missed": 367
+        }
+      }
+    },
+    "type_balanced__prior_day_history__standard__type_balanced": {
+      "source_report": "reports/card_history_type_balanced_experiment.json",
+      "artifact_path": "models\\card_history_type_balanced_candidates\\prior_day_history__standard__type_balanced.skops",
+      "feature_count": 31,
+      "tuning_ap": 0.9455073638886011,
+      "evaluation_ap": 0.9356155724437247,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1333,
+        "alert_rate": 0.025440873349110618,
+        "precision": 0.9489872468117029,
+        "recall": 0.7043429844097996,
+        "confusion": {
+          "tn": 50532,
+          "fp": 68,
+          "fn": 531,
+          "tp": 1265
+        },
+        "precision_wilson_95": [
+          0.9358322607650893,
+          0.9595618729984936
+        ],
+        "recall_wilson_95": [
+          0.6828200783500483,
+          0.7249936190191283
+        ],
+        "false_alert_rate_among_normal": 0.0013438735177865612
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 635,
+          "missed": 215
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 257,
+          "missed": 8
+        },
+        "17": {
+          "positives": 651,
+          "detected": 373,
+          "missed": 278
+        }
+      }
+    },
+    "pooled_day__prior_day_history__expressive": {
+      "source_report": "reports/card_history_pooled_experiment.json",
+      "artifact_path": "models\\card_history_pooled_candidates\\prior_day_history__expressive.skops",
+      "feature_count": 31,
+      "tuning_ap": 0.9594230048860467,
+      "evaluation_ap": 0.9512955012308261,
+      "evaluation_all_2024_ap": 0.9550434887120999,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1328,
+        "alert_rate": 0.025345446217268496,
+        "precision": 0.9713855421686747,
+        "recall": 0.7182628062360802,
+        "confusion": {
+          "tn": 50562,
+          "fp": 38,
+          "fn": 506,
+          "tp": 1290
+        },
+        "precision_wilson_95": [
+          0.9609694124395115,
+          0.9790824170842584
+        ],
+        "recall_wilson_95": [
+          0.6970093861898236,
+          0.738584535795782
+        ],
+        "false_alert_rate_among_normal": 0.0007509881422924901
+      },
+      "evaluation_all_2024_at_development_threshold": {
+        "rows": 469902,
+        "positives": 16394,
+        "alerts": 12182,
+        "alert_rate": 0.025924554481572753,
+        "precision": 0.9768510917747496,
+        "recall": 0.7258753202391118,
+        "confusion": {
+          "tn": 453226,
+          "fp": 282,
+          "fn": 4494,
+          "tp": 11900
+        },
+        "precision_wilson_95": [
+          0.9740266117448625,
+          0.9793749271854125
+        ],
+        "recall_wilson_95": [
+          0.7189947297349341,
+          0.7326500808700726
+        ],
+        "false_alert_rate_among_normal": 0.0006218192402339098
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 628,
+          "missed": 222
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 236,
+          "missed": 29
+        },
+        "17": {
+          "positives": 651,
+          "detected": 426,
+          "missed": 225
+        }
+      },
+      "anomaly_types_all_2024": {
+        "03": {
+          "positives": 7593,
+          "detected": 5652,
+          "missed": 1941
+        },
+        "05": {
+          "positives": 325,
+          "detected": 1,
+          "missed": 324
+        },
+        "09": {
+          "positives": 2606,
+          "detected": 2350,
+          "missed": 256
+        },
+        "17": {
+          "positives": 5870,
+          "detected": 3897,
+          "missed": 1973
+        }
+      },
+      "fit_rows": 1359347,
+      "development_rows": 123622,
+      "duplicate_audit": {
+        "fit": {
+          "source_rows": 1359347,
+          "retained_rows": 1359347,
+          "exact_duplicate_rows_removed": 0,
+          "identical_source_input_label_disagreements": 0,
+          "unique_history_events": 1359347
+        },
+        "development": {
+          "source_rows": 123622,
+          "retained_rows": 123622,
+          "exact_duplicate_rows_removed": 0,
+          "identical_source_input_label_disagreements": 0,
+          "unique_history_events": 123622
+        },
+        "evaluation": {
+          "source_rows": 469902,
+          "retained_rows": 469902,
+          "exact_duplicate_rows_removed": 0,
+          "identical_source_input_label_disagreements": 0,
+          "unique_history_events": 469902
+        }
+      }
+    },
+    "pooled_day__raw_only__expressive": {
+      "source_report": "reports/card_history_pooled_experiment.json",
+      "artifact_path": "models\\card_history_pooled_candidates\\raw_only__expressive.skops",
+      "feature_count": 17,
+      "tuning_ap": 0.8991351795132531,
+      "evaluation_ap": 0.9166294609210993,
+      "evaluation_all_2024_ap": 0.9211152902167018,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1268,
+        "alert_rate": 0.02420032063516299,
+        "precision": 0.9400630914826499,
+        "recall": 0.6636971046770601,
+        "confusion": {
+          "tn": 50524,
+          "fp": 76,
+          "fn": 604,
+          "tp": 1192
+        },
+        "precision_wilson_95": [
+          0.925620994899841,
+          0.9518468626386317
+        ],
+        "recall_wilson_95": [
+          0.6415185687813117,
+          0.6851768727078923
+        ],
+        "false_alert_rate_among_normal": 0.0015019762845849803
+      },
+      "evaluation_all_2024_at_development_threshold": {
+        "rows": 469902,
+        "positives": 16394,
+        "alerts": 11725,
+        "alert_rate": 0.02495201127043511,
+        "precision": 0.9462686567164179,
+        "recall": 0.6767719897523484,
+        "confusion": {
+          "tn": 452878,
+          "fp": 630,
+          "fn": 5299,
+          "tp": 11095
+        },
+        "precision_wilson_95": [
+          0.9420391117283221,
+          0.9502058757021953
+        ],
+        "recall_wilson_95": [
+          0.6695718197843303,
+          0.683889336341327
+        ],
+        "false_alert_rate_among_normal": 0.0013891706430757562
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 686,
+          "missed": 164
+        },
+        "05": {
+          "positives": 30,
+          "detected": 0,
+          "missed": 30
+        },
+        "09": {
+          "positives": 265,
+          "detected": 255,
+          "missed": 10
+        },
+        "17": {
+          "positives": 651,
+          "detected": 251,
+          "missed": 400
+        }
+      },
+      "anomaly_types_all_2024": {
+        "03": {
+          "positives": 7593,
+          "detected": 6332,
+          "missed": 1261
+        },
+        "05": {
+          "positives": 325,
+          "detected": 0,
+          "missed": 325
+        },
+        "09": {
+          "positives": 2606,
+          "detected": 2526,
+          "missed": 80
+        },
+        "17": {
+          "positives": 5870,
+          "detected": 2237,
+          "missed": 3633
+        }
+      },
+      "fit_rows": 1359347,
+      "development_rows": 123622,
+      "duplicate_audit": {
+        "fit": {
+          "source_rows": 1359347,
+          "retained_rows": 1359347,
+          "exact_duplicate_rows_removed": 0,
+          "identical_source_input_label_disagreements": 0,
+          "unique_history_events": 1359347
+        },
+        "development": {
+          "source_rows": 123622,
+          "retained_rows": 123622,
+          "exact_duplicate_rows_removed": 0,
+          "identical_source_input_label_disagreements": 0,
+          "unique_history_events": 123622
+        },
+        "evaluation": {
+          "source_rows": 469902,
+          "retained_rows": 469902,
+          "exact_duplicate_rows_removed": 0,
+          "identical_source_input_label_disagreements": 0,
+          "unique_history_events": 469902
+        }
+      }
+    },
+    "pooled_hour__prior_hour_history__expressive": {
+      "source_report": "reports/card_history_pooled_hour_experiment.json",
+      "artifact_path": "models\\card_history_pooled_hour_candidates\\prior_hour_history__expressive.skops",
+      "feature_count": 36,
+      "tuning_ap": 0.9595948247219489,
+      "evaluation_ap": 0.9537902287423389,
+      "evaluation_all_2024_ap": 0.9573213779912497,
+      "selected_rate": "0.02",
+      "evaluation_at_development_threshold": {
+        "rows": 52396,
+        "positives": 1796,
+        "alerts": 1363,
+        "alert_rate": 0.02601343614016337,
+        "precision": 0.9677182685253118,
+        "recall": 0.7344097995545658,
+        "confusion": {
+          "tn": 50556,
+          "fp": 44,
+          "fn": 477,
+          "tp": 1319
+        },
+        "precision_wilson_95": [
+          0.9569419579206399,
+          0.9758655683451097
+        ],
+        "recall_wilson_95": [
+          0.7134997855344645,
+          0.7543191970061986
+        ],
+        "false_alert_rate_among_normal": 0.0008695652173913044
+      },
+      "evaluation_all_2024_at_development_threshold": {
+        "rows": 469902,
+        "positives": 16394,
+        "alerts": 12416,
+        "alert_rate": 0.02642253065532813,
+        "precision": 0.9772068298969072,
+        "recall": 0.7400878370135415,
+        "confusion": {
+          "tn": 453225,
+          "fp": 283,
+          "fn": 4261,
+          "tp": 12133
+        },
+        "precision_wilson_95": [
+          0.9744303466347795,
+          0.9796881128713208
+        ],
+        "recall_wilson_95": [
+          0.7333184645674586,
+          0.7467447205638691
+        ],
+        "false_alert_rate_among_normal": 0.0006240242730006967
+      },
+      "anomaly_types": {
+        "03": {
+          "positives": 850,
+          "detected": 656,
+          "missed": 194
+        },
+        "05": {
+          "positives": 30,
+          "detected": 2,
+          "missed": 28
+        },
+        "09": {
+          "positives": 265,
+          "detected": 247,
+          "missed": 18
+        },
+        "17": {
+          "positives": 651,
+          "detected": 414,
+          "missed": 237
+        }
+      },
+      "anomaly_types_all_2024": {
+        "03": {
+          "positives": 7593,
+          "detected": 5874,
+          "missed": 1719
+        },
+        "05": {
+          "positives": 325,
+          "detected": 3,
+          "missed": 322
+        },
+        "09": {
+          "positives": 2606,
+          "detected": 2422,
+          "missed": 184
+        },
+        "17": {
+          "positives": 5870,
+          "detected": 3834,
+          "missed": 2036
+        }
+      },
+      "fit_rows": 1359347,
+      "development_rows": 123622,
+      "duplicate_audit": {
+        "fit": {
+          "source_rows": 1359347,
+          "retained_rows": 1359347,
+          "exact_duplicate_rows_removed": 0,
+          "identical_source_input_label_disagreements": 0,
+          "unique_history_events": 1359347
+        },
+        "development": {
+          "source_rows": 123622,
+          "retained_rows": 123622,
+          "exact_duplicate_rows_removed": 0,
+          "identical_source_input_label_disagreements": 0,
+          "unique_history_events": 123622
+        },
+        "evaluation": {
+          "source_rows": 469902,
+          "retained_rows": 469902,
+          "exact_duplicate_rows_removed": 0,
+          "identical_source_input_label_disagreements": 0,
+          "unique_history_events": 469902
+        }
+      }
+    }
+  },
+  "release_ready": false,
+  "blockers": [
+    "Runtime card scoring has no durable card/merchant history state or parity tests.",
+    "Unverified original aggregate provenance blocks all-21 operational promotion.",
+    "Corrected pooled hour36 model detects3/325 electronic-commerce examples in full2024 at the fixed development operating point; one specialist objective is prepared to test this failure.",
+    "Synthetic-label metrics do not establish real-world fraud performance or unknown-exception detection.",
+    "2023Q4 remains independent development, so latest learned candidates do not yet include every pre2024 label. Frozen-config final refit is planned with threshold drift evaluated without selecting on2024."
+  ],
+  "fit_positive_type_counts_training_partition": {
+    "03": 20299,
+    "05": 1124,
+    "09": 7378,
+    "17": 17340
+  },
+  "meaning_of_output": "Rank score and threshold-based human-review alert for similarity to dataset anomalous labels; not proof of criminal intent.",
+  "subtype_05_findings": {
+    "all21_unverified_aggregates": "10 to 15 of 30 detected at selected threshold; unsafe feature cutoff remains unresolved.",
+    "without_merchant_cumulative": "1 of 30 detected.",
+    "raw17_and_strict_history_and_extra_trees_and_type_balanced": "0 of 30 at selected development threshold.",
+    "amount_only": "No operating point met development precision floor; do not describe as 0/30 at a selected operating point.",
+    "pooled_all_2024": "Raw17 0/325; strict day31 1/325; strict hour36 3/325. In raw17,274/325 appear in input vectors also seen with normal labels; adding strict history reduces this to2/325, so collisions alone do not explain the remaining failure."
+  },
+  "legacy_23_candidate_scope": {
+    "fit": "100% of 2021Q1-2023Q3 training partition (1,208,562 rows); past validation partition not included yet",
+    "development": "2023Q4 training partition, 109,817 rows",
+    "evaluation": "2024 validation partition, 52,396 rows, 1,796 positives; already inspected, not a new blind holdout",
+    "history_limitation": "2024 histories reflected only validation-partition arrivals; they are not the corrected complete-state estimates."
+  },
+  "specialist05_hypothesis": {
+    "report": "reports/card_specialist_experiment.json",
+    "development_subtype05_ap": 0.27828173056678346,
+    "all_2024_subtype05_ap": 0.07757890797916071,
+    "fit05_rows": 1274,
+    "combined_all_2024": {
+      "rows": 469902,
+      "positives": 16394,
+      "alerts": 12446,
+      "alert_rate": 0.026486373754527538,
+      "precision": 0.9750120520649205,
+      "recall": 0.7402098328656825,
+      "confusion": {
+        "tn": 453197,
+        "fp": 311,
+        "fn": 4259,
+        "tp": 12135
+      },
+      "precision_wilson_95": [
+        0.9721197657080144,
+        0.9776112038878043
+      ],
+      "recall_wilson_95": [
+        0.7334414540531843,
+        0.7468656656234337
+      ],
+      "false_alert_rate_among_normal": 0.0006857651904707304,
+      "subtypes": {
+        "03": {
+          "positives": 7593,
+          "detected": 5874
+        },
+        "05": {
+          "positives": 325,
+          "detected": 5
+        },
+        "09": {
+          "positives": 2606,
+          "detected": 2422
+        },
+        "17": {
+          "positives": 5870,
+          "detected": 3834
+        }
+      },
+      "additional_alerts_over_general": 30,
+      "additional_normal_false_alerts_over_general": 28
+    },
+    "interpretation": "Development-bounded combination did not generalize: only2 extra subtype05 detections and28 added normal false alerts in2024. No claim of solving05."
+  }
+}

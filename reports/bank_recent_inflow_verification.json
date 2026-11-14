@@ -1,0 +1,52 @@
+{
+  "stage": "27-52_independent_native_policy_metrics_verified",
+  "plan_sha256": "2fa1c54b844ee0e1c4118029669ec938ef059957faceb8ee05509f0c0cf06688",
+  "selection_sha256": "03d2418ebf9725b025e161ed347616bf9018e6bc67ad7fe9df7c28072fbdb231",
+  "evaluation_sha256": "237020409234d4008338816b83b7e5b016b24a00c6a237660ade57904b04a836",
+  "native_fits": {
+    "142-initial_fit": {
+      "features": 142,
+      "rounds": 800,
+      "actual_max_depth": 6,
+      "actual_base_score": 0.0020214748,
+      "tree_dump_sha256": "ceac29e935ba4cd04fbb338a8790ec8003c5be278e452d452906ad73f53da181"
+    },
+    "148-initial_fit": {
+      "features": 148,
+      "rounds": 800,
+      "actual_max_depth": 6,
+      "actual_base_score": 0.0020214748,
+      "tree_dump_sha256": "8038dd686923a2331a653e3a037819474feb1c2bc23585d8f277a7940ae4b531"
+    },
+    "142-full_past_fit": {
+      "features": 142,
+      "rounds": 800,
+      "actual_max_depth": 6,
+      "actual_base_score": 0.0022067553,
+      "tree_dump_sha256": "9f982b691cffb010f88488684914cd22499dbf9b253a0b82f7f7b1be404bcf13"
+    },
+    "148-full_past_fit": {
+      "features": 148,
+      "rounds": 800,
+      "actual_max_depth": 6,
+      "actual_base_score": 0.0022067553,
+      "tree_dump_sha256": "228f37904f5280b0b02da3bb6fe98039572226b3e227a4860ba309315b387ca7"
+    }
+  },
+  "development": {
+    "142": {
+      "all_goals_eligible_thresholds": 0,
+      "all_batch_predictions_exact": true
+    },
+    "148": {
+      "all_goals_eligible_thresholds": 0,
+      "all_batch_predictions_exact": true
+    }
+  },
+  "new_research_fits": 0,
+  "verified_new_fits": 4,
+  "research_fits_total": 83,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "seconds": 22.461
+}

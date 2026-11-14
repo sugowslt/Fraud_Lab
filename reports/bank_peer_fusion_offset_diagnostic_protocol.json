@@ -1,0 +1,42 @@
+{
+  "protocol_id": "bank-peer-fusion-offset-no-fit-mechanism-numerics-20261008",
+  "prior_state_sha256": "2316b2c492dcd3bc4ce7d3be610e0f580523269273181f76812dabdeed4295f2",
+  "protocol_code_sha256": "3de5a81611018cf46bf3d045d2bc72f1ed6b8fbc9e0c0b383cd73162cffe1c2c",
+  "planned_new_fits": 0,
+  "past_root_snapshots_before_completed_trees": [
+    0,
+    24,
+    49
+  ],
+  "candidate_record_sha256": "66050a4bdb5eedc89e1f772ceebf1819ae2e40c37f7dc024d3612748e8241f19",
+  "source_checkpoint_sha256": "5f5794932fe6d4405cce44807c0e15eddcb5465c642bee2499f2099ad09181aa",
+  "source_processor_sha256": "d0fe17cd5bcce54508faf7ff77dd638da7393010141215b2f5bdf0e6fcc54015",
+  "fit_scope": "All307971 eligible past OOF only, native float32 labels/weights/probabilities; no development-label split calculations",
+  "split_scope": "Every distinct finite float32 threshold of all123 encoded columns, ties together; valid children H>=10; float64 cumulative sums of native-rounded gradients/Hessians",
+  "split_limit": "Three declared snapshots only; diagnostic superset of histogram cuts, not exact replay of native bin construction/reduction or all50 rounds",
+  "root_gain": "w=clip(-G/(H+lambda),-max_delta_step,+max_delta_step); gain=-(2*G*w+(H+lambda)*w*w); split=left+right-parent",
+  "unrestricted_reference": "Same past derivatives/cuts with max_delta_step0 only as analytical loss reference; not a fitted model or new proposed setting",
+  "same_saturated_child_proof": "When parent and both children use the same clipped weight1, split gain=-lambda=-10; eta is applied after tree structure",
+  "inference_contract_version": 1,
+  "new_formula": "sigmoid(float64(explicit_aligned_float32_base_margin)+float64(native_zero_margin_tree_output))",
+  "margin_validation": "Required explicit finite aligned native float32 history142_logit; validate row/version binding before constructing a separate internal zero-margin DMatrix",
+  "numeric_tolerance": 1e-05,
+  "absolute_correction_bound": 1.0,
+  "leaf_reference": "Native per-row leaf IDs with stored float32 leaf values summed in float64; verifies tree-only error and actual correction bound",
+  "same_matrix_margin_mutation": false,
+  "new_scores_separate_from_original_native_scores": true,
+  "verification": "Full original checkpoint/processor reload new-composition scores exact; retain native scores/failure; compare diagnostics/exchanges/bound without selecting policy",
+  "new_numeric_contract_not_old_contract_success": true,
+  "no_new_ranking_capacity_from_reusing_same_trees": true,
+  "old_protocol_tolerance_or_source_changed": false,
+  "independent_fraud_validation": false,
+  "common_policy_selected": false,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "official_sources": {
+    "gain_and_clipping": "https://raw.githubusercontent.com/dmlc/xgboost/v3.4.1/src/tree/param.h",
+    "logistic_derivatives": "https://raw.githubusercontent.com/dmlc/xgboost/v3.4.1/src/objective/regression_loss.h",
+    "sample_weight_application": "https://raw.githubusercontent.com/dmlc/xgboost/v3.4.1/src/objective/regression_obj.cu",
+    "base_margin": "https://xgboost.readthedocs.io/en/stable/tutorials/intercept.html"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "stage": "peer_context_input_replay_verified",
+  "protocol_sha256": "8ca339e345ec05193381c2f126ab4d72112dc08003940b191e4aa0326c4a8c7f",
+  "verification_code_sha256": "11fb8ddde129f258f3054d4d1d127123a16b56259c408eef8f908f4eb59eba66",
+  "cache_sha256": "1575a1ba7c25170476141ee909f634a6485b74f7c1939ad60e514dd6db132c7c",
+  "past_rows": 3002406,
+  "features": 194,
+  "extension_features": 52,
+  "ordered_source_identity_sha256": "96213efbcce171639e972a6be2d8b3af616ae7e82ec02366a08ce77ba4633b5b",
+  "complete_windows": 5891,
+  "replayed_windows": 108,
+  "replayed_rows": 51933,
+  "all_past_hard_case_rows_replayed": 68,
+  "development_rows": 1337000,
+  "folds": {
+    "2022Q1": {
+      "development_rows": 385429,
+      "cold_positives": 12,
+      "cold_positives_with_population_reference": 12,
+      "cold_positives_with_recipient_reference": 8,
+      "night_positives": 23,
+      "night_positives_with_same_hour_population_reference": 23
+    },
+    "2022Q4": {
+      "development_rows": 292810,
+      "cold_positives": 1,
+      "cold_positives_with_population_reference": 1,
+      "cold_positives_with_recipient_reference": 1,
+      "night_positives": 0,
+      "night_positives_with_same_hour_population_reference": 0
+    },
+    "2023Q2": {
+      "development_rows": 336185,
+      "cold_positives": 2,
+      "cold_positives_with_population_reference": 2,
+      "cold_positives_with_recipient_reference": 0,
+      "night_positives": 0,
+      "night_positives_with_same_hour_population_reference": 0
+    },
+    "2023Q4": {
+      "development_rows": 322576,
+      "cold_positives": 0,
+      "cold_positives_with_population_reference": 0,
+      "cold_positives_with_recipient_reference": 0,
+      "night_positives": 0,
+      "night_positives_with_same_hour_population_reference": 0
+    }
+  },
+  "training_started": false,
+  "new_model_fits": 0,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "evaluation_limit": "Input integrity and availability verification only. Replay uses the same feature functions with hand-computed unit expectations; not an independent reimplementation or model performance validation. All source identities checked; fixed sampled buckets and all hard-case buckets replayed. No2024 rows in feature preparation or selection."
+}

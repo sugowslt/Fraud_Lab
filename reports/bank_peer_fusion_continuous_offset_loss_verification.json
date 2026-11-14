@@ -1,0 +1,17 @@
+{
+  "diagnostic_sha256": "43ffad9ad17cfb7e2358b207519d97f83e00d709266c54f5946c9fe4cdb79032",
+  "protocol_sha256": "4928dc87d2e4cb5ca7857bcd24cdc6b3b137644aa311bd948b45022d5d0475b7",
+  "verifier_sha256": "1ff89a98b64682bb20ffe4c827f432d6c85e553e605ff2ec18aa33343e096832",
+  "repair_protocol_sha256": "56cf6976a943e640ed23ab4fa257fe9759a3513e349374031c82605efa091fdf",
+  "whole_past_rows_verified": 307971,
+  "whole_development_rows_verified": 385429,
+  "all_past_support_paths_verified": 246376800,
+  "all_relevant_development_paths_verified": 904000,
+  "independent_input_reconstruction_exact": true,
+  "all_ledger_ranks_ties_transitions_distributions_exact": true,
+  "all_positive_and_normal_alert_paths_exact": true,
+  "new_models_fit": 0,
+  "independent_fraud_validation": false,
+  "operational_release_ready": false,
+  "seconds": 87.7223493999918
+}

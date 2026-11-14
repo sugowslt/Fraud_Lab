@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "original_protocol_sha256": "4928dc87d2e4cb5ca7857bcd24cdc6b3b137644aa311bd948b45022d5d0475b7",
+  "diagnostic_sha256": "43ffad9ad17cfb7e2358b207519d97f83e00d709266c54f5946c9fe4cdb79032",
+  "original_verifier_sha256": "7d7e74e6c4b7b2d17a5f2a608af4a8fc6d35fe2bebb5dbeda5ef9712933186b1",
+  "verifier_sha256": "1ff89a98b64682bb20ffe4c827f432d6c85e553e605ff2ec18aa33343e096832",
+  "tests_sha256": "4f1c4bc1b0d6d1ce96257eb7b8271f94bc378df80c8678bae254bfc97b753c00",
+  "reason": "Actual TypeError: matrix() takes from 8 to 10 positional arguments but 11 were given",
+  "change": "Remove unsupported processor_sha256 argument; explicitly bind labels/weights keywords to frozen independent matrix API; add verification source binding. Original code, original declaration, measured diagnosis and outputs unchanged.",
+  "numeric_selection_conditions_changed": false,
+  "new_models_fit": 0,
+  "declared_before_reverification": true
+}

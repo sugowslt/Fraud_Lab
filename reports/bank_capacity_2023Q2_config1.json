@@ -1,0 +1,469 @@
+{
+  "stage": "completed_one_capacity_unit",
+  "signature": {
+    "capacity_plan_sha256": "554fef5806440774f613394f56ea5a378f74d749aa2ae29465cc333d476f704b",
+    "parent_protocol_sha256": "04c88b8a3b7d84a6b2214a0b7c9a3585cbb41a6a41a4a065a16bbd3b753fbbff",
+    "code_sha256": "2dee6e925d7b818b488f0c4dc7093182f8f35e60dd87b84711a1657e6e7e47d3",
+    "feature_preparation_code_sha256": "47137ca2649b464be2113944ef5ac10c530fe8800d288b26b522dec4d4a78337",
+    "fold": {
+      "id": "2023Q2",
+      "fit_end": "20230331",
+      "development_start": "20230401",
+      "development_end": "20230630",
+      "observed_type4_positives": 8,
+      "observed_type7_positives": 0
+    },
+    "configuration": 1,
+    "parameters": {
+      "max_iter": 800,
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0,
+      "random_state": 42,
+      "early_stopping": false,
+      "class_weight": null
+    },
+    "population": {
+      "fit_rows": 2004681,
+      "development_rows": 336185,
+      "fit_sample_rate": 1.0,
+      "fit_positive_types": {
+        "1.0": 1265,
+        "2.0": 3551,
+        "3.0": 987,
+        "4.0": 442,
+        "5.0": 98,
+        "7.0": 27
+      },
+      "development_positive_types": {
+        "1.0": 218,
+        "2.0": 596,
+        "3.0": 110,
+        "4.0": 8,
+        "5.0": 17
+      },
+      "unseen_positive_types": [],
+      "category_vocabulary_from_fit_only": {
+        "2": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "3": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ]
+      },
+      "raw_category_mappings": {
+        "자금구분": {
+          "0": 0,
+          "3": 1,
+          "4": 2,
+          "1": 3
+        },
+        "매체구분": {
+          "4": 0,
+          "7": 1,
+          "2": 2,
+          "6": 3,
+          "5": 4,
+          "3": 5,
+          "1": 6
+        }
+      },
+      "fit_unknown_categories": {
+        "fund_code": 0,
+        "channel_code": 0
+      },
+      "development_unknown_categories": {
+        "fund_code": 0,
+        "channel_code": 0
+      },
+      "verified_rows": 2340866,
+      "ordered_source_identity_sha256": "9de274fd24148a724aaf48cbea811a68120b790253631cf8f3b05bf0561fee3b"
+    },
+    "cache_provenance": {
+      "source_manifest": [
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+          "bytes": 5587928,
+          "sha256": "b45bc854d7cac9920594743aa0d38b84096e327e10b67d07e7d098b34e25f7d3"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+          "bytes": 18656936,
+          "sha256": "f03d6eee1ddbe78e87a4e35be0aa6d5ba51587d4184a6be8b3ae64310590d4db"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+          "bytes": 23336151,
+          "sha256": "30613b69f3287928543e86548d74619425629860c5c23240d7662ca45e088f43"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+          "bytes": 17492982,
+          "sha256": "fe0953e37103951fe866cc36db3801b191e34e781c3e7c437e700cd87c9eac10"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+          "bytes": 19924525,
+          "sha256": "d5fbb12c006504fa11e4e47a93b46531a1d19839ec2c8410e7ee3768604049ff"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+          "bytes": 17734519,
+          "sha256": "2df2b335faed8e37d74be91b4f0c4d3f2639ebdbb7cedb15aff897acea937457"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+          "bytes": 18706719,
+          "sha256": "fad53a94c8042c7c42c967c193b0dfad917350eef700d5f58284fe98dd0508ac"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+          "bytes": 20340346,
+          "sha256": "da804da5e0c290ce8fd03ea47784135e03898764f2b1ba6908ed12327fbeb552"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+          "bytes": 20529520,
+          "sha256": "811b561c86888dda0c5fab286678a5d93c473f916853893d430be92dfb9e0b04"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+          "bytes": 19564085,
+          "sha256": "b59d2cfd4c683bc3d1203341f22265a14c237ca8abdefa6b92d79cc0f3cca7fb"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+          "bytes": 22459446,
+          "sha256": "600cba06b5109bd8caa57517ed12fa39f0aa685e142c281bc89cbad7fd550560"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+          "bytes": 24286322,
+          "sha256": "88623e3209e5ee11b9d61c92570c92f330dd928673dca324f280b5df0877297c"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+          "bytes": 22089376,
+          "sha256": "ac2cee99844f19cc816793c77041d9131db5ca568d218624c836dd8172f449f6"
+        },
+        {
+          "split": "training",
+          "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+          "bytes": 17891603,
+          "sha256": "6360d8b96f73d49181e02e4714d9943aee688a5d8eef0ecd03077ca589a3df1a"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+          "bytes": 702990,
+          "sha256": "016e00aee8b9d1862c0185dd6000be4685471f19d94d5ea4d796ada64ad27439"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+          "bytes": 2302783,
+          "sha256": "9d37b56a32f4a4e0eac435acba42079331e7be06977ecf8c9cc69539a0805610"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+          "bytes": 2920859,
+          "sha256": "4827eb2cc8a637c7dbe190e008c64b3c5e78b8ebac82588fc49b9c2d9abd56a8"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+          "bytes": 2189505,
+          "sha256": "89b095c391e0c39f3cb76721154dfc26c3e182a8a84b8a84e645a8345dfa6161"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+          "bytes": 2464749,
+          "sha256": "c5ea4e8377da5a152473b8f35a3b487a1f68cec5bc58e782e651ae5655160a4f"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+          "bytes": 2220793,
+          "sha256": "d04d50d08d09bf1d5c434b1cfae29f10bbd551ffdbdcba19ab0b4fef619ef265"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+          "bytes": 2344508,
+          "sha256": "ba1a1f3e0c0d645a8c4f2cb304dd1327b2b420bf23951e5c77edee5c8a354989"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+          "bytes": 2549137,
+          "sha256": "4220562fad9c928788029af682482dd1c83b6baacd0dc3fa795fd51c0d73eff5"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+          "bytes": 2567196,
+          "sha256": "9eac8e76257c2ed34f87f458034b40be9fdc9276608613552cb7d0e6608f50c0"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+          "bytes": 2451034,
+          "sha256": "d0461a2cb014551959285f57db15d286b72188971e59c7b6385de1cf1247701b"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+          "bytes": 2800901,
+          "sha256": "793f6fa219d6cd54dfe68f8066aae84c50ea1c85ba128e6eff5ce8c701de9d2b"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+          "bytes": 3038822,
+          "sha256": "889395655013baa928dba8a4f0727c30606ec33bddb527c673e57257c376521b"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+          "bytes": 2780284,
+          "sha256": "cdcefce90f97ed5c209c3e6e36aa06a8301282632ada7d1bff0fc5e7a3a0645e"
+        },
+        {
+          "split": "validation",
+          "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+          "bytes": 2243608,
+          "sha256": "30b5b6a082f244ebaf67f4b8e5e852b2f56d03d717c5c48790a75a13c3718b62"
+        }
+      ],
+      "prior_code": {
+        "bank_context_features.py": "70c13f98793df84955312af7763661a2eff547677e95eac70c68663cad08de0d",
+        "bank_context_v2.py": "073bf338cc46cbd7c52371feb9f9e4b24d1a727ea885ded5cfe529b7d41f3f62"
+      },
+      "window_code": "6d2c6f0d72886a27c8e6d81677bf47835caeeb5b2157fdf7510195c9b035152e"
+    },
+    "feature_sha256": "199913472765e980b4b54f8762ebb9d487287771cd4cc06f0c8f7cf3d96db6f3",
+    "target_sha256": "a61131dec27630d19160d8635ffb423c37c07243865b17405eae94354f727e40",
+    "environment": {
+      "numpy": "2.5.3",
+      "sklearn": "1.9.1",
+      "skops": "0.15.0"
+    }
+  },
+  "fit_rows": 2004681,
+  "development_rows": 336185,
+  "fit_sample_rate": 1.0,
+  "operational_release_ready": false,
+  "runtime_model_changed": false,
+  "selection_complete": false,
+  "evaluation_limit": "Record train and development AP, development F1 and P90-constrained operating points, every observed subtype and absence; single-fold points are not independently validated policy performance",
+  "artifact_path": "models/bank_window_candidates/capacity/2023Q2-config1/general.skops",
+  "artifact_sha256": "6a1aeb902c78adb012d18eb19cc5fd983b163d9dfa7a323fea1ff0ec8c6bba80",
+  "iterations": 800,
+  "fit_seconds": 151.548,
+  "score_path": "data/.bank-capacity-cache/2023Q2-config1/development.npy",
+  "score_sha256": "d5beb3b6fba54fff23ce68e53f8cbe8e53a0e92440c05b63023715be676cd150",
+  "train_average_precision": 0.999967341585785,
+  "development_average_precision": 0.8645066063548543,
+  "f1_diagnostic_policy": {
+    "threshold": 0.5558165797264145,
+    "dev_f1": 0.7770345596432553,
+    "dev_alert_rate": 0.00251349703288368,
+    "max_alert_rate": 0.02
+  },
+  "f1_diagnostic": {
+    "rows": 336185,
+    "positives": 949,
+    "precision": 0.8248520710059172,
+    "recall": 0.7344573234984194,
+    "precision_defined": true,
+    "recall_defined": true,
+    "false_positive_rate": 0.0004414800319774726,
+    "alert_count": 845,
+    "confusion": {
+      "tp": 697,
+      "fp": 148,
+      "fn": 252,
+      "tn": 335088
+    },
+    "precision_wilson_95": [
+      0.7977700324648457,
+      0.8489938529404838
+    ],
+    "recall_wilson_95": [
+      0.7054555034150174,
+      0.7615686755609523
+    ],
+    "alert_rate": 0.00251349703288368,
+    "subtypes": {
+      "1.0": {
+        "name": "갑작스러운 거래패턴의 변화",
+        "positives": 218,
+        "detected": 130,
+        "missed": 88,
+        "recall": 0.5963302752293578,
+        "recall_wilson_95": [
+          0.5300777192560878,
+          0.6592466758469347
+        ]
+      },
+      "2.0": {
+        "name": "신규 수신처 거래",
+        "positives": 596,
+        "detected": 446,
+        "missed": 150,
+        "recall": 0.7483221476510067,
+        "recall_wilson_95": [
+          0.7119661211126549,
+          0.781497602755223
+        ]
+      },
+      "3.0": {
+        "name": "분할 거래",
+        "positives": 110,
+        "detected": 97,
+        "missed": 13,
+        "recall": 0.8818181818181818,
+        "recall_wilson_95": [
+          0.8082495498597607,
+          0.9296187177307321
+        ]
+      },
+      "4.0": {
+        "name": "다중 거래의 동시 요청",
+        "positives": 8,
+        "detected": 8,
+        "missed": 0,
+        "recall": 1.0,
+        "recall_wilson_95": [
+          0.6755924351161198,
+          1.0
+        ]
+      },
+      "5.0": {
+        "name": "거액 입금 후 당일 인출",
+        "positives": 17,
+        "detected": 16,
+        "missed": 1,
+        "recall": 0.9411764705882353,
+        "recall_wilson_95": [
+          0.7301796936242461,
+          0.9895395990150025
+        ]
+      }
+    }
+  },
+  "precision_constrained_diagnostic_policy": {
+    "feasible": true,
+    "threshold": 0.8546872477049079,
+    "target_precision": 0.9,
+    "max_alert_rate": 0.02
+  },
+  "precision_constrained_diagnostic": {
+    "rows": 336185,
+    "positives": 949,
+    "precision": 0.9011345218800648,
+    "recall": 0.5858798735511064,
+    "precision_defined": true,
+    "recall_defined": true,
+    "false_positive_rate": 0.0001819613645312556,
+    "alert_count": 617,
+    "confusion": {
+      "tp": 556,
+      "fp": 61,
+      "fn": 393,
+      "tn": 335175
+    },
+    "precision_wilson_95": [
+      0.8750429280854712,
+      0.9222620730017088
+    ],
+    "recall_wilson_95": [
+      0.5542561558462468,
+      0.6168111276887712
+    ],
+    "alert_rate": 0.0018352990169103322,
+    "subtypes": {
+      "1.0": {
+        "name": "갑작스러운 거래패턴의 변화",
+        "positives": 218,
+        "detected": 77,
+        "missed": 141,
+        "recall": 0.3532110091743119,
+        "recall_wilson_95": [
+          0.29280519215794754,
+          0.41870049149458943
+        ]
+      },
+      "2.0": {
+        "name": "신규 수신처 거래",
+        "positives": 596,
+        "detected": 362,
+        "missed": 234,
+        "recall": 0.6073825503355704,
+        "recall_wilson_95": [
+          0.5676095962181862,
+          0.6457801222111663
+        ]
+      },
+      "3.0": {
+        "name": "분할 거래",
+        "positives": 110,
+        "detected": 94,
+        "missed": 16,
+        "recall": 0.8545454545454545,
+        "recall_wilson_95": [
+          0.776722611089306,
+          0.908440780244723
+        ]
+      },
+      "4.0": {
+        "name": "다중 거래의 동시 요청",
+        "positives": 8,
+        "detected": 8,
+        "missed": 0,
+        "recall": 1.0,
+        "recall_wilson_95": [
+          0.6755924351161198,
+          1.0
+        ]
+      },
+      "5.0": {
+        "name": "거액 입금 후 당일 인출",
+        "positives": 17,
+        "detected": 15,
+        "missed": 2,
+        "recall": 0.8823529411764706,
+        "recall_wilson_95": [
+          0.6566364940511412,
+          0.9671202262362074
+        ]
+      }
+    }
+  },
+  "last_run_seconds": 204.284
+}

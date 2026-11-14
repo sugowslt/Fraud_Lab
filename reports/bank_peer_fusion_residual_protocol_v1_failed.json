@@ -1,0 +1,45 @@
+{
+  "protocol_id": "bank-context122-all-residual-no-fit-20261009",
+  "prior_state_sha256": "c51cca3ba82640bf2e64d47226b26ae92d3315c505d50e039c857c86aa1bc301",
+  "design_code_sha256": "36a358f7445d74d512765703db828790b7798632a3d0487b15cd46c9a02de408",
+  "code_sha256": {
+    "scripts/audit_bank_peer_fusion_residual.py": "b47da4ee3722bd9a04e46bb60a985875e6a5aa3ff1cfc4eb71cdbcea47e01dfd",
+    "scripts/verify_bank_peer_fusion_residual.py": "2b1ede4870b4ed6d59cda77635ead9ee4fa6c328812179de18895d3afce56f0c",
+    "tests/test_bank_peer_fusion_residual.py": "953875415ca960bbddef3fd4efe615485eb3b8e7d8738eca0055b6c6632a40d2"
+  },
+  "candidate_record_sha256": "4a6449bacbda061df3c7c9cae8bf87486eda02f50acd0a93b0c040fbc71eb6cf",
+  "candidate_verification_sha256": "7f19aaa520cf9074f81d04b93a747d6f7aea27dfe220be6342f9ca812d7998a8",
+  "execution_protocol_sha256": "e2047e0bbef2b44bd4653e8ec37e643e6c7435ed02df21f74e770123c8d0f9e9",
+  "targets": {
+    "precision": 0.9,
+    "recall": 0.8,
+    "each_observed_type_recall": 0.5,
+    "maximum_alert_rate": 0.02
+  },
+  "new_research_fits": 0,
+  "new_scalar_fits": 0,
+  "past_oof_rows": 307971,
+  "past_oof_positives": 609,
+  "development_rows": 385429,
+  "development_positives": 1034,
+  "detailed_case_rule": "Union of all current FN449/FP65, all four positive/normal exchanges versus original history142 and previous calibrated123, and every normal row at the frozen minimum night12 cut; no example selection",
+  "paths": "All50 native leaves and manual float32 split paths plus exact native contributions for every detailed row; compact path arrays, not truncated paths",
+  "identity_rules": [
+    "raw95_numeric_plus5_categories",
+    "selected122_plus_raw_margin",
+    "selected122_tree_only",
+    "native50_leaves_only",
+    "native50_leaves_plus_raw_margin"
+  ],
+  "normal_overlap": "Exact binary identity against all development normals; exclude self for normal cases; SHA screening followed by independent byte-key verification",
+  "ties": "Inclusive >=; full exact ties, no top-k or row-order tie breaking",
+  "distribution": "All five categories by normal/all positive/every observed type in full past and development; past native weighted gradient/hessian, current correction; decoded root vocabulary",
+  "source": "Read-only existing normalized past source through20231231; verify full ordered identity and all fit/development labels/types; direct detailed amount and all five categories; no independent regeneration of historical features",
+  "night": "Every normal at recorded night12 cut and all23 night positives; recheck original pooled optimistic550 necessary condition, not a first-fold generalization of other types",
+  "numeric_tolerance": 1e-05,
+  "context_absolute_bound": 1.0,
+  "independent_fraud_validation": false,
+  "runtime_model_changed": false,
+  "causal_feature_ablation": false,
+  "operational_release_ready": false
+}

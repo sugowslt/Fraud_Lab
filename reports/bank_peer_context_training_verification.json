@@ -1,0 +1,127 @@
+{
+  "stage": "peer_context_training_counts_verified",
+  "selection_report_sha256": "d206ef85a44f53a154f744bca9e5339c62cfdeb0d5097161e446251673be918a",
+  "verification_code_sha256": "82482a53f110cb8c6b9840aa1060a229d2b745ee3ca9b0a1c3da39e0f77ce66f",
+  "rows": 1337000,
+  "positives": 4951,
+  "units": [
+    {
+      "fold": "2022Q1",
+      "fit_rows": 400340,
+      "development_rows": 385429,
+      "target_sha256": "02f893147bb010336538c4e4f402dfcbcd179fb2420c71bc35dc427d5305301b",
+      "training_type7_positives": 0
+    },
+    {
+      "fold": "2022Q4",
+      "fit_rows": 1402810,
+      "development_rows": 292810,
+      "target_sha256": "1be6d7b3c79d36bb0c0c383e7f55ac733b5b032b8df155705457d5a2d0d7915d",
+      "training_type7_positives": 27
+    },
+    {
+      "fold": "2023Q2",
+      "fit_rows": 2004681,
+      "development_rows": 336185,
+      "target_sha256": "a61131dec27630d19160d8635ffb423c37c07243865b17405eae94354f727e40",
+      "training_type7_positives": 27
+    },
+    {
+      "fold": "2023Q4",
+      "fit_rows": 2679830,
+      "development_rows": 322576,
+      "target_sha256": "0413275eb3c5b20afa7da9e654e8ba5e249a056ef73f6b6676e7cbb03240f83c",
+      "training_type7_positives": 27
+    }
+  ],
+  "saved_artifact_checksums_verified": 8,
+  "confusion_verified": {
+    "tp": 3365,
+    "fp": 373,
+    "fn": 1586,
+    "tn": 1331676
+  },
+  "cold_start_positives": 15,
+  "cold_start_detected": 1,
+  "cold_start_missed": 14,
+  "observed_types": {
+    "1.0": {
+      "name": "갑작스러운 거래패턴의 변화",
+      "positives": 924,
+      "detected": 468,
+      "missed": 456,
+      "recall": 0.5064935064935064,
+      "recall_wilson_95": [
+        0.4742970907997025,
+        0.5386361532215899
+      ]
+    },
+    "2.0": {
+      "name": "신규 수신처 거래",
+      "positives": 2972,
+      "detected": 2102,
+      "missed": 870,
+      "recall": 0.7072678331090175,
+      "recall_wilson_95": [
+        0.6906498693558726,
+        0.723350680420806
+      ]
+    },
+    "3.0": {
+      "name": "분할 거래",
+      "positives": 669,
+      "detected": 510,
+      "missed": 159,
+      "recall": 0.7623318385650224,
+      "recall_wilson_95": [
+        0.7286367918342884,
+        0.7930314190027881
+      ]
+    },
+    "4.0": {
+      "name": "다중 거래의 동시 요청",
+      "positives": 297,
+      "detected": 233,
+      "missed": 64,
+      "recall": 0.7845117845117845,
+      "recall_wilson_95": [
+        0.7342757864390935,
+        0.8274818937107239
+      ]
+    },
+    "5.0": {
+      "name": "거액 입금 후 당일 인출",
+      "positives": 66,
+      "detected": 52,
+      "missed": 14,
+      "recall": 0.7878787878787878,
+      "recall_wilson_95": [
+        0.6748692879502294,
+        0.8692201489207618
+      ]
+    },
+    "7.0": {
+      "name": "심야·새벽 대량 거래",
+      "positives": 23,
+      "detected": 0,
+      "missed": 23,
+      "recall": 0.0,
+      "recall_wilson_95": [
+        0.0,
+        0.14311661845042686
+      ]
+    }
+  },
+  "changes_vs_control": {
+    "additional_true_alerts": 146,
+    "lost_true_alerts": 179,
+    "additional_false_alerts": 101,
+    "removed_false_alerts": 104
+  },
+  "all_policy_targets_rechecked": true,
+  "measured_research_targets_passed": false,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "verification_scope": "Original target/time identities, saved checksums, independently recounted alert outcomes and common policy search. Shares threshold/metric functions with trainer; does not repeat native model prediction or feature reconstruction. Those replays have separate recorded evidence.",
+  "evaluation_limit": "Same repeatedly inspected past development folds; not independent future or real-fraud validation. 2024 excluded. First fold has no type7 training positives; keep all23 evaluation positives. No verified low-amount anomaly labels. Closed-window194 inputs cannot replace immediate36-input API."
+}

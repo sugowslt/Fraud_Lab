@@ -1,0 +1,696 @@
+{
+  "feature_schema_version": "bank-context-v2-candidate",
+  "fit_policy": "all pre-2023Q4 training AND validation labels; both 2023Q4 partitions development; 2024 validation retrospective evaluation",
+  "matrix_counts": {
+    "fit": 2679830,
+    "tune": 322576,
+    "validation": 159380
+  },
+  "source_manifest": [
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+      "bytes": 5587928,
+      "sha256": "b45bc854d7cac9920594743aa0d38b84096e327e10b67d07e7d098b34e25f7d3"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+      "bytes": 18656936,
+      "sha256": "f03d6eee1ddbe78e87a4e35be0aa6d5ba51587d4184a6be8b3ae64310590d4db"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+      "bytes": 23336151,
+      "sha256": "30613b69f3287928543e86548d74619425629860c5c23240d7662ca45e088f43"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+      "bytes": 17492982,
+      "sha256": "fe0953e37103951fe866cc36db3801b191e34e781c3e7c437e700cd87c9eac10"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+      "bytes": 19924525,
+      "sha256": "d5fbb12c006504fa11e4e47a93b46531a1d19839ec2c8410e7ee3768604049ff"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+      "bytes": 17734519,
+      "sha256": "2df2b335faed8e37d74be91b4f0c4d3f2639ebdbb7cedb15aff897acea937457"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+      "bytes": 18706719,
+      "sha256": "fad53a94c8042c7c42c967c193b0dfad917350eef700d5f58284fe98dd0508ac"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+      "bytes": 20340346,
+      "sha256": "da804da5e0c290ce8fd03ea47784135e03898764f2b1ba6908ed12327fbeb552"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+      "bytes": 20529520,
+      "sha256": "811b561c86888dda0c5fab286678a5d93c473f916853893d430be92dfb9e0b04"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+      "bytes": 19564085,
+      "sha256": "b59d2cfd4c683bc3d1203341f22265a14c237ca8abdefa6b92d79cc0f3cca7fb"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+      "bytes": 22459446,
+      "sha256": "600cba06b5109bd8caa57517ed12fa39f0aa685e142c281bc89cbad7fd550560"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+      "bytes": 24286322,
+      "sha256": "88623e3209e5ee11b9d61c92570c92f330dd928673dca324f280b5df0877297c"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+      "bytes": 22089376,
+      "sha256": "ac2cee99844f19cc816793c77041d9131db5ca568d218624c836dd8172f449f6"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+      "bytes": 17891603,
+      "sha256": "6360d8b96f73d49181e02e4714d9943aee688a5d8eef0ecd03077ca589a3df1a"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+      "bytes": 702990,
+      "sha256": "016e00aee8b9d1862c0185dd6000be4685471f19d94d5ea4d796ada64ad27439"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+      "bytes": 2302783,
+      "sha256": "9d37b56a32f4a4e0eac435acba42079331e7be06977ecf8c9cc69539a0805610"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+      "bytes": 2920859,
+      "sha256": "4827eb2cc8a637c7dbe190e008c64b3c5e78b8ebac82588fc49b9c2d9abd56a8"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+      "bytes": 2189505,
+      "sha256": "89b095c391e0c39f3cb76721154dfc26c3e182a8a84b8a84e645a8345dfa6161"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+      "bytes": 2464749,
+      "sha256": "c5ea4e8377da5a152473b8f35a3b487a1f68cec5bc58e782e651ae5655160a4f"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+      "bytes": 2220793,
+      "sha256": "d04d50d08d09bf1d5c434b1cfae29f10bbd551ffdbdcba19ab0b4fef619ef265"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+      "bytes": 2344508,
+      "sha256": "ba1a1f3e0c0d645a8c4f2cb304dd1327b2b420bf23951e5c77edee5c8a354989"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+      "bytes": 2549137,
+      "sha256": "4220562fad9c928788029af682482dd1c83b6baacd0dc3fa795fd51c0d73eff5"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+      "bytes": 2567196,
+      "sha256": "9eac8e76257c2ed34f87f458034b40be9fdc9276608613552cb7d0e6608f50c0"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+      "bytes": 2451034,
+      "sha256": "d0461a2cb014551959285f57db15d286b72188971e59c7b6385de1cf1247701b"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+      "bytes": 2800901,
+      "sha256": "793f6fa219d6cd54dfe68f8066aae84c50ea1c85ba128e6eff5ce8c701de9d2b"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+      "bytes": 3038822,
+      "sha256": "889395655013baa928dba8a4f0727c30606ec33bddb527c673e57257c376521b"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+      "bytes": 2780284,
+      "sha256": "cdcefce90f97ed5c209c3e6e36aa06a8301282632ada7d1bff0fc5e7a3a0645e"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+      "bytes": 2243608,
+      "sha256": "30b5b6a082f244ebaf67f4b8e5e852b2f56d03d717c5c48790a75a13c3718b62"
+    }
+  ],
+  "selection_data": "2023Q4 both partitions only; no 2024 labels or scores used",
+  "selection_objective": "maximum development average precision",
+  "selected_experiment": 1,
+  "experiments": [
+    {
+      "candidate": 0,
+      "algorithm": "hgb",
+      "params": {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "max_iter": 600,
+        "learning_rate": 0.05
+      },
+      "checkpoint": "2a071968aec13859dfd34da070ba45f58750960863980fbd5b0d8f58b2dbd111.skops",
+      "fit_rows": 2679830,
+      "fit_sampling_rate": 1.0,
+      "fit_positives": 8715,
+      "checkpoint_reused": false,
+      "fit_seconds": 138.04,
+      "development_ap": 0.8301913930798746,
+      "development": {
+        "rows": 322576,
+        "positives": 1824,
+        "prevalence": 0.005654481424532514,
+        "average_precision": 0.8301913930798746,
+        "roc_auc": 0.9986092663736928,
+        "threshold": 0.2748218896169206,
+        "alert_rate": 0.005570780219235157,
+        "precision": 0.7351140790205899,
+        "recall": 0.7242324561403509,
+        "confusion": {
+          "tn": 320276,
+          "fp": 476,
+          "fn": 503,
+          "tp": 1321
+        },
+        "precision_wilson_95": [
+          0.7142257671349926,
+          0.7549993253133788
+        ],
+        "recall_wilson_95": [
+          0.7032682614803869,
+          0.7442541404503396
+        ]
+      },
+      "development_type_recall": {
+        "1.0": {
+          "positives": 296,
+          "detected": 180,
+          "recall": 0.6081081081081081,
+          "recall_wilson_95": [
+            0.5514501758730436,
+            0.6619959574659492
+          ]
+        },
+        "2.0": {
+          "positives": 1312,
+          "detected": 1111,
+          "recall": 0.8467987804878049,
+          "recall_wilson_95": [
+            0.8262989140611989,
+            0.865273762798805
+          ]
+        },
+        "3.0": {
+          "positives": 200,
+          "detected": 15,
+          "recall": 0.075,
+          "recall_wilson_95": [
+            0.04597491718438201,
+            0.12004361023629456
+          ]
+        },
+        "5.0": {
+          "positives": 16,
+          "detected": 15,
+          "recall": 0.9375,
+          "recall_wilson_95": [
+            0.7167126242970107,
+            0.9888806552353576
+          ]
+        }
+      },
+      "threshold_policy": {
+        "threshold": 0.2748218896169206,
+        "dev_f1": 0.7296326981496823,
+        "dev_alert_rate": 0.005570780219235157,
+        "max_alert_rate": 0.02
+      }
+    },
+    {
+      "candidate": 1,
+      "algorithm": "hgb",
+      "params": {
+        "max_leaf_nodes": 255,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.1,
+        "max_iter": 800,
+        "learning_rate": 0.04
+      },
+      "checkpoint": "f577dd0009299f25986c58bf0713b47521177144f38e9c43f376890ec92b04c4.skops",
+      "fit_rows": 2679830,
+      "fit_sampling_rate": 1.0,
+      "fit_positives": 8715,
+      "checkpoint_reused": false,
+      "fit_seconds": 214.12,
+      "development_ap": 0.8348765871665766,
+      "development": {
+        "rows": 322576,
+        "positives": 1824,
+        "prevalence": 0.005654481424532514,
+        "average_precision": 0.8348765871665766,
+        "roc_auc": 0.9986131480822698,
+        "threshold": 0.2803306310889691,
+        "alert_rate": 0.005428178165765587,
+        "precision": 0.757852655625357,
+        "recall": 0.7275219298245614,
+        "confusion": {
+          "tn": 320328,
+          "fp": 424,
+          "fn": 497,
+          "tp": 1327
+        },
+        "precision_wilson_95": [
+          0.737237314861214,
+          0.7773390848819531
+        ],
+        "recall_wilson_95": [
+          0.7066270028541758,
+          0.7474605198872705
+        ]
+      },
+      "development_type_recall": {
+        "1.0": {
+          "positives": 296,
+          "detected": 212,
+          "recall": 0.7162162162162162,
+          "recall_wilson_95": [
+            0.6623418786470626,
+            0.7645503880309231
+          ]
+        },
+        "2.0": {
+          "positives": 1312,
+          "detected": 1083,
+          "recall": 0.8254573170731707,
+          "recall_wilson_95": [
+            0.8039761840192468,
+            0.8450381742647568
+          ]
+        },
+        "3.0": {
+          "positives": 200,
+          "detected": 17,
+          "recall": 0.085,
+          "recall_wilson_95": [
+            0.05374575017747561,
+            0.13189587071565567
+          ]
+        },
+        "5.0": {
+          "positives": 16,
+          "detected": 15,
+          "recall": 0.9375,
+          "recall_wilson_95": [
+            0.7167126242970107,
+            0.9888806552353576
+          ]
+        }
+      },
+      "threshold_policy": {
+        "threshold": 0.2803306310889691,
+        "dev_f1": 0.7423776223776224,
+        "dev_alert_rate": 0.005428178165765587,
+        "max_alert_rate": 0.02
+      }
+    },
+    {
+      "candidate": 2,
+      "algorithm": "hgb",
+      "params": {
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "max_iter": 600,
+        "learning_rate": 0.05
+      },
+      "checkpoint": "1b7d5cc8bc54df573661239b6188caf91279a59fef1cd85556ebe1831ebca3b8.skops",
+      "fit_rows": 2679830,
+      "fit_sampling_rate": 1.0,
+      "fit_positives": 8715,
+      "checkpoint_reused": false,
+      "fit_seconds": 95.93,
+      "development_ap": 0.8324446357705573,
+      "development": {
+        "rows": 322576,
+        "positives": 1824,
+        "prevalence": 0.005654481424532514,
+        "average_precision": 0.8324446357705573,
+        "roc_auc": 0.9986387441130667,
+        "threshold": 0.3695932455703745,
+        "alert_rate": 0.0054033778086404445,
+        "precision": 0.7458405048766494,
+        "recall": 0.7127192982456141,
+        "confusion": {
+          "tn": 320309,
+          "fp": 443,
+          "fn": 524,
+          "tp": 1300
+        },
+        "precision_wilson_95": [
+          0.7248754617555859,
+          0.7657242979836678
+        ],
+        "recall_wilson_95": [
+          0.6915234795498334,
+          0.7330209995433742
+        ]
+      },
+      "development_type_recall": {
+        "1.0": {
+          "positives": 296,
+          "detected": 173,
+          "recall": 0.5844594594594594,
+          "recall_wilson_95": [
+            0.5275859208622192,
+            0.6391688708088689
+          ]
+        },
+        "2.0": {
+          "positives": 1312,
+          "detected": 1094,
+          "recall": 0.8338414634146342,
+          "recall_wilson_95": [
+            0.8127315200674777,
+            0.8530021776570974
+          ]
+        },
+        "3.0": {
+          "positives": 200,
+          "detected": 18,
+          "recall": 0.09,
+          "recall_wilson_95": [
+            0.05768744886219316,
+            0.13776571876716542
+          ]
+        },
+        "5.0": {
+          "positives": 16,
+          "detected": 15,
+          "recall": 0.9375,
+          "recall_wilson_95": [
+            0.7167126242970107,
+            0.9888806552353576
+          ]
+        }
+      },
+      "threshold_policy": {
+        "threshold": 0.3695932455703745,
+        "dev_f1": 0.7289038407625456,
+        "dev_alert_rate": 0.0054033778086404445,
+        "max_alert_rate": 0.02
+      }
+    },
+    {
+      "candidate": 3,
+      "algorithm": "xgboost",
+      "params": {
+        "max_depth": 6,
+        "min_child_weight": 1,
+        "reg_lambda": 1.0,
+        "n_estimators": 700,
+        "learning_rate": 0.05
+      },
+      "checkpoint": "1bda053d86ffb564397eaeb8da68848088d8b3df054eaeba717bacb4289877b0.json",
+      "fit_rows": 2679830,
+      "fit_sampling_rate": 1.0,
+      "fit_positives": 8715,
+      "checkpoint_reused": false,
+      "fit_seconds": 51.1,
+      "development_ap": 0.8179138158455214,
+      "development": {
+        "rows": 322576,
+        "positives": 1824,
+        "prevalence": 0.005654481424532514,
+        "average_precision": 0.8179138158455214,
+        "roc_auc": 0.9985074275015118,
+        "threshold": 0.48002171516418457,
+        "alert_rate": 0.005307276424780517,
+        "precision": 0.7377336448598131,
+        "recall": 0.6924342105263158,
+        "confusion": {
+          "tn": 320303,
+          "fp": 449,
+          "fn": 561,
+          "tp": 1263
+        },
+        "precision_wilson_95": [
+          0.7163817936741871,
+          0.7580210107431079
+        ],
+        "recall_wilson_95": [
+          0.6708697459236947,
+          0.713189821503408
+        ]
+      },
+      "development_type_recall": {
+        "1.0": {
+          "positives": 296,
+          "detected": 201,
+          "recall": 0.6790540540540541,
+          "recall_wilson_95": [
+            0.6238693886397835,
+            0.7296507697029233
+          ]
+        },
+        "2.0": {
+          "positives": 1312,
+          "detected": 1036,
+          "recall": 0.7896341463414634,
+          "recall_wilson_95": [
+            0.7667508632757697,
+            0.8108263173985194
+          ]
+        },
+        "3.0": {
+          "positives": 200,
+          "detected": 11,
+          "recall": 0.055,
+          "recall_wilson_95": [
+            0.03098534170345884,
+            0.0957869987723084
+          ]
+        },
+        "5.0": {
+          "positives": 16,
+          "detected": 15,
+          "recall": 0.9375,
+          "recall_wilson_95": [
+            0.7167126242970107,
+            0.9888806552353576
+          ]
+        }
+      },
+      "threshold_policy": {
+        "threshold": 0.48002171516418457,
+        "dev_f1": 0.7143665158371041,
+        "dev_alert_rate": 0.005307276424780517,
+        "max_alert_rate": 0.02
+      }
+    },
+    {
+      "candidate": 4,
+      "algorithm": "xgboost",
+      "params": {
+        "max_depth": 10,
+        "min_child_weight": 1,
+        "reg_lambda": 2.0,
+        "n_estimators": 800,
+        "learning_rate": 0.04
+      },
+      "checkpoint": "4f7f12f58d5b3b9085c4801d425c4daaad0ce89bed743d2a4b914b31d2c71c9d.json",
+      "fit_rows": 2679830,
+      "fit_sampling_rate": 1.0,
+      "fit_positives": 8715,
+      "checkpoint_reused": false,
+      "fit_seconds": 84.44,
+      "development_ap": 0.8280675430667668,
+      "development": {
+        "rows": 322576,
+        "positives": 1824,
+        "prevalence": 0.005654481424532514,
+        "average_precision": 0.8280675430667668,
+        "roc_auc": 0.9985976896179942,
+        "threshold": 0.31194910407066345,
+        "alert_rate": 0.005769183076236297,
+        "precision": 0.7130574959699086,
+        "recall": 0.7275219298245614,
+        "confusion": {
+          "tn": 320218,
+          "fp": 534,
+          "fn": 497,
+          "tp": 1327
+        },
+        "precision_wilson_95": [
+          0.6920840191842977,
+          0.7331532020545978
+        ],
+        "recall_wilson_95": [
+          0.7066270028541758,
+          0.7474605198872705
+        ]
+      },
+      "development_type_recall": {
+        "1.0": {
+          "positives": 296,
+          "detected": 211,
+          "recall": 0.7128378378378378,
+          "recall_wilson_95": [
+            0.6588277314508084,
+            0.7613943435603336
+          ]
+        },
+        "2.0": {
+          "positives": 1312,
+          "detected": 1086,
+          "recall": 0.8277439024390244,
+          "recall_wilson_95": [
+            0.8063622492003103,
+            0.8472119289311221
+          ]
+        },
+        "3.0": {
+          "positives": 200,
+          "detected": 15,
+          "recall": 0.075,
+          "recall_wilson_95": [
+            0.04597491718438201,
+            0.12004361023629456
+          ]
+        },
+        "5.0": {
+          "positives": 16,
+          "detected": 15,
+          "recall": 0.9375,
+          "recall_wilson_95": [
+            0.7167126242970107,
+            0.9888806552353576
+          ]
+        }
+      },
+      "threshold_policy": {
+        "threshold": 0.31194910407066345,
+        "dev_f1": 0.7202170963364994,
+        "dev_alert_rate": 0.005769183076236297,
+        "max_alert_rate": 0.02
+      }
+    }
+  ],
+  "recorded_at": "2026-09-30T09:52:47+00:00",
+  "frozen_selected_retrospective_validation": {
+    "selection_frozen_before_evaluation": true,
+    "model_selection_data": "2023Q4 only",
+    "validation": {
+      "rows": 159380,
+      "positives": 725,
+      "prevalence": 0.004548876897979671,
+      "average_precision": 0.8003905019633174,
+      "roc_auc": 0.9987643281507587,
+      "threshold": 0.2803306310889691,
+      "alert_rate": 0.004040657547998494,
+      "precision": 0.7422360248447205,
+      "recall": 0.6593103448275862,
+      "confusion": {
+        "tn": 158489,
+        "fp": 166,
+        "fn": 247,
+        "tp": 478
+      },
+      "precision_wilson_95": [
+        0.7070871990986898,
+        0.7745121115844409
+      ],
+      "recall_wilson_95": [
+        0.6240527076493959,
+        0.6928886479833788
+      ]
+    },
+    "anomaly_type": {
+      "1.0": {
+        "positives": 106,
+        "detected": 63,
+        "recall": 0.5943396226415094,
+        "recall_wilson_95": [
+          0.49915549296528633,
+          0.6829251186246246
+        ]
+      },
+      "2.0": {
+        "positives": 460,
+        "detected": 380,
+        "recall": 0.8260869565217391,
+        "recall_wilson_95": [
+          0.7887869041012886,
+          0.8579858116510782
+        ]
+      },
+      "3.0": {
+        "positives": 90,
+        "detected": 24,
+        "recall": 0.26666666666666666,
+        "recall_wilson_95": [
+          0.18623818738233572,
+          0.36619843788101675
+        ]
+      },
+      "4.0": {
+        "positives": 60,
+        "detected": 3,
+        "recall": 0.05,
+        "recall_wilson_95": [
+          0.01714950216439568,
+          0.1370051647634852
+        ]
+      },
+      "5.0": {
+        "positives": 9,
+        "detected": 8,
+        "recall": 0.8888888888888888,
+        "recall_wilson_95": [
+          0.5650002944233439,
+          0.9801091123614551
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "stage": "measured_relative_amount_support_verified",
+  "new_research_fits": 0,
+  "audit_sha256": "f98983c37c34240e1b30b65ee092c9ebc9538eeb2d0db5c370be3bb17f2d7782",
+  "protocol_sha256": "84711b43d3f69a40f5a601194ddcbc24e3cf2fe53c1bd97a99bae00eaed0050a",
+  "verification_code_sha256": "0aebf973799577ca7cf20f6902a51fb755d80602012a7bbe422bd923228b5e17",
+  "source_rows_replayed": 785769,
+  "six_values_checked": 4714614,
+  "all_float32_source_values_exact": true,
+  "past_rows": 307971,
+  "development_rows": 385429,
+  "native_tree_feature_count": 128,
+  "direct_saved_best_split_checks": 73,
+  "all_mixed_native_leaf_groups": 71,
+  "candidate_supported_by_measured_past": true,
+  "new_model_performance_measured": false,
+  "predicted_performance_reported": false,
+  "independent_fraud_validation": false,
+  "runtime_model_changed": false
+}

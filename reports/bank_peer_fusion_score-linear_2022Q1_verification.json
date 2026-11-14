@@ -1,0 +1,11 @@
+{
+  "stage": "linear_fusion_first_fold_reload_verified",
+  "record_sha256": "b491dc0b22eb9d1ab28f678f3090d57f643f0aa85b3269ffa8f5e8b8ea981ce5",
+  "verification_code_sha256": "f1101e728c0c1919ae4eb9e1575f4692cea2dc68cfb5054e2f22c70baee7f01c",
+  "full_scores_exact": true,
+  "past_only_scaler_and_weights_exact": true,
+  "new_models_fit": 0,
+  "fit_rows": 307971,
+  "development_rows": 385429,
+  "independent_fraud_validation": false
+}

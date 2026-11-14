@@ -1,0 +1,45 @@
+{
+  "stage": "standalone_full_saved_outputs_verified",
+  "new_models_fit": 0,
+  "record_sha256": "c79fb08883341c84323e3479aa90a017042f12cecd2793406e12ba33f0a519fe",
+  "protocol_sha256": "58ef5e2b3d2e6142f6bb434b742e6d71100bb47433da33fe180e725ba8879946",
+  "verification_code_sha256": "0d87f84048be4cfd8b83cb87df9693c656855bd9c56b2c9b3b3b2a75021cf5f7",
+  "full129_inputs_exact": true,
+  "full_saved_native_predictions_bit_exact": true,
+  "scalar_b_added": false,
+  "native_base_margin_empty": true,
+  "confusion": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 1025,
+    "tn": 384394
+  },
+  "past_manual_paths": {
+    "positive_rows": 609,
+    "paths_checked": 487200,
+    "maximum_manual_native_margin_gap": 8.735314622754231e-06,
+    "maximum_per_row_forward_error_bound": 0.0004966355539364926,
+    "all_per_row_bounds_passed": true,
+    "manual_native_leaf_ids_exact": true
+  },
+  "development_manual_paths": {
+    "positive_rows": 1034,
+    "paths_checked": 827200,
+    "maximum_manual_native_margin_gap": 1.2730186426779255e-05,
+    "maximum_per_row_forward_error_bound": 0.0005120304801798653,
+    "all_per_row_bounds_passed": true,
+    "manual_native_leaf_ids_exact": true
+  },
+  "distinct_thresholds": 303848,
+  "tie_groups": 49121,
+  "maximum_exact_tie_size": 75,
+  "inclusive_policy_tie": {
+    "rows": 1,
+    "positive": 1,
+    "normal": 0
+  },
+  "all_types_controls_goals_and_night_checked": true,
+  "runtime_model_changed": false,
+  "independent_fraud_validation": false,
+  "operational_release_ready": false
+}

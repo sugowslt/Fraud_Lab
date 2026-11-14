@@ -1,0 +1,30 @@
+{
+  "stage": "immutable_sampling_verifier_json_output_repaired",
+  "new_models_fit": 0,
+  "repair_protocol_sha256": "126c71fa520dc99225848713b3e394c4e29f5b15ab8fdb8b06a479e2deafed1f",
+  "repair_code_sha256": "5a0b0fd6c8b3efa9a708dc9f42312b60fe2861d6f6b2edfc8e28dbe6132245f8",
+  "original_verification_sha256": "763e692f17318e231258b45f7126d1f06b364103a4cc9a81fb6aed5f43e5a1d9",
+  "original_audit_and_case_arrays_unchanged": true,
+  "original_assertions_and_tolerances_unchanged": true,
+  "verified": {
+    "stage": "sampling_residual_native_prefix_raw_bound_verified",
+    "new_models_fit": 0,
+    "record_sha256": "c72a8d8a18766d3fe7c0f8ecda8a540c842bd8640581d6faf07eb1e57405d029",
+    "protocol_sha256": "739f7c45ee294a753a05ecc51ad22bc6a5cf0d271e2fca82b0f6d0ed466858cd",
+    "verification_code_sha256": "1ba2fcb942c2632255b5f90759401a6a8d0469c1a9a1c094bd236341fddfe198",
+    "raw_cases_verified": 1517,
+    "native_manual_paths_verified": 227550,
+    "all51_prefix_sums_verified": 232101,
+    "rank_and_tie_checks": 7585,
+    "maximum_manual_native_context_gap": 4.172325134277344e-07,
+    "all_full_population_prefixes_verified": true,
+    "all_eight_stage_types_verified": true,
+    "oracle_bound_verified_not_actual_model_performance": true,
+    "model_or_policy_selected": false,
+    "independent_fraud_validation": false,
+    "runtime_model_changed": false,
+    "operational_release_ready": false
+  },
+  "runtime_model_changed": false,
+  "operational_release_ready": false
+}

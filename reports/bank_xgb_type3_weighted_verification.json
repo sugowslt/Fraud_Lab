@@ -1,0 +1,189 @@
+{
+  "stage": "27-48_independent_type3_verification_complete",
+  "plan_sha256": "2fb8529625b2dc6e8d7445108640cc3e60e49cfdb3fcdc79a35dee4bc3d5595b",
+  "selection_sha256": "7ec3ca82574c6d59673b75ddfb7874744c942a2b4370318560f001ba585c0d16",
+  "report_sha256": "5504413c24aa976c31a7fea694346f57e005d50c36a905966e4dcec1ae4274ba",
+  "source": {
+    "source_rows": 785769,
+    "unique_original_ids": 785769,
+    "source_identity_sha256": "f6d4021377dd95b7de0095708abb0b0a7c24b3de88f5e99304faaf6c3621faee",
+    "disjoint_past_validation_rows": 205960,
+    "support": {
+      "november": {
+        "fit": {
+          "rows": 194380,
+          "positives": 259,
+          "positive_types": {
+            "1.0": 11,
+            "2.0": 194,
+            "3.0": 44,
+            "5.0": 10
+          },
+          "feature_sha256": "feb10616bc588dfe66836855f32237064dc0421b1f6e4ff703b3c161bb882cfc",
+          "target_sha256": "755fa131a9ee5a0e9227f141b8251eb1a6aadfe3691d00be3d6a92afc5fa1762"
+        },
+        "validation": {
+          "rows": 86282,
+          "positives": 164,
+          "positive_types": {
+            "1.0": 25,
+            "2.0": 86,
+            "3.0": 52,
+            "5.0": 1
+          },
+          "feature_sha256": "5eb09f4f7437548bd5d27e1f351da7b6a5da181ada6256178e1e823194bdc004",
+          "target_sha256": "04fe797d382d3541793d401d3d151422dc70b9950e74eee343ec1dd20a458e0c"
+        }
+      },
+      "december": {
+        "fit": {
+          "rows": 280662,
+          "positives": 423,
+          "positive_types": {
+            "1.0": 36,
+            "2.0": 280,
+            "3.0": 96,
+            "5.0": 11
+          },
+          "feature_sha256": "164cc0e0df5e8e6073f1fe360446b2f1695dd7023cb017f09dab52590677e222",
+          "target_sha256": "44734f9ef5f14b2369d480917cf441e975e310fb25e7c9073c94359689fb028b"
+        },
+        "validation": {
+          "rows": 119678,
+          "positives": 277,
+          "positive_types": {
+            "1.0": 62,
+            "2.0": 118,
+            "3.0": 92,
+            "5.0": 5
+          },
+          "feature_sha256": "c1cfe456cdfe3f3186d8ff6ade8397f244b53240439f064a72369915c7588ae5",
+          "target_sha256": "44966bcaa370e701383c6674c01f7eeb649d06801660be670785968669c0f6d6"
+        }
+      },
+      "full": {
+        "fit": {
+          "rows": 400340,
+          "positives": 700,
+          "positive_types": {
+            "1.0": 98,
+            "2.0": 398,
+            "3.0": 188,
+            "5.0": 16
+          },
+          "feature_sha256": "11fc6fd3dc89514cc76bcbe259ca4ca7f40f1b3bdf8560bf66fea0518d8d0cdf",
+          "target_sha256": "9751a4d8377d82405b34da4ae595f3be591362f425a2dbc6f4f72f7db544eba4"
+        },
+        "validation": {
+          "rows": 385429,
+          "positives": 1034,
+          "positive_types": {
+            "1.0": 195,
+            "2.0": 529,
+            "3.0": 253,
+            "4.0": 18,
+            "5.0": 16,
+            "7.0": 23
+          },
+          "feature_sha256": "f60c76e36249377806a4feb7ad1f7a863fa50883c46c738a0a874bb693400f98",
+          "target_sha256": "3e585c006cef3aebadae6a4d0e9205547b19fe74be78361e2df6dc804e7e2182"
+        }
+      }
+    },
+    "source_dates_labels_order_and_fit_only_vocabulary_verified": true,
+    "feature_history_limit": "Reconstructs all142 immutable cached inputs and raw fields; no independent full historical feature algorithm.",
+    "prior_source_reconstruction_reused": true,
+    "prior_verification_sha256": "af44ef48b75b1c52561a403704065ecab052315a735f8ab794f76f796bf89898",
+    "all_current_input_and_target_hashes_verified": true,
+    "new_source_sql_reconstruction_run": false
+  },
+  "actual_new_fits": {
+    "w3-november": {
+      "rows": 194380,
+      "positives": 259,
+      "type3_positives": 44,
+      "type3_weight": 3,
+      "sum_weights": 194468.0,
+      "actual_base_score": 0.0017843553,
+      "actual_max_depth": 6,
+      "all_rows_used": true
+    },
+    "w3-december": {
+      "rows": 280662,
+      "positives": 423,
+      "type3_positives": 96,
+      "type3_weight": 3,
+      "sum_weights": 280854.0,
+      "actual_base_score": 0.0021897499,
+      "actual_max_depth": 6,
+      "all_rows_used": true
+    },
+    "w8-november": {
+      "rows": 194380,
+      "positives": 259,
+      "type3_positives": 44,
+      "type3_weight": 8,
+      "sum_weights": 194688.0,
+      "actual_base_score": 0.002912352,
+      "actual_max_depth": 6,
+      "all_rows_used": true
+    },
+    "w8-december": {
+      "rows": 280662,
+      "positives": 423,
+      "type3_positives": 96,
+      "type3_weight": 8,
+      "sum_weights": 281334.0,
+      "actual_base_score": 0.003892171,
+      "actual_max_depth": 6,
+      "all_rows_used": true
+    },
+    "full-w1": {
+      "rows": 400340,
+      "positives": 700,
+      "type3_positives": 188,
+      "type3_weight": 1,
+      "sum_weights": 400340.0,
+      "actual_base_score": 0.0017485138,
+      "actual_max_depth": 6,
+      "all_rows_used": true
+    },
+    "full-w8": {
+      "rows": 400340,
+      "positives": 700,
+      "type3_positives": 188,
+      "type3_weight": 8,
+      "sum_weights": 401656.0,
+      "actual_base_score": 0.0050192205,
+      "actual_max_depth": 6,
+      "all_rows_used": true
+    }
+  },
+  "past_candidate_count": 3,
+  "past_period_count": 6,
+  "past_pooled_score_sha256": {
+    "1": "817557dd5436aa47f70a7eb9c57a7422b1dde94ff42988659dcdfb830f7dd766",
+    "3": "e32aaae201ef2c1186702b8ef4c05c5bbaa7189b3ba2151721e1ee63ff9db47a",
+    "8": "f7ea715fad886da78797c6f212c585e739747f07f35741038f09c02b4d9c7ca3"
+  },
+  "selected_weight": 8,
+  "goal_searches": {
+    "1": {
+      "distinct_thresholds_checked": 362356,
+      "eligible_thresholds": 0,
+      "selected": null
+    },
+    "8": {
+      "distinct_thresholds_checked": 361462,
+      "eligible_thresholds": 0,
+      "selected": null
+    }
+  },
+  "new_research_fits": 6,
+  "research_fits_total": 74,
+  "new_models_fit_by_verifier": 0,
+  "native_fixture_fits_verified": 3,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "seconds": 11.319
+}

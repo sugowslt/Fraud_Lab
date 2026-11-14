@@ -1,0 +1,75 @@
+{
+  "signature": {
+    "plan_sha256": "657376fb109a71323b775eabd3cb88e96f036b22fed2bc8d13c3795257c4b183",
+    "fit_id": "p05-november",
+    "block": "november-fit",
+    "power_key": "p05",
+    "power": 0.5,
+    "rounds": 800,
+    "population": {
+      "rows": 194380,
+      "positives": 259,
+      "positive_types": {
+        "1.0": 11,
+        "2.0": 194,
+        "3.0": 44,
+        "5.0": 10
+      },
+      "feature_sha256": "feb10616bc588dfe66836855f32237064dc0421b1f6e4ff703b3c161bb882cfc",
+      "target_sha256": "755fa131a9ee5a0e9227f141b8251eb1a6aadfe3691d00be3d6a92afc5fa1762"
+    },
+    "weights_sha256": "206c46ed5af91e32765790d985f04108ae141754fd8f9700ecf1b78d3d383b9b",
+    "selection_sha256": null
+  },
+  "fit_id": "p05-november",
+  "stage": "completed_fit",
+  "completed_rounds": 800,
+  "fit_started": true,
+  "new_research_fits": 1,
+  "fit_sample_rate": 1.0,
+  "training_segments": [
+    {
+      "start_round": 0,
+      "end_round": 800,
+      "seconds": 27.837
+    }
+  ],
+  "weights_path": "data/.bank-xgb-balanced-types-cache/p05-november-weights.npy",
+  "weight_ledger": {
+    "1.0": {
+      "fit_positives": 11,
+      "float64_weight": 2.8879392702566706,
+      "native_float32_weight": 2.887939214706421
+    },
+    "2.0": {
+      "fit_positives": 194,
+      "float64_weight": 0.6876754715736979,
+      "native_float32_weight": 0.6876754760742188
+    },
+    "3.0": {
+      "fit_positives": 44,
+      "float64_weight": 1.4439696351283353,
+      "native_float32_weight": 1.4439696073532104
+    },
+    "5.0": {
+      "fit_positives": 10,
+      "float64_weight": 3.0288962596232465,
+      "native_float32_weight": 3.0288963317871094
+    }
+  },
+  "checkpoint_path": "models/bank_window_candidates/xgb-balanced-types/p05-november-slot1.ubj",
+  "checkpoint_sha256": "c66da931920bf5a58723fbec5a7f83bb848a2bb239697ee1894308ac3eb42b10",
+  "native_identity": {
+    "rounds": 800,
+    "features": 142,
+    "actual_base_score": 0.0013324416,
+    "actual_max_depth": 6,
+    "tree_dump_sha256": "c7b2987424c9c5d5a5ae0baf03b6f150f2e7a635875f576434aa5c8d2b2192f7"
+  },
+  "artifact_path": "models/bank_window_candidates/xgb-balanced-types/p05-november.ubj",
+  "artifact_sha256": "c66da931920bf5a58723fbec5a7f83bb848a2bb239697ee1894308ac3eb42b10",
+  "native_config_path": "models/bank_window_candidates/xgb-balanced-types/p05-november-native-config.json",
+  "native_config_sha256": "884173a8e3c59de7e2ba4f35d03368f7847bc8409b46e0515d181e48b893f1f5",
+  "fit_prediction_sha256": "947e005a8d1f8644f44abf5387abc89d6b517ccb5ffc9417322a61bafe6ccbbb",
+  "serialized_predictions_verified": true
+}

@@ -1,0 +1,98 @@
+{
+  "stage": "calibrated_threshold_decomposition_directly_verified",
+  "new_models_fit": 0,
+  "audit_sha256": "a97ced8ead38bcad4ba73fca28ba078cb51520d428d8cd363b00ec644051df03",
+  "case_verification_sha256": "463acff95f005ae5b989c3c8b2b26e38cf41980129980a9caba57fa1417da7b5",
+  "verification_code_sha256": "dee06ae8c0614e39914b08d0ea1f81346734c9d5097f9c8c03ec7cb3b82d3bb5",
+  "direct_stage_points": {
+    "scalar_only": {
+      "tp": 565,
+      "fp": 62,
+      "fn": 469,
+      "tn": 384333,
+      "alerts": 627,
+      "precision": 0.9011164274322169,
+      "recall": 0.5464216634429401,
+      "alert_rate": 0.0016267587545306659
+    },
+    "full_at_scalar_cut": {
+      "tp": 622,
+      "fp": 112,
+      "fn": 412,
+      "tn": 384283,
+      "alerts": 734,
+      "precision": 0.8474114441416893,
+      "recall": 0.6015473887814313,
+      "alert_rate": 0.001904371492544671
+    },
+    "full_at_own_cut": {
+      "tp": 512,
+      "fp": 56,
+      "fn": 522,
+      "tn": 384339,
+      "alerts": 568,
+      "precision": 0.9014084507042254,
+      "recall": 0.4951644100580271,
+      "alert_rate": 0.0014736825718874294
+    }
+  },
+  "direct_threshold_decomposition": {
+    "score_change_at_scalar_threshold": {
+      "lost_positive": 9,
+      "recovered_positive": 66,
+      "new_false_positive": 50,
+      "removed_false_positive": 0
+    },
+    "threshold_change_on_full_scores": {
+      "lost_positive": 110,
+      "recovered_positive": 0,
+      "new_false_positive": 0,
+      "removed_false_positive": 56
+    },
+    "net_scalar_to_full": {
+      "lost_positive": 57,
+      "recovered_positive": 4,
+      "new_false_positive": 1,
+      "removed_false_positive": 7
+    }
+  },
+  "direct_lost_subtype_partition": {
+    "1.0": {
+      "lost": 0,
+      "crossed_fixed_cut": 0,
+      "lost_at_raised_cut": 0
+    },
+    "2.0": {
+      "lost": 5,
+      "crossed_fixed_cut": 1,
+      "lost_at_raised_cut": 4
+    },
+    "3.0": {
+      "lost": 52,
+      "crossed_fixed_cut": 8,
+      "lost_at_raised_cut": 44
+    },
+    "4.0": {
+      "lost": 0,
+      "crossed_fixed_cut": 0,
+      "lost_at_raised_cut": 0
+    },
+    "5.0": {
+      "lost": 0,
+      "crossed_fixed_cut": 0,
+      "lost_at_raised_cut": 0
+    },
+    "7.0": {
+      "lost": 0,
+      "crossed_fixed_cut": 0,
+      "lost_at_raised_cut": 0
+    }
+  },
+  "base_scalar_all_alert_flags_exact": true,
+  "decomposition_not_a_causal_feature_ablation": true,
+  "thresholds_not_selected_for_operation": true,
+  "common_policy_selected": false,
+  "runtime_model_changed": false,
+  "independent_fraud_validation": false,
+  "operational_release_ready": false
+}

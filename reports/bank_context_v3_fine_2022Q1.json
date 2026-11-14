@@ -1,0 +1,228 @@
+{
+  "stage": "completed_fine_unit",
+  "signature": {
+    "base": {
+      "plan_sha256": "d1ed4962f0e941e792b6c530e71e038cfc7bf60b731ef7e9b9267b921cc7cd94",
+      "code_sha256": "10417f500ae6ac5a2d833b7ff6a4cab4a9fb78fdee3ee2118a365cd1ab9fc838",
+      "feature_code_sha256": "6516b814b2aa2019852da4a7484e7c86570156cc4a54e54d3daca5229d2b3f18",
+      "cache_sha256": "912adc9d07895e80ababa59a5506766fcaabec9d7790d018f60769bd5a90698b",
+      "feature_sha256": "a23735d6c9e7d73e6dadea2710b71386942b6140973a429d716578dc82b10203",
+      "target_sha256": "02f893147bb010336538c4e4f402dfcbcd179fb2420c71bc35dc427d5305301b",
+      "fold": {
+        "id": "2022Q1",
+        "fit_end": "20211231",
+        "development_start": "20220101",
+        "development_end": "20220331",
+        "observed_type4_positives": 18,
+        "observed_type7_positives": 23
+      },
+      "configuration": {
+        "id": "xgb-fine-bins",
+        "algorithm": "xgboost",
+        "rounds": 800,
+        "parameters": {
+          "objective": "binary:logistic",
+          "tree_method": "hist",
+          "device": "cpu",
+          "max_depth": 6,
+          "eta": 0.04,
+          "min_child_weight": 5,
+          "lambda": 5.0,
+          "max_delta_step": 1,
+          "scale_pos_weight": 1,
+          "subsample": 1.0,
+          "colsample_bytree": 1.0,
+          "max_bin": 2048,
+          "seed": 42,
+          "nthread": 8
+        }
+      },
+      "population": {
+        "fit_rows": 400340,
+        "development_rows": 385429,
+        "fit_sample_rate": 1.0,
+        "fit_positive_types": {
+          "1.0": 98,
+          "2.0": 398,
+          "3.0": 188,
+          "5.0": 16
+        },
+        "development_positive_types": {
+          "1.0": 195,
+          "2.0": 529,
+          "3.0": 253,
+          "4.0": 18,
+          "5.0": 16,
+          "7.0": 23
+        },
+        "unseen_positive_types": [
+          "4.0",
+          "7.0"
+        ],
+        "category_vocabulary_from_fit_only": {
+          "2": [
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ],
+          "3": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0
+          ]
+        },
+        "raw_category_mappings": {
+          "자금구분": {
+            "0": 0,
+            "3": 1,
+            "4": 2,
+            "1": 3
+          },
+          "매체구분": {
+            "4": 0,
+            "7": 1,
+            "2": 2,
+            "6": 3,
+            "5": 4,
+            "3": 5,
+            "1": 6
+          }
+        },
+        "fit_unknown_categories": {
+          "fund_code": 0,
+          "channel_code": 0
+        },
+        "development_unknown_categories": {
+          "fund_code": 0,
+          "channel_code": 0
+        },
+        "verified_rows": 785769,
+        "ordered_source_identity_sha256": "f6d4021377dd95b7de0095708abb0b0a7c24b3de88f5e99304faaf6c3621faee"
+      },
+      "environment": {
+        "numpy": "2.5.3",
+        "sklearn": "1.9.1",
+        "xgboost": "3.4.1",
+        "skops": "0.15.0"
+      }
+    },
+    "fine_plan_sha256": "8d07fb14d9c0ba78f30adcd4b49661648f7c44d726c5ffd05279dd0b0fe6c6a5",
+    "fine_code_sha256": "a4fc32eeb6b37a81dc1d3b51d4e0baff3f1cc7ac7af055ad25e2dfaac21484fd"
+  },
+  "fit_rows": 400340,
+  "development_rows": 385429,
+  "fit_sample_rate": 1.0,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "artifact_path": "models/bank_window_candidates/context-v3-fine/2022Q1/model.ubj",
+  "artifact_sha256": "0edbbe2d4cf56bb3935bae1088cba24417109d8cd671373227ddacb172059560",
+  "score_path": "data/.bank-context-v3-cache/2022Q1-fine.npy",
+  "score_sha256": "aafe72b32e47ea69ca44ef140d155210072dab11e8ce8fee97eb5427c29daa4d",
+  "fit_seconds": 38.775,
+  "ap": 0.8484362690157997,
+  "policy": {
+    "feasible": true,
+    "threshold": 0.7661839723587036,
+    "target_precision": 0.9,
+    "max_alert_rate": 0.02
+  },
+  "diagnostic": {
+    "rows": 385429,
+    "positives": 1034,
+    "precision": 0.9011925042589438,
+    "recall": 0.511605415860735,
+    "precision_defined": true,
+    "recall_defined": true,
+    "false_positive_rate": 0.00015088645794039985,
+    "alert_count": 587,
+    "confusion": {
+      "tp": 529,
+      "fp": 58,
+      "fn": 505,
+      "tn": 384337
+    },
+    "precision_wilson_95": [
+      0.8743819592589365,
+      0.9227862031447397
+    ],
+    "recall_wilson_95": [
+      0.481151088417744,
+      0.5419738309001559
+    ],
+    "alert_rate": 0.0015229782917216919,
+    "subtypes": {
+      "1.0": {
+        "name": "갑작스러운 거래패턴의 변화",
+        "positives": 195,
+        "detected": 82,
+        "missed": 113,
+        "recall": 0.4205128205128205,
+        "recall_wilson_95": [
+          0.353418306976961,
+          0.4906785922116818
+        ]
+      },
+      "2.0": {
+        "name": "신규 수신처 거래",
+        "positives": 529,
+        "detected": 336,
+        "missed": 193,
+        "recall": 0.6351606805293005,
+        "recall_wilson_95": [
+          0.593301153036419,
+          0.6750713574594671
+        ]
+      },
+      "3.0": {
+        "name": "분할 거래",
+        "positives": 253,
+        "detected": 104,
+        "missed": 149,
+        "recall": 0.41106719367588934,
+        "recall_wilson_95": [
+          0.35220918533776135,
+          0.47258545565742405
+        ]
+      },
+      "4.0": {
+        "name": "다중 거래의 동시 요청",
+        "positives": 18,
+        "detected": 0,
+        "missed": 18,
+        "recall": 0.0,
+        "recall_wilson_95": [
+          0.0,
+          0.17587922364665765
+        ]
+      },
+      "5.0": {
+        "name": "거액 입금 후 당일 인출",
+        "positives": 16,
+        "detected": 7,
+        "missed": 9,
+        "recall": 0.4375,
+        "recall_wilson_95": [
+          0.23098652405492354,
+          0.6682144360118811
+        ]
+      },
+      "7.0": {
+        "name": "심야·새벽 대량 거래",
+        "positives": 23,
+        "detected": 0,
+        "missed": 23,
+        "recall": 0.0,
+        "recall_wilson_95": [
+          0.0,
+          0.14311661845042686
+        ]
+      }
+    }
+  },
+  "serialized_predictions_verified": true
+}

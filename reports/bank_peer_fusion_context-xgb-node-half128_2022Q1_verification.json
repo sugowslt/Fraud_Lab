@@ -1,0 +1,76 @@
+{
+  "stage": "context_sampling_full_saved_outputs_verified",
+  "new_models_fit": 0,
+  "record_sha256": "6a4a7e051d58f3f262940198f0b4b3a5dd9054b6206a5309f1d59ae57b3fe94e",
+  "protocol_sha256": "30a9729d94d36daecdd347bb53b3bf21a3a59288ecab4fbc826bfb418a8f0f1a",
+  "verification_code_sha256": "c45f835ea06a316e1654b206f2cc2bf53ee28b1039a6a0ae673cdd57b7e17313",
+  "all_original128_inputs_exact": true,
+  "all_saved_checkpoint_artifact_scores_exact": true,
+  "restored_native_bynode_half": true,
+  "native_rng_config_restored_and_bound": true,
+  "all_types_controls_goals_and_night_checked": true,
+  "confusion": {
+    "tp": 533,
+    "fp": 59,
+    "fn": 501,
+    "tn": 384336
+  },
+  "all_positive_native_manual_paths_checked": 82150,
+  "maximum_manual_context_gap": 3.948807716369629e-07,
+  "path_statistics": {
+    "past": {
+      "groups": 2938,
+      "mixed_groups": 54,
+      "positive_only_groups": 274,
+      "positive_rows_with_normal_same_path": 161,
+      "positive_rows_in_mixed_groups": 161
+    },
+    "development": {
+      "groups": 4321,
+      "mixed_groups": 170,
+      "positive_only_groups": 483,
+      "positive_rows_with_normal_same_path": 318,
+      "positive_rows_in_mixed_groups": 318
+    },
+    "development_type_past_support": {
+      "1.0": {
+        "positives": 195,
+        "no_past_positive_same_complete_path": 166
+      },
+      "2.0": {
+        "positives": 529,
+        "no_past_positive_same_complete_path": 378
+      },
+      "3.0": {
+        "positives": 253,
+        "no_past_positive_same_complete_path": 250
+      },
+      "4.0": {
+        "positives": 18,
+        "no_past_positive_same_complete_path": 18
+      },
+      "5.0": {
+        "positives": 16,
+        "no_past_positive_same_complete_path": 11
+      },
+      "7.0": {
+        "positives": 23,
+        "no_past_positive_same_complete_path": 23
+      }
+    },
+    "past_native_leaf_sha256": "27e7fd57e6962078718ec2e924e08c3517fc93cea26bf0309e4dac0b4d4d322a",
+    "development_native_leaf_sha256": "378dc53a0bdfdb84636c7890917913c899dbc1ad1b7a85524f5bf90e495b9f78"
+  },
+  "distinct_score_thresholds": 178530,
+  "tie_groups": 7376,
+  "maximum_exact_tie_size": 144745,
+  "inclusive_policy_tie": {
+    "rows": 1,
+    "positive": 1,
+    "normal": 0
+  },
+  "runtime_model_changed": false,
+  "common_policy_selected": false,
+  "independent_fraud_validation": false,
+  "operational_release_ready": false
+}

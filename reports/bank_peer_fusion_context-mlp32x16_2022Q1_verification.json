@@ -1,0 +1,60 @@
+{
+  "stage": "context_mlp_first_fold_reload_verified",
+  "record_sha256": "089768d4fb63e6545d18d4325638a2222efbc52d735b603677b96ca70956ba33",
+  "verification_code_sha256": "ee3445f9a170fab847d03162d979238744168ba42009c062cfd9b0457e8af462",
+  "full_scores_exact": true,
+  "numeric_export_and_native_checkpoint_exact": true,
+  "past_only_preprocessing_and_weights_exact": true,
+  "categorical_mapping_correspondence_verified": true,
+  "unknown_counts": {
+    "time_bucket": 0,
+    "fund_code": 0,
+    "channel_code": 0,
+    "same_institution": 0,
+    "day_of_week": 0
+  },
+  "all_past_rows_per_epoch_verified": true,
+  "new_models_fit": 0,
+  "fit_rows": 307971,
+  "development_rows": 385429,
+  "encoded_features": 133,
+  "behavior_diagnostic": {
+    "training_in_sample_ap": 0.8301426664236762,
+    "training_in_sample_not_generalization": true,
+    "development_ap": 0.7590086097706017,
+    "same_fold_changes_at_each_candidate_diagnostic_threshold": {
+      "history142": {
+        "positive_recovered": 6,
+        "positive_lost": 346,
+        "new_false_positives": 9,
+        "removed_false_positives": 46
+      },
+      "score-linear": {
+        "positive_recovered": 5,
+        "positive_lost": 302,
+        "new_false_positives": 11,
+        "removed_false_positives": 44
+      },
+      "context-linear": {
+        "positive_recovered": 98,
+        "positive_lost": 93,
+        "new_false_positives": 21,
+        "removed_false_positives": 20
+      }
+    },
+    "night_common_threshold_optimistic_bound": {
+      "maximum_cohort_detected_with_fp_budget": 2,
+      "cohort_positives": 23,
+      "required_cohort_detected": 12,
+      "minimum_first_fold_fp_for_required": 724,
+      "inclusive_threshold_for_required_diagnostic_only": 0.997366880325697,
+      "optimistic_global_fp_budget": 550,
+      "cannot_reach_required_even_with_all_other_folds_perfect": true
+    },
+    "causal_explanation_proven": false,
+    "limits": "Viewed synthetic development labels; bound covers this fixed first-fold MLP with one common inclusive threshold, not every model or rule; train AP is in-sample"
+  },
+  "support_audit_sha256": "746b0b29944e697cf6b9d68a36c5e696b12ab42a8a625b2eb8ac7aa627ca7d61",
+  "independent_features_regenerated": false,
+  "independent_fraud_validation": false
+}

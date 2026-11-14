@@ -1,0 +1,23 @@
+{
+  "stage": "first_fold_failure_audit_verified",
+  "new_models_fit": 0,
+  "audit_report_sha256": "7bda0ee905c0ede317d495b585386bbf2bdeaf7aeca13fa03013ac73006342ae",
+  "verification_code_sha256": "ef2858fda2b0f4d1c94afff23aa468de3fc9efb6d4dd0ac20bf87ff814ce74c1",
+  "rows": 385429,
+  "candidates": [
+    "history142",
+    "score-linear",
+    "context-linear",
+    "context-mlp32x16"
+  ],
+  "direct_coverage_points_checked": 48,
+  "all_four_night_inclusive_bounds_direct_checked": true,
+  "same_original_metrics_and_targets": true,
+  "past_weight_and_normal_shift_recomputed": true,
+  "subtype_rank_and_original_context_summaries_checked": true,
+  "original_time_bucket_label_counts_checked": true,
+  "shared_feature_loader_and_summary_code": true,
+  "independent_features_regenerated": false,
+  "independent_fraud_validation": false,
+  "operational_policy_selected": false
+}

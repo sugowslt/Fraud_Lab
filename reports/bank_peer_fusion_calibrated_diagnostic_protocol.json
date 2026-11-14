@@ -1,0 +1,72 @@
+{
+  "protocol_id": "bank-peer-fusion-calibrated-ranking-path-no-fit-20261009",
+  "prior_state_sha256": "b66c71e9c8def70dd406b528fd63f33bde25967d6d3f8ae349fcdbf24e79bcb6",
+  "design_code_sha256": "2ac14dc41376b99244e77b441c070679c7c9f0920076a7cb13d611dee97b63d4",
+  "audit_code_sha256": "a58be10806d9a7ba7c031a89c5da2983adbd668c4f66d1f13d81792825ee9f4c",
+  "planned_new_fits": 0,
+  "candidate_record_sha256": "5df7852e1c878d3ac939a8ad4bce3295aa5e69eb0822853f3314d6521db6309f",
+  "candidate_verification_sha256": "7331db0278a8b8fab652b9e95859c4d2da633340b20c4c6ae9351f8e3495fc37",
+  "source_protocol_sha256": "5308a337a47b102ae7bc1f8ab047e1f622fe4eb00b73b0b4d6dce369a698be11",
+  "targets": {
+    "precision": 0.9,
+    "recall": 0.8,
+    "each_observed_type_recall": 0.5,
+    "maximum_alert_rate": 0.02
+  },
+  "outer": {
+    "fold": {
+      "id": "2022Q1",
+      "fit_end": "20211231",
+      "development_start": "20220101",
+      "development_end": "20220331",
+      "observed_type4_positives": 18,
+      "observed_type7_positives": 23
+    },
+    "coverage": {
+      "prediction_blocks": [
+        "20211001"
+      ],
+      "meta_rows": 307971,
+      "meta_positives": 609,
+      "warmup_rows_kept_in_base_and_history": 92369,
+      "warmup_positives_kept_in_base": 91
+    },
+    "target_sha256": "02f893147bb010336538c4e4f402dfcbcd179fb2420c71bc35dc427d5305301b"
+  },
+  "score_stages": [
+    "original_history142",
+    "float32_margin_only",
+    "scalar_only",
+    "full_context"
+  ],
+  "score_formula": "Original saved probability; expit(float64(original_float32_margin)); plus saved b; plus saved native zero-margin tree output",
+  "populations": {
+    "past_oof_rows": 307971,
+    "past_oof_positives": 609,
+    "development_rows": 385429,
+    "development_positives": 1034
+  },
+  "tie_policy": "All exact ties remain together, inclusive >=; no row-order or top-k tie breaking",
+  "rank_evidence": "Count normal rows at or above each positive, all stages; scalar monotonicity and clipping/rounding ties separately checked",
+  "threshold_evidence": "Compare each P90/alert2 diagnostic and full-context at transformed scalar-only diagnostic threshold; contextual score change versus threshold movement is a mathematical decomposition, not a causal ablation",
+  "tree_evidence": "All50 trees/nodes, native leaf IDs and float32 stored leaves summed in float64; manually traverse every changed-alert row; native exact feature contributions for changed rows only",
+  "source_evidence": "Read-only normalized stage.sqlite through20231231; reproduce chronological day and first-seen institution/sender grouping; verify complete ordered-rowid hash against signed peer cache; align eligible past and first-fold rows",
+  "source_identity_not_original_csv_line_number": true,
+  "case_scope": "Every lost/recovered positive and new/removed false positive from original versus full candidate; no cherry picking",
+  "past_loss_evidence": "Original native type-balanced weights; weighted/unweighted logistic loss and correction per normal/positive/all observed subtype; training loss is not generalization",
+  "goal_evidence": "Same first-fold all-four-target threshold existence only; all subtype half-coverage and night original pooled optimistic550 bound; no operating/common policy selected",
+  "numeric_tolerance": 1e-05,
+  "context_absolute_bound": 1.0,
+  "inference_formula_version": 1,
+  "old_models_protocols_or_scores_modified": false,
+  "independent_features_regenerated": false,
+  "independent_fraud_validation": false,
+  "new_research_fit_count": 0,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "official_sources": {
+    "native_prediction": "https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.Booster.predict"
+  },
+  "observed_docs_version": "3.4.2 stable",
+  "actual_library_version_must_match_saved_candidate": true
+}

@@ -1,0 +1,23 @@
+{
+  "stage": "rejected_offset_native_scores_verified",
+  "new_models_fit": 0,
+  "audit_sha256": "7ff925cd3abce5f80e06296e810ef59557241d850a24a2e415859752dc0ade9f",
+  "verification_code_sha256": "9250ed678d03931b650f054f17a2cddec05f3f3e2531595cd186d7ccd96b062f",
+  "candidate_rejected": true,
+  "original_numeric_tolerance_unchanged": 1e-05,
+  "full_saved_native_checkpoint_scores_exact": true,
+  "direct_confusion_verified": {
+    "tp": 565,
+    "fp": 62,
+    "fn": 469,
+    "tn": 384333
+  },
+  "direct_exchange_cohorts_verified": 30,
+  "all50_trees_are_constant": true,
+  "night_bound_directly_verified": true,
+  "future_fits_blocked": true,
+  "runtime_model_changed": false,
+  "independent_fraud_validation": false,
+  "operational_policy_selected": false,
+  "operational_release_ready": false
+}

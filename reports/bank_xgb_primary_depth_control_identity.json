@@ -1,0 +1,134 @@
+{
+  "stage": "27-44_effective_depth_and_later_past_support_measured",
+  "plan_sha256": "58e7eafaf860193a00fdd42d95df59ba79c6b7cd1d56a0cc8e8159a8de9b1559",
+  "code_sha256": "635732ea9e916b3784d4db8e5f85f034ce032379db1885fcd02e0b3513b3bc2f",
+  "past_depth6_configured": {
+    "rounds": 800,
+    "actual_max_depth": 3,
+    "depth_histogram": {
+      "1": 378,
+      "2": 381,
+      "3": 41
+    },
+    "tree_dump_sha256": "3e42cdc50443b107c8c58368d79ed0c89fe06455869b74105deedeef46ad2808"
+  },
+  "past_depth3_configured": {
+    "rounds": 800,
+    "actual_max_depth": 3,
+    "depth_histogram": {
+      "1": 378,
+      "2": 381,
+      "3": 41
+    },
+    "tree_dump_sha256": "3e42cdc50443b107c8c58368d79ed0c89fe06455869b74105deedeef46ad2808"
+  },
+  "past_trees_with_statistics_exactly_equal": true,
+  "past_prefix_predictions": {
+    "50": {
+      "rows": 307971,
+      "exact_equal": true,
+      "different_rows": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "100": {
+      "rows": 307971,
+      "exact_equal": true,
+      "different_rows": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "200": {
+      "rows": 307971,
+      "exact_equal": true,
+      "different_rows": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "400": {
+      "rows": 307971,
+      "exact_equal": true,
+      "different_rows": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "600": {
+      "rows": 307971,
+      "exact_equal": true,
+      "different_rows": 0,
+      "maximum_absolute_difference": 0.0
+    },
+    "800": {
+      "rows": 307971,
+      "exact_equal": true,
+      "different_rows": 0,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "full_depth6_model": {
+    "rounds": 800,
+    "actual_max_depth": 6,
+    "depth_histogram": {
+      "1": 62,
+      "2": 4,
+      "3": 14,
+      "4": 72,
+      "5": 85,
+      "6": 563
+    },
+    "tree_dump_sha256": "0cbbc5fb0240c1cec11fc7de51d031c83ad3b34cc7f96771e8e8e53e77b00f6a"
+  },
+  "full_depth3_200_model": {
+    "rounds": 200,
+    "actual_max_depth": 3,
+    "depth_histogram": {
+      "1": 62,
+      "2": 4,
+      "3": 134
+    },
+    "tree_dump_sha256": "2387ab8552e67ca77963cfe4bffeacdb8e6fd7e90a0c0a1964bdd1198692b901"
+  },
+  "later_past_source_support": {
+    "before20211101": {
+      "rows": 194380,
+      "positives": 259,
+      "positive_types": {
+        "1.0": 11,
+        "2.0": 194,
+        "3.0": 44,
+        "5.0": 10
+      }
+    },
+    "2021November": {
+      "rows": 86282,
+      "positives": 164,
+      "positive_types": {
+        "1.0": 25,
+        "2.0": 86,
+        "3.0": 52,
+        "5.0": 1
+      }
+    },
+    "before20211201": {
+      "rows": 280662,
+      "positives": 423,
+      "positive_types": {
+        "1.0": 36,
+        "2.0": 280,
+        "3.0": 96,
+        "5.0": 11
+      }
+    },
+    "2021December": {
+      "rows": 119678,
+      "positives": 277,
+      "positive_types": {
+        "1.0": 62,
+        "2.0": 118,
+        "3.0": 92,
+        "5.0": 5
+      }
+    }
+  },
+  "new_models_fit": 0,
+  "research_fits_total": 61,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "interpretation_limit": "Actual past model identity and time-split support are measured; no causal claim that rarity alone forced shallow trees, no model score or future outcome is obtained for new splits."
+}

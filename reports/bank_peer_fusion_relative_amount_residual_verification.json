@@ -1,0 +1,27 @@
+{
+  "stage": "paired_relative_amount_residual_directly_verified",
+  "new_research_fits": 0,
+  "audit_sha256": "314c6211e9dc4d22bf6b04a0501140b8f1a5e9f8b87ace554e3e7a1af374cea0",
+  "protocol_sha256": "0b53e5cc348e55dc30cc20ba933cd8d41dd2b3bbb9af7788b58fdadc1f94111b",
+  "verification_code_sha256": "353e5c62f84cb0b1d7f25862af64c06eb946858101b535ea0eb27c4595202bbf",
+  "original_case_rows_verified": 1540,
+  "both_native_manual_tree_paths_verified": 154000,
+  "direct_rank_tie_checks": 6160,
+  "identity_definitions_checked": 6,
+  "stage_transitions_verified": true,
+  "all_types_and_goals_and_night_checked": true,
+  "paired_past_positive_path_support_checked": true,
+  "manual_leaf_sum_max_errors": {
+    "context128": 3.948807716369629e-07,
+    "context122": 3.864988684654236e-07
+  },
+  "native_contribution_sum_max_errors": {
+    "context128": 6.230548024177551e-07,
+    "context122": 4.4143234845250845e-07
+  },
+  "independent_fraud_validation": false,
+  "causal_feature_ablation": false,
+  "runtime_model_changed": false,
+  "common_policy_selected": false,
+  "operational_release_ready": false
+}

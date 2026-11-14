@@ -1,0 +1,40 @@
+{
+  "stage": "27-47_independent_verification_complete",
+  "plan_sha256": "0410b5f8dcc2820ce7f9cc1674c5319d82a330729625c6b0f4a8047b1f77bc0a",
+  "report_sha256": "42199fd38e101611c18c852be359bc5ff011d64d3bf98ef4f8f65192ec5b75bc",
+  "guard": {
+    "signed_count": 831,
+    "mismatches": []
+  },
+  "selected_rows": 1110,
+  "exchange": {
+    "tp_lost": 104,
+    "tp_new": 28,
+    "tp_retained": 461,
+    "tp_missed_both": 441,
+    "fp_removed": 22,
+    "fp_new": 14,
+    "fp_retained": 40,
+    "type3_lost": 80,
+    "type3_new": 0,
+    "type3_retained": 41,
+    "type3_missed_both": 132
+  },
+  "all142_cohort_statistics_verified": true,
+  "all800_native_leaf_contrasts_verified": true,
+  "source_reconstruction_reused": true,
+  "new_sql_reconstruction": false,
+  "native_replay": {
+    "old": {
+      "max_contrib_margin_error": 1.228228211402893e-05,
+      "max_probability_saved_error": 0.0
+    },
+    "new": {
+      "max_contrib_margin_error": 1.0873452993109822e-05,
+      "max_probability_saved_error": 0.0
+    }
+  },
+  "new_models_fit": 0,
+  "research_fits_total": 68,
+  "seconds": 8.556
+}

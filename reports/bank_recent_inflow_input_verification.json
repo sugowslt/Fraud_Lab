@@ -1,0 +1,14 @@
+{
+  "stage": "27-52_independent_SQL_prefix_inputs_verified",
+  "plan_sha256": "2fa1c54b844ee0e1c4118029669ec938ef059957faceb8ee05509f0c0cf06688",
+  "source_rows": 3002406,
+  "unique_source_ids": 3002406,
+  "ordered_source_identity_sha256": "96213efbcce171639e972a6be2d8b3af616ae7e82ec02366a08ce77ba4633b5b",
+  "new6_all_rows_exact": true,
+  "old142_cache_copy_exact": true,
+  "old142_SQL_reconstructed": false,
+  "no_2024_rows_read": true,
+  "fit_only_vocabulary_verified": true,
+  "seconds": 117.218,
+  "new_research_fits": 0
+}

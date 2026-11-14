@@ -1,0 +1,137 @@
+{
+  "stage": "peer_normal_local_counts_verified",
+  "configuration": "peer-normal18",
+  "fold": "2022Q1",
+  "record_sha256": "cc427f50cc1b209b2bc21024ce2ee2f715c747b34072d75dfd3c0a10bebbe1bb",
+  "verification_code_sha256": "a5a71c3dcdc2d1dd4ca2bf445fdbe5c462e8cdc7df8194e9cf135b756cd55e50",
+  "fit_rows": 400340,
+  "normal_fit_rows": 399640,
+  "development_rows": 385429,
+  "development_positives": 1034,
+  "cold_positives": 12,
+  "night_positives": 23,
+  "direct_union_confusion_checks": 2,
+  "standalone_declared_cut_counts": [
+    {
+      "threshold": 2.3025850929940455,
+      "tp": 1006,
+      "fp": 318245,
+      "precision": 0.003151125603365377,
+      "night_detected": 19
+    },
+    {
+      "threshold": 2.995732273553991,
+      "tp": 946,
+      "fp": 298508,
+      "precision": 0.003159082864146079,
+      "night_detected": 12
+    },
+    {
+      "threshold": 3.912023005428146,
+      "tp": 678,
+      "fp": 162767,
+      "precision": 0.004148184404539753,
+      "night_detected": 4
+    },
+    {
+      "threshold": 4.605170185988091,
+      "tp": 446,
+      "fp": 33186,
+      "precision": 0.013261179828734539,
+      "night_detected": 0
+    },
+    {
+      "threshold": 5.298317366548036,
+      "tp": 201,
+      "fp": 9927,
+      "precision": 0.019845971563981043,
+      "night_detected": 0
+    },
+    {
+      "threshold": 6.214608098422191,
+      "tp": 27,
+      "fp": 5006,
+      "precision": 0.005364593681700775,
+      "night_detected": 0
+    },
+    {
+      "threshold": 6.907755278982137,
+      "tp": 7,
+      "fp": 3833,
+      "precision": 0.0018229166666666667,
+      "night_detected": 0
+    },
+    {
+      "threshold": 7.600902459542082,
+      "tp": 5,
+      "fp": 2828,
+      "precision": 0.0017649135192375574,
+      "night_detected": 0
+    },
+    {
+      "threshold": 8.517193191416238,
+      "tp": 4,
+      "fp": 2052,
+      "precision": 0.0019455252918287938,
+      "night_detected": 0
+    },
+    {
+      "threshold": 9.210340371976182,
+      "tp": 4,
+      "fp": 1680,
+      "precision": 0.0023752969121140144,
+      "night_detected": 0
+    },
+    {
+      "threshold": 9.903487552536127,
+      "tp": 3,
+      "fp": 1642,
+      "precision": 0.00182370820668693,
+      "night_detected": 0
+    },
+    {
+      "threshold": 10.819778284410283,
+      "tp": 0,
+      "fp": 0,
+      "precision": null,
+      "night_detected": 0
+    },
+    {
+      "threshold": 11.512925464970229,
+      "tp": 0,
+      "fp": 0,
+      "precision": null,
+      "night_detected": 0
+    },
+    {
+      "threshold": 12.206072645530174,
+      "tp": 0,
+      "fp": 0,
+      "precision": null,
+      "night_detected": 0
+    },
+    {
+      "threshold": 13.122363377404328,
+      "tp": 0,
+      "fp": 0,
+      "precision": null,
+      "night_detected": 0
+    },
+    {
+      "threshold": 13.815510557964274,
+      "tp": 0,
+      "fp": 0,
+      "precision": null,
+      "night_detected": 0
+    }
+  ],
+  "night_raw_novelty_ranking": {
+    "required_detected": 12,
+    "minimum_alerts": 263201,
+    "maximum_precision_under_alert_budget": null
+  },
+  "new_models_fit": 0,
+  "runtime_model_changed": false,
+  "pooled_targets_verified": false,
+  "limits": "Original cached targets and saved scores are reused. Does not independently refit or reimplement feature generation; full original-to-reloaded prediction evidence comes from the signed experiment record. One local fold, not independent or pooled validation."
+}

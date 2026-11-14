@@ -1,0 +1,132 @@
+{
+  "stage": "27-45_rolling_independently_verified",
+  "plan_sha256": "ed03e8f79e2d3ae4ee9db6cb5d5725ac2d649a2665a96c4396776053e9b729e2",
+  "selection_sha256": "d4dc2a31ab1195412395be5671c9c8f1591e5d77dcbd76e5e4476f2123275751",
+  "report_sha256": "772378d4fa7699b71b2c7d2f4c349b8a8d5215e7aa061c31ffae93b95432bee4",
+  "source": {
+    "source_rows": 785769,
+    "unique_original_ids": 785769,
+    "source_identity_sha256": "f6d4021377dd95b7de0095708abb0b0a7c24b3de88f5e99304faaf6c3621faee",
+    "disjoint_past_validation_rows": 205960,
+    "support": {
+      "november": {
+        "fit": {
+          "rows": 194380,
+          "positives": 259,
+          "positive_types": {
+            "1.0": 11,
+            "2.0": 194,
+            "3.0": 44,
+            "5.0": 10
+          },
+          "feature_sha256": "feb10616bc588dfe66836855f32237064dc0421b1f6e4ff703b3c161bb882cfc",
+          "target_sha256": "755fa131a9ee5a0e9227f141b8251eb1a6aadfe3691d00be3d6a92afc5fa1762"
+        },
+        "validation": {
+          "rows": 86282,
+          "positives": 164,
+          "positive_types": {
+            "1.0": 25,
+            "2.0": 86,
+            "3.0": 52,
+            "5.0": 1
+          },
+          "feature_sha256": "5eb09f4f7437548bd5d27e1f351da7b6a5da181ada6256178e1e823194bdc004",
+          "target_sha256": "04fe797d382d3541793d401d3d151422dc70b9950e74eee343ec1dd20a458e0c"
+        }
+      },
+      "december": {
+        "fit": {
+          "rows": 280662,
+          "positives": 423,
+          "positive_types": {
+            "1.0": 36,
+            "2.0": 280,
+            "3.0": 96,
+            "5.0": 11
+          },
+          "feature_sha256": "164cc0e0df5e8e6073f1fe360446b2f1695dd7023cb017f09dab52590677e222",
+          "target_sha256": "44734f9ef5f14b2369d480917cf441e975e310fb25e7c9073c94359689fb028b"
+        },
+        "validation": {
+          "rows": 119678,
+          "positives": 277,
+          "positive_types": {
+            "1.0": 62,
+            "2.0": 118,
+            "3.0": 92,
+            "5.0": 5
+          },
+          "feature_sha256": "c1cfe456cdfe3f3186d8ff6ade8397f244b53240439f064a72369915c7588ae5",
+          "target_sha256": "44966bcaa370e701383c6674c01f7eeb649d06801660be670785968669c0f6d6"
+        }
+      },
+      "full": {
+        "fit": {
+          "rows": 400340,
+          "positives": 700,
+          "positive_types": {
+            "1.0": 98,
+            "2.0": 398,
+            "3.0": 188,
+            "5.0": 16
+          },
+          "feature_sha256": "11fc6fd3dc89514cc76bcbe259ca4ca7f40f1b3bdf8560bf66fea0518d8d0cdf",
+          "target_sha256": "9751a4d8377d82405b34da4ae595f3be591362f425a2dbc6f4f72f7db544eba4"
+        },
+        "validation": {
+          "rows": 385429,
+          "positives": 1034,
+          "positive_types": {
+            "1.0": 195,
+            "2.0": 529,
+            "3.0": 253,
+            "4.0": 18,
+            "5.0": 16,
+            "7.0": 23
+          },
+          "feature_sha256": "f60c76e36249377806a4feb7ad1f7a863fa50883c46c738a0a874bb693400f98",
+          "target_sha256": "3e585c006cef3aebadae6a4d0e9205547b19fe74be78361e2df6dc804e7e2182"
+        }
+      }
+    },
+    "source_dates_labels_order_and_fit_only_vocabulary_verified": true,
+    "feature_history_limit": "Reconstructs all142 immutable cached inputs and raw fields; no independent full historical feature algorithm."
+  },
+  "actual_fits": {
+    "november": {
+      "rows": 194380,
+      "positives": 259,
+      "rounds": 800,
+      "actual_max_depth": 6
+    },
+    "december": {
+      "rows": 280662,
+      "positives": 423,
+      "rounds": 800,
+      "actual_max_depth": 6
+    }
+  },
+  "selected_rounds": 800,
+  "past_prefixes_replayed_per_fold": [
+    50,
+    100,
+    200,
+    400,
+    600,
+    800
+  ],
+  "full_fit_rows": 400340,
+  "development_rows": 385429,
+  "goal_search": {
+    "distinct_thresholds_checked": 362356,
+    "eligible_thresholds": 0,
+    "selected": null
+  },
+  "new_research_fits": 2,
+  "research_fits_total": 63,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "seconds": 19.566,
+  "evaluation_limit": "Seen synthetic development labels, not independent real-fraud validation."
+}

@@ -1,0 +1,203 @@
+{
+  "stage": "completed_fine_unit",
+  "signature": {
+    "base": {
+      "plan_sha256": "d1ed4962f0e941e792b6c530e71e038cfc7bf60b731ef7e9b9267b921cc7cd94",
+      "code_sha256": "10417f500ae6ac5a2d833b7ff6a4cab4a9fb78fdee3ee2118a365cd1ab9fc838",
+      "feature_code_sha256": "6516b814b2aa2019852da4a7484e7c86570156cc4a54e54d3daca5229d2b3f18",
+      "cache_sha256": "912adc9d07895e80ababa59a5506766fcaabec9d7790d018f60769bd5a90698b",
+      "feature_sha256": "420cd17509fed5fa5181b377cd5fa62732f6697e438105b68e7ab2f4eb07fa9a",
+      "target_sha256": "0413275eb3c5b20afa7da9e654e8ba5e249a056ef73f6b6676e7cbb03240f83c",
+      "fold": {
+        "id": "2023Q4",
+        "fit_end": "20230930",
+        "development_start": "20231001",
+        "development_end": "20231231",
+        "observed_type4_positives": 0,
+        "observed_type7_positives": 0
+      },
+      "configuration": {
+        "id": "xgb-fine-bins",
+        "algorithm": "xgboost",
+        "rounds": 800,
+        "parameters": {
+          "objective": "binary:logistic",
+          "tree_method": "hist",
+          "device": "cpu",
+          "max_depth": 6,
+          "eta": 0.04,
+          "min_child_weight": 5,
+          "lambda": 5.0,
+          "max_delta_step": 1,
+          "scale_pos_weight": 1,
+          "subsample": 1.0,
+          "colsample_bytree": 1.0,
+          "max_bin": 2048,
+          "seed": 42,
+          "nthread": 8
+        }
+      },
+      "population": {
+        "fit_rows": 2679830,
+        "development_rows": 322576,
+        "fit_sample_rate": 1.0,
+        "fit_positive_types": {
+          "1.0": 1712,
+          "2.0": 5127,
+          "3.0": 1257,
+          "4.0": 459,
+          "5.0": 133,
+          "7.0": 27
+        },
+        "development_positive_types": {
+          "1.0": 296,
+          "2.0": 1312,
+          "3.0": 200,
+          "5.0": 16
+        },
+        "unseen_positive_types": [],
+        "category_vocabulary_from_fit_only": {
+          "2": [
+            0.0,
+            1.0,
+            2.0,
+            3.0
+          ],
+          "3": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0
+          ]
+        },
+        "raw_category_mappings": {
+          "자금구분": {
+            "0": 0,
+            "3": 1,
+            "4": 2,
+            "1": 3
+          },
+          "매체구분": {
+            "4": 0,
+            "7": 1,
+            "2": 2,
+            "6": 3,
+            "5": 4,
+            "3": 5,
+            "1": 6
+          }
+        },
+        "fit_unknown_categories": {
+          "fund_code": 0,
+          "channel_code": 0
+        },
+        "development_unknown_categories": {
+          "fund_code": 0,
+          "channel_code": 0
+        },
+        "verified_rows": 3002406,
+        "ordered_source_identity_sha256": "96213efbcce171639e972a6be2d8b3af616ae7e82ec02366a08ce77ba4633b5b"
+      },
+      "environment": {
+        "numpy": "2.5.3",
+        "sklearn": "1.9.1",
+        "xgboost": "3.4.1",
+        "skops": "0.15.0"
+      }
+    },
+    "fine_plan_sha256": "8d07fb14d9c0ba78f30adcd4b49661648f7c44d726c5ffd05279dd0b0fe6c6a5",
+    "fine_code_sha256": "a4fc32eeb6b37a81dc1d3b51d4e0baff3f1cc7ac7af055ad25e2dfaac21484fd"
+  },
+  "fit_rows": 2679830,
+  "development_rows": 322576,
+  "fit_sample_rate": 1.0,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "artifact_path": "models/bank_window_candidates/context-v3-fine/2023Q4/model.ubj",
+  "artifact_sha256": "b27bc7c72fe37b8b644999cfc5b32e14a1b1712b55d0380e68d4ce81ba9ba7d4",
+  "score_path": "data/.bank-context-v3-cache/2023Q4-fine.npy",
+  "score_sha256": "da466b7f40e99230f334c61cd6872e0e0a1690fba03909b0f06bb57d26d47c0e",
+  "fit_seconds": 372.019,
+  "ap": 0.8939653321945996,
+  "policy": {
+    "feasible": true,
+    "threshold": 0.5726834535598755,
+    "target_precision": 0.9,
+    "max_alert_rate": 0.02
+  },
+  "diagnostic": {
+    "rows": 322576,
+    "positives": 1824,
+    "precision": 0.9003533568904594,
+    "recall": 0.6984649122807017,
+    "precision_defined": true,
+    "recall_defined": true,
+    "false_positive_rate": 0.000439591958896593,
+    "alert_count": 1415,
+    "confusion": {
+      "tp": 1274,
+      "fp": 141,
+      "fn": 550,
+      "tn": 320611
+    },
+    "precision_wilson_95": [
+      0.8836463307537313,
+      0.9148925003160356
+    ],
+    "recall_wilson_95": [
+      0.6770049210788465,
+      0.7190907011679089
+    ],
+    "alert_rate": 0.004386563166509597,
+    "subtypes": {
+      "1.0": {
+        "name": "갑작스러운 거래패턴의 변화",
+        "positives": 296,
+        "detected": 172,
+        "missed": 124,
+        "recall": 0.581081081081081,
+        "recall_wilson_95": [
+          0.5241874712043271,
+          0.6358971287999176
+        ]
+      },
+      "2.0": {
+        "name": "신규 수신처 거래",
+        "positives": 1312,
+        "detected": 931,
+        "missed": 381,
+        "recall": 0.7096036585365854,
+        "recall_wilson_95": [
+          0.6844568077616835,
+          0.7335266782526046
+        ]
+      },
+      "3.0": {
+        "name": "분할 거래",
+        "positives": 200,
+        "detected": 156,
+        "missed": 44,
+        "recall": 0.78,
+        "recall_wilson_95": [
+          0.7176120008170632,
+          0.8318346164116674
+        ]
+      },
+      "5.0": {
+        "name": "거액 입금 후 당일 인출",
+        "positives": 16,
+        "detected": 15,
+        "missed": 1,
+        "recall": 0.9375,
+        "recall_wilson_95": [
+          0.7167126242970107,
+          0.9888806552353576
+        ]
+      }
+    }
+  },
+  "serialized_predictions_verified": true
+}

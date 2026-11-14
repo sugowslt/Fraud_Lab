@@ -44,6 +44,7 @@
           <div class="section-head"><h2 id="contextualResultTitle">최신 판별</h2><span id="contextualResultState">요청 대기</span></div>
           <div class="contextual-verdict"><strong id="contextualVerdict">—</strong><span id="contextualScore">모델 점수 —</span></div>
           <p id="contextualScoredTransaction" class="contextual-scored-transaction">판별한 거래 —</p>
+          <p id="contextualWindowSummary" class="contextual-window-summary" hidden></p>
           <div class="contextual-result-scroll"><p id="contextualEvidenceNote">거래를 보내면 모델의 실제 응답과 저장된 관측 정보를 표시합니다.</p>
           <details id="contextualWindow" class="contextual-window" hidden>
             <summary>같은 시간대 거래 사후 점검</summary>
@@ -138,7 +139,10 @@
     target.append(list, note);
   };
   let selectedWindowQuery = null;
+  let selectedDecisionId = null;
   const showEvidence = (evidence, saved = false) => {
+    selectedDecisionId = evidence.decision.id;
+    get('contextualWindowSummary').hidden = true;
     const decision = evidence.decision;
     const previousQuery = selectedWindowQuery;
     selectedWindowQuery = decision.modelVersion?.startsWith('bank-context-v2')
@@ -274,11 +278,14 @@
       const [report, health, capability] = await Promise.all([
         json('/api/bank/closed-window-metrics'), json('/api/model-health'), json('/api/bank/contextual-v2-capabilities'),
       ]);
-      const metric = report.body?.evaluation?.all_2024;
+      const isXgb = report.body.algorithm === 'XGBoost';
+      const metric = isXgb ? report.body.evaluation.development.diagnostic : report.body?.evaluation?.all_2024;
       const subtypes = report.body?.evaluation?.anomaly_type;
-      if (!metric || !subtypes) throw new Error('사후 점검 검증 보고서가 없습니다.');
-      get('contextualWindowMetrics').textContent = `2024년 ${formatNumber.format(metric.rows)}건 · 정밀도 ${pct(metric.precision)} · 재현율 ${pct(metric.recall)}. 분할 거래 ${pct(subtypes['3.0']?.recall ?? 0)}, 동시 거래 ${pct(subtypes['4.0']?.recall ?? 0)} 탐지. 합성 라벨 검증이며 실시간 판별 성능과 다릅니다.`;
-      const healthKey = report.body.decision_policy === 'general_or_concurrent_specialist_v1' ? 'bank_closed_window_hybrid' : 'bank_closed_window';
+      if (!metric || (!isXgb && !subtypes)) throw new Error('사후 점검 검증 보고서가 없습니다.');
+      get('contextualWindowMetrics').textContent = isXgb
+        ? `XGBoost · 2022년 개발 구간 ${formatNumber.format(metric.rows)}건 · 정밀도 ${pct(metric.precision)} · 재현율 ${pct(metric.recall)}. 성능 목표 미달이며, 전체 원장 평가와 일부 이력 시연은 구분합니다.`
+        : `2024년 ${formatNumber.format(metric.rows)}건 · 정밀도 ${pct(metric.precision)} · 재현율 ${pct(metric.recall)}. 분할 거래 ${pct(subtypes['3.0']?.recall ?? 0)}, 동시 거래 ${pct(subtypes['4.0']?.recall ?? 0)} 탐지. 합성 라벨 검증이며 실시간 판별 성능과 다릅니다.`;
+      const healthKey = isXgb ? 'bank_closed_window_xgb_preview' : report.body.decision_policy === 'general_or_concurrent_specialist_v1' ? 'bank_closed_window_hybrid' : 'bank_closed_window';
       windowReady = capability.body.enabled && health.body?.models?.[healthKey] === report.body.model_version;
       if (!windowReady) get('contextualWindowStatus').textContent = '사후 점검 연구 경로 또는 모델 연결을 확인해 주세요.';
     } catch (error) {
@@ -319,6 +326,14 @@
         list.append(row);
       }
       get('contextualWindowResults').append(list);
+      if (result.algorithm === 'XGBoost') {
+        const selected = result.items.find(item => item.decisionId === selectedDecisionId);
+        get('contextualWindowSummary').textContent = `사후 XGBoost${selected ? ` · 선택 거래 ${scoreText(selected.riskScore)}` : ''} · 구간 ${result.observedRows}건 중 ${result.alertCount}건 경보 · 이전 ${result.priorLedgerRows}건 반영`;
+        get('contextualWindowSummary').hidden = false;
+        const note = document.createElement('p');
+        note.textContent = `XGBoost가 이전 저장 거래 ${formatNumber.format(result.priorLedgerRows)}건과 이 구간 전체를 함께 점검했습니다. 구간이 종료된 뒤의 결과이며 즉시 판별 점수와 입력이 다릅니다. 로컬 일부 이력으로 계산한 시연입니다.`;
+        get('contextualWindowResults').append(note);
+      }
       if (result.decisionPolicy === 'general_or_concurrent_specialist_v1') {
         const note = document.createElement('p');
         note.textContent = `일반 기준 ${scoreText(result.threshold)} · 동시 거래 기준 ${scoreText(result.specialistThreshold)}. 어느 한 기준을 넘으면 경보이며, 두 점수는 사기 확률을 뜻하지 않습니다.`;
@@ -345,13 +360,14 @@
   let requestKey = crypto.randomUUID();
   const changeModel = async kind => {
     modelKind = kind;
+    get('contextualWindowSummary').hidden = true;
     get('contextualModel').value = kind;
     selectedWindowQuery = null;
     get('contextualSelectedWindowLookup').disabled = true;
     resetWindow();
-    if (modelKind === 'v2') refreshWindowModel();
+    if (modelKind === 'v2') await refreshWindowModel();
     get('contextualInputNote').textContent = modelKind === 'v2'
-      ? '현재 3시간대보다 앞선 입출금 흐름을 반영합니다. 전체 원장은 시간순으로 기록하며 예시 식별자는 가상 값입니다.'
+      ? '현재 3시간대보다 앞서 서버에 저장한 입출금 흐름을 반영합니다. 재생 데이터의 식별자는 가명입니다.'
       : '같은 출금계좌로 이전 날짜 거래를 기록하면 다음 판별에 이력이 반영됩니다. 예시 식별자는 가상 값입니다.';
     cursor = null;
     requestKey = crypto.randomUUID();
@@ -425,6 +441,31 @@
 
   refreshModel();
   refreshRecords(false);
+  document.addEventListener('dashboard:prepare-replay', async event => {
+    if (submitting || windowLoading) { event.detail.resolve(false); return; }
+    if (modelKind !== 'v2') await changeModel('v2');
+    event.detail.resolve(ready);
+  });
+  document.addEventListener('dashboard:replay-evidence', event => {
+    showEvidence(event.detail, true);
+    refreshRecords(false);
+    document.dispatchEvent(new Event('dashboard:data-changed'));
+  });
+  document.addEventListener('dashboard:load-transaction', async event => {
+    if (submitting || windowLoading) return;
+    if (modelKind !== 'v2') await changeModel('v2');
+    const input = event.detail;
+    const fields = { date: '거래일자', sourceAccount: '출금계좌일련번호', destinationAccount: '입금계좌일련번호',
+      sourceInstitution: '출금금융회사일련번호', destinationInstitution: '입금금융회사일련번호',
+      amount: '거래금액', timeBucket: '거래시간대', fundType: '자금구분', channel: '매체구분' };
+    for (const [name, field] of Object.entries(fields)) {
+      const value = String(input[field]);
+      form.elements[name].value = name === 'date' ? `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}` : value;
+    }
+    requestKey = crypto.randomUUID();
+    resetWindow();
+    get('contextualMessage').textContent = '데이터셋 입력을 불러왔습니다. 값을 수정하고 요청하면 저장된 과거 이력으로 새 점수를 계산합니다.';
+  });
   document.addEventListener('dashboard:inspect-contextual', async event => {
     const requestedKind = event.detail.kind === 'v2' ? 'v2' : 'v1';
     if (modelKind !== requestedKind) {

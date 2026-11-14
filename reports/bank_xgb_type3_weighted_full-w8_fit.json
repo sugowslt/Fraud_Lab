@@ -1,0 +1,52 @@
+{
+  "signature": {
+    "plan_sha256": "2fb8529625b2dc6e8d7445108640cc3e60e49cfdb3fcdc79a35dee4bc3d5595b",
+    "fit_id": "full-w8",
+    "block": "full-fit",
+    "type3_weight": 8,
+    "rounds": 800,
+    "population": {
+      "rows": 400340,
+      "positives": 700,
+      "positive_types": {
+        "1.0": 98,
+        "2.0": 398,
+        "3.0": 188,
+        "5.0": 16
+      },
+      "feature_sha256": "11fc6fd3dc89514cc76bcbe259ca4ca7f40f1b3bdf8560bf66fea0518d8d0cdf",
+      "target_sha256": "9751a4d8377d82405b34da4ae595f3be591362f425a2dbc6f4f72f7db544eba4"
+    },
+    "weights_sha256": "87659ad463c2dc8bca0663a73546834b8014398c18c451821a5be4d10d82cf27",
+    "selection_sha256": "7ec3ca82574c6d59673b75ddfb7874744c942a2b4370318560f001ba585c0d16"
+  },
+  "fit_id": "full-w8",
+  "stage": "completed_fit",
+  "completed_rounds": 800,
+  "fit_started": true,
+  "new_research_fits": 1,
+  "fit_sample_rate": 1.0,
+  "training_segments": [
+    {
+      "start_round": 0,
+      "end_round": 800,
+      "seconds": 62.075
+    }
+  ],
+  "weights_path": "data/.bank-xgb-type3-weighted-cache/full-w8-weights.npy",
+  "weighted_type3_rows": 188,
+  "checkpoint_sha256": "9f218c657ba4c5852a96f1650a69db22e179ef5d37b57f0c45790e45528e2ead",
+  "native_identity": {
+    "rounds": 800,
+    "features": 142,
+    "actual_base_score": 0.0050192205,
+    "actual_max_depth": 6,
+    "tree_dump_sha256": "60a242787bdb13856323fa453ce9685aeda55bb8630b99edf42e92218d272438"
+  },
+  "artifact_path": "models/bank_window_candidates/xgb-type3-weighted/full-w8.ubj",
+  "artifact_sha256": "9f218c657ba4c5852a96f1650a69db22e179ef5d37b57f0c45790e45528e2ead",
+  "native_config_path": "models/bank_window_candidates/xgb-type3-weighted/full-w8-native-config.json",
+  "native_config_sha256": "c3a26075d9e663a2feea59620568f68fb3caeaeafb9a29912f86a8aae777bfba",
+  "fit_prediction_sha256": "580a2a7c5c41d8597bdd95dd72a3107bd75f9e3d0bcf2d63c116635860e12bad",
+  "serialized_predictions_verified": true
+}

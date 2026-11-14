@@ -1,0 +1,44 @@
+{
+  "signature": {
+    "plan_sha256": "2fa1c54b844ee0e1c4118029669ec938ef059957faceb8ee05509f0c0cf06688",
+    "fit_id": "142-initial_fit",
+    "population": {
+      "rows": 684154,
+      "features": 142,
+      "feature_sha256": "cd96947e37a255b455e509c91217214f293f69806adbd424533eb53178ed2e3c",
+      "target_sha256": "b3dbea972c5e215770ee087b54cfe6f743480015202a31d2d72c1fbc31f1055f"
+    },
+    "selection_sha256": null,
+    "weights": "absent"
+  },
+  "fit_id": "142-initial_fit",
+  "fit_started": true,
+  "completed_rounds": 800,
+  "training_segments": [
+    {
+      "start_round": 0,
+      "end_round": 800,
+      "seconds": 105.459
+    }
+  ],
+  "stage": "completed_fit",
+  "new_research_fits": 1,
+  "checkpoint_path": "models/bank_window_candidates/xgb-recent-inflow/142-initial_fit-slot1.ubj",
+  "checkpoint_sha256": "bcb104211a5a8403d1fd8a0f6933509d69db0f316652c9d730c37c874d1a246a",
+  "native_identity": {
+    "features": 142,
+    "rounds": 800,
+    "actual_max_depth": 6,
+    "actual_base_score": 0.0020214748,
+    "tree_dump_sha256": "ceac29e935ba4cd04fbb338a8790ec8003c5be278e452d452906ad73f53da181"
+  },
+  "artifact_path": "models/bank_window_candidates/xgb-recent-inflow/142-initial_fit.ubj",
+  "artifact_sha256": "bcb104211a5a8403d1fd8a0f6933509d69db0f316652c9d730c37c874d1a246a",
+  "native_config_path": "models/bank_window_candidates/xgb-recent-inflow/142-initial_fit-native-config.json",
+  "native_config_sha256": "833d5f6e6bc254fcb92a05158d3148c846338219a0d8eb696d9e49f4e06e907c",
+  "fit_prediction_sha256": "b4dd3c336dce4bda749277d2ee7276aa9a057112021ec010799d0f8ba933f429",
+  "serialized_predictions_verified": true,
+  "fit_sample_rate": 1.0,
+  "fit_rows": 684154,
+  "fit_positives": 1383
+}

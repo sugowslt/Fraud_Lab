@@ -1,0 +1,15 @@
+{
+  "stage": "27-49_independent_saved_score_diagnostic_verified",
+  "protocol_sha256": "840f7b46bba4c99ab747081c39f5126a339f9b71e58b0aa4ed7bb51b15351440",
+  "audit_sha256": "f0aed119bae9f40dd385e0fdf572a6a391ed120739629dac585985ff88c45786",
+  "all_original_future_rows": 385429,
+  "all142_features_all_declared_cohorts_verified": true,
+  "all_cohort_ids_and_nominal_maps_verified": true,
+  "both_past_periods_existing_cuts_verified": true,
+  "both_observed_ranking_bounds_verified": true,
+  "new_research_fits": 0,
+  "new_native_replays": 0,
+  "runtime_model_changed": false,
+  "source_row_proof": "Reuse signed27-48 original pairing/native verification; current feature, label, type and score hashes match. No source reconstruction or native replay.",
+  "seconds": 13.204
+}

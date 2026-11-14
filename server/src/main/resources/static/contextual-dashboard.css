@@ -19,6 +19,17 @@
 .contextual-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(345px, .88fr); gap: 12px; align-items: start; }
 .contextual-grid .panel { padding: 14px; }
 .contextual-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dashboard-replay { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--quiet); font-size: 11px; }
+.replay-heading, .replay-actions, .replay-progress { display: flex; align-items: center; gap: 8px; }
+.replay-heading { justify-content: space-between; margin-bottom: 7px; }
+.replay-heading span, .dashboard-replay p { color: var(--muted); }
+.replay-actions { flex-wrap: wrap; }
+.replay-actions button { min-height: 32px; padding: 6px 10px; border: 0; border-radius: 8px; color: var(--blue-strong); background: var(--blue-soft); font-size: 11px; }
+.replay-actions button:not(#replayStart) { color: var(--muted); background: #f2f4f6; }
+.replay-progress { margin-top: 7px; }
+.replay-progress progress { width: min(120px, 30%); height: 6px; accent-color: var(--blue); }
+.dashboard-replay p { margin: 5px 0 !important; font-size: 11px !important; }
+.dashboard-replay summary { cursor: pointer; color: var(--muted); }
 .contextual-fields label { margin: 0; min-width: 0; }
 .contextual-fields input, .contextual-fields select { display: block; margin-top: 4px; font-size: 13px; min-width: 0; min-height: 38px; padding: 8px 10px; }
 .contextual-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
@@ -79,6 +90,7 @@
 .contextual-open { margin-left: 8px; }
 .contextual-view button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .contextual-window { margin-top: 8px; border-top: 1px solid var(--quiet); padding-top: 8px; font-size: 12px; }
+.contextual-result .contextual-window-summary { flex-shrink: 0; margin: 0 0 6px !important; padding: 7px 9px; border-radius: 8px; background: #f2f4f6; color: var(--ink); font-size: 11px; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .contextual-window summary { cursor: pointer; font-weight: 650; }
 .contextual-window p { margin: 6px 0 !important; font-size: 11px !important; }
 .contextual-window-actions { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -87,6 +99,18 @@
 .contextual-window-results ol { margin: 4px 0; padding-left: 22px; }
 .contextual-window-results li { padding: 4px 0; font-size: 11px; }
 @media (min-width: 901px) {
+  .contextual-summary > div { padding: 10px 12px; }
+  .contextual-summary strong { margin: 4px 0; }
+  .contextual-grid .panel { padding: 12px; }
+  .contextual-form > .section-head h2 { font-size: 16px; margin-bottom: 4px; }
+  .contextual-form > .section-head p { font-size: 11px; line-height: 1.4; margin-bottom: 6px; }
+  .contextual-fields { gap: 6px 10px; }
+  .contextual-fields input, .contextual-fields select { min-height: 34px; padding: 6px 8px; }
+  .contextual-actions { gap: 8px; }
+  .contextual-actions .primary, .contextual-actions > button:not(.primary) { min-height: 36px; margin-top: 6px; padding: 7px 12px; }
+  .dashboard-replay { margin-bottom: 8px; padding-bottom: 6px; }
+  .dashboard-replay p { line-height: 1.4; }
+  .contextual-hint, .contextual-message { margin-top: 6px !important; line-height: 1.4 !important; }
   .contextual-side { height: clamp(340px, calc(100dvh - 315px), 620px); grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); }
   .contextual-side .panel { min-height: 0; display: flex; flex-direction: column; }
   .contextual-side .section-head { flex-shrink: 0; }

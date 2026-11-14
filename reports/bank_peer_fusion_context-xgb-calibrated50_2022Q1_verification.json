@@ -1,0 +1,33 @@
+{
+  "stage": "calibrated_candidate_saved_outputs_verified",
+  "new_models_fit": 0,
+  "record_sha256": "5df7852e1c878d3ac939a8ad4bce3295aa5e69eb0822853f3314d6521db6309f",
+  "protocol_sha256": "5308a337a47b102ae7bc1f8ab047e1f622fe4eb00b73b0b4d6dce369a698be11",
+  "verification_code_sha256": "31d06c67e518fef0305fb27572cbe2ff0d2139d1fed5a9df6d1f4d95fb16637f",
+  "independent_bisection_root_gap": 1.9250379068580514e-11,
+  "past_split_witnesses_checked": 115,
+  "maximum_direct_sum_gap": 0.0,
+  "scalar_b": 7.665956011585118,
+  "runtime_model_changed": false,
+  "common_policy_selected": false,
+  "independent_fraud_validation": false,
+  "operational_release_ready": false,
+  "full_saved_checkpoint_artifact_processor_scores_exact": true,
+  "direct_confusion": {
+    "tp": 512,
+    "fp": 56,
+    "fn": 522,
+    "tn": 384339
+  },
+  "direct_type_hits": {
+    "1.0": 85,
+    "2.0": 354,
+    "3.0": 69,
+    "4.0": 0,
+    "5.0": 4,
+    "7.0": 0
+  },
+  "all_type_metrics_and_six_controls_verified": true,
+  "night_bound_direct_counts_verified": true,
+  "context_bound_verified": true
+}

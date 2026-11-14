@@ -585,9 +585,15 @@
     button.disabled = true; button.setAttribute('aria-busy', 'true');
     document.getElementById('overviewUpdated').textContent = '서버에서 현황을 불러오는 중입니다.';
     const urls = ['/api/bank/contextual-decisions?limit=5', '/api/metrics', '/api/bank/contextual-metrics', '/api/model-health',
-      '/api/bank/contextual-v2-metrics', '/api/bank/closed-window-metrics', '/api/bank/contextual-v2-capabilities'];
+      '/api/bank/contextual-v2-metrics', '/api/bank/closed-window-metrics', '/api/bank/contextual-v2-capabilities', '/api/bank/contextual-v2-decisions?limit=5'];
     const results = await Promise.allSettled(urls.map(getJson));
-    const [recent, cardReport, bankReport, health, graphReport, windowReport, capability] = results.map(result => result.status === 'fulfilled' ? result.value : null);
+    const [basicRecent, cardReport, bankReport, health, graphReport, windowReport, capability, graphRecent] = results.map(result => result.status === 'fulfilled' ? result.value : null);
+    const recent = basicRecent && graphRecent ? {
+      totalCount: basicRecent.totalCount + graphRecent.totalCount,
+      totalAlerts: basicRecent.totalAlerts + graphRecent.totalAlerts,
+      items: [...basicRecent.items.map(item => ({ ...item, dashboardKind: 'v1' })), ...graphRecent.items.map(item => ({ ...item, dashboardKind: 'v2' }))]
+        .sort((a, b) => b.decision.createdAt.localeCompare(a.decision.createdAt)).slice(0, 5),
+    } : null;
     const put = (id, text) => { document.getElementById(id).textContent = text; };
     if (recent) {
       put('overviewCount', `${number.format(recent.totalCount)}건`);
@@ -598,15 +604,31 @@
       for (const id of ['overviewCount', 'overviewAlerts', 'overviewDriftCount']) put(id, '—');
       put('overviewAlertRate', '집계 불러오기 실패');
     }
-    document.getElementById('overviewRecent').innerHTML = recent ? recent.items.map(({decision:item,contextStatus}) => `<tr><td title="${escapeHtml(new Date(item.createdAt).toLocaleString('ko-KR'))}">${escapeHtml(compactTimestamp(item.createdAt))}</td><td>${number.format(item.amount)}원</td><td>${(item.riskScore * 100).toFixed(2)}점</td><td><span class="chip ${item.alert ? 'tp' : 'tn'}">${contextStatus === 'cold_start' ? '이력 부족' : item.alert ? '경보' : '경보 기준 미만'}</span></td></tr>`).join('') || '<tr><td colspan="4">저장된 기록이 없습니다.</td></tr>' : '<tr><td colspan="4">판별 이력을 불러오지 못했습니다.</td></tr>';
+    document.getElementById('overviewRecent').innerHTML = recent ? recent.items.map(({decision:item,contextStatus,supportAssessment}) => `<tr><td title="${escapeHtml(new Date(item.createdAt).toLocaleString('ko-KR'))}">${escapeHtml(compactTimestamp(item.createdAt))}</td><td>${number.format(item.amount)}원</td><td>${(item.riskScore * 100).toFixed(2)}점</td><td><span class="chip ${item.alert ? 'tp' : 'tn'}">${supportAssessment?.status && supportAssessment.status !== 'within_observed_support' ? '검증 범위 제한' : contextStatus === 'cold_start' ? '이력 부족' : item.alert ? '경보' : '경보 기준 미만'}</span></td></tr>`).join('') || '<tr><td colspan="4">저장된 기록이 없습니다.</td></tr>' : '<tr><td colspan="4">판별 이력을 불러오지 못했습니다.</td></tr>';
+    if (recent) document.getElementById('overviewRecent').querySelectorAll('tr').forEach((row, index) => {
+      const item = recent.items[index];
+      if (!item) return;
+      row.tabIndex = 0;
+      row.setAttribute('role', 'button');
+      row.setAttribute('aria-label', `${number.format(item.decision.amount)}원 거래의 저장된 판별 상세`);
+      const inspect = () => document.dispatchEvent(new CustomEvent('dashboard:inspect-contextual', { detail: { id: item.decision.id, kind: item.dashboardKind } }));
+      row.addEventListener('click', inspect);
+      row.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); inspect(); } });
+    });
     const bankValidation = bankReport?.evaluation?.validation;
     const paths = [['카드 기준', cardReport?.validation], ['기본 이체', bankValidation]];
-    if (capability?.enabled) paths.push(['연구 이체 · 즉시', graphReport?.evaluation?.validation], ['연구 이체 · 사후', windowReport?.evaluation?.all_2024]);
+    if (capability?.enabled) paths.push(['연구 이체 · 즉시', graphReport?.evaluation?.validation],
+      [windowReport?.algorithm === 'XGBoost' ? 'XGBoost 사후 · 2022 개발' : '연구 이체 · 사후', windowReport?.algorithm === 'XGBoost' ? windowReport.evaluation.development.diagnostic : windowReport?.evaluation?.all_2024]);
+    document.getElementById('overviewEvaluation').closest('article').querySelector('p').textContent = windowReport?.algorithm === 'XGBoost'
+      ? '카드·즉시 판별은 2024년 합성 검증, XGBoost 사후 점검은 2022년 개발 평가입니다. 같은 평가 표본이 아닙니다.'
+      : '2024년 합성 데이터 · 즉시 판별과 구간 사후 점검은 입력·평가 범위가 다릅니다.';
     document.getElementById('overviewEvaluation').innerHTML = paths.map(([label, validation]) => validation ? `<tr><td>${label}</td><td>${percent(validation.precision)}</td><td>${percent(validation.recall)}</td><td>${number.format(validation.rows)}</td></tr>` : `<tr><td>${label}</td><td colspan="3">검증 결과 불러오기 실패</td></tr>`).join('');
     document.getElementById('overviewDrift').innerHTML = bankValidation ? [['PR-AUC', bankValidation.average_precision.toFixed(3)], ['오탐', `${number.format(bankValidation.confusion?.fp ?? 0)}건`], ['미탐', `${number.format(bankValidation.confusion?.fn ?? 0)}건`]].map(([label,value]) => `<div><span>${label}</span><strong>${value}</strong></div>`).join('') : '새 이체 모델의 검증 결과를 불러오지 못했습니다.';
-    const matched = health?.status === 'ok' && bankReport && health.models?.bank_contextual === bankReport.model_version;
+    const matched = health?.status === 'ok' && bankReport && health.models?.bank_contextual === bankReport.model_version
+      && (!capability?.enabled || graphReport && health.models?.bank_contextual_v2 === graphReport.model_version);
     put('overviewService', matched ? '연결됨' : '확인 필요');
-    put('overviewServiceNote', matched ? '새 이체 모델과 보고서 일치' : '연결 또는 모델 결과 확인 필요');
+    const windowMatched = windowReport?.algorithm === 'XGBoost' && health?.models?.bank_closed_window_xgb_preview === windowReport.model_version;
+    put('overviewServiceNote', matched ? windowMatched ? '즉시 HGB · 사후 XGBoost 연결' : 'HGB 즉시 판별 연결 · XGBoost 후보는 미연결' : '연결 또는 모델 결과 확인 필요');
     const failures = results.filter(result => result.status === 'rejected').length;
     put('overviewUpdated', `${new Date().toLocaleTimeString('ko-KR')} 확인${failures ? ` · ${failures}개 항목 불러오기 실패` : ''}`);
     button.disabled = false; button.removeAttribute('aria-busy'); overviewLoading = false;
@@ -630,6 +652,7 @@
   });
   const requestedView = location.hash.slice(1);
   showView(['overview', 'workbench', 'history', 'monitoring'].includes(requestedView) ? requestedView : 'overview');
+  if (requestedView === 'live') window.history.replaceState(null, '', '#live');
   if (requestedView === 'evaluation') evaluationEvidence.open = true;
 
   const showKind = kind => {

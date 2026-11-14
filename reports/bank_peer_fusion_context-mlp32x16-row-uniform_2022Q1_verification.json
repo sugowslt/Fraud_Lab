@@ -1,0 +1,63 @@
+{
+  "stage": "uniform_context_mlp_first_fold_verified",
+  "record_sha256": "7b010bfcbe8ccdff72412d08680a97ac09cf8440594b6557c4cd6b0f33acc1e4",
+  "verification_code_sha256": "a598281ed6468d666c79e05080ffa9c30d776c8f31cdb1e1d5b86a1be8d03dc5",
+  "new_models_fit": 0,
+  "full_scores_exact": true,
+  "native_export_reload_exact": true,
+  "same_past_preprocessing_and_input_schema": true,
+  "uniform_row_weights_verified": true,
+  "all_past_rows_per_epoch_verified": true,
+  "fit_rows": 307971,
+  "development_rows": 385429,
+  "encoded_features": 133,
+  "unknown_counts": {
+    "time_bucket": 0,
+    "fund_code": 0,
+    "channel_code": 0,
+    "same_institution": 0,
+    "day_of_week": 0
+  },
+  "training_in_sample_ap": 0.9198523733102354,
+  "same_fold_changes_at_each_candidate_diagnostic_threshold": {
+    "history142": {
+      "positive_recovered": 16,
+      "positive_lost": 425,
+      "new_false_positives": 12,
+      "removed_false_positives": 57
+    },
+    "score-linear": {
+      "positive_recovered": 16,
+      "positive_lost": 382,
+      "new_false_positives": 11,
+      "removed_false_positives": 52
+    },
+    "context-linear": {
+      "positive_recovered": 52,
+      "positive_lost": 116,
+      "new_false_positives": 15,
+      "removed_false_positives": 22
+    },
+    "context-mlp32x16": {
+      "positive_recovered": 52,
+      "positive_lost": 121,
+      "new_false_positives": 15,
+      "removed_false_positives": 23
+    }
+  },
+  "night_common_threshold_optimistic_bound": {
+    "maximum_cohort_detected_with_fp_budget": 4,
+    "cohort_positives": 23,
+    "required_cohort_detected": 12,
+    "minimum_first_fold_fp_for_required": 1003,
+    "inclusive_threshold_for_required_diagnostic_only": 0.05821205181726663,
+    "optimistic_global_fp_budget": 550,
+    "cannot_reach_required_even_with_all_other_folds_perfect": true
+  },
+  "later_fit_expansion_blocked_by_night_bound": true,
+  "scope_of_loss_ablation": "One initialization/first viewed synthetic fold; observed changes reflect this training-weight intervention, not proof of a general cause or expected future improvement",
+  "independent_features_regenerated": false,
+  "independent_fraud_validation": false,
+  "operational_policy_selected": false,
+  "runtime_model_changed": false
+}

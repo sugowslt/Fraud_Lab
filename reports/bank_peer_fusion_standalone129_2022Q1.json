@@ -1,0 +1,4197 @@
+{
+  "stage": "completed_standalone_first_fold",
+  "signature": {
+    "protocol_sha256": "58ef5e2b3d2e6142f6bb434b742e6d71100bb47433da33fe180e725ba8879946",
+    "source_signature": {
+      "protocol_sha256": "0c2a34a8e57ae5120a44aeeac2e6a39f3d8a3ec88e2f53ddf409e7c41c481a53",
+      "prior_state_sha256": "9c8e4db31370b23b3d32f6a881d38820ea56415347b3b8ffd0d67738dc76c506",
+      "source_input_signature": {
+        "protocol_sha256": "30c2fadf04842f966e9adc671073d9cfbf7661e5520b7949ec8b2312435e6399",
+        "source_mlp_signature": {
+          "protocol_sha256": "ead7af221736958ab0631352e565b4576dfb62ebb4b7956fa051466ce92983d1",
+          "input_preparation_signature": {
+            "protocol_sha256": "ead7af221736958ab0631352e565b4576dfb62ebb4b7956fa051466ce92983d1",
+            "outer": {
+              "fold": {
+                "id": "2022Q1",
+                "fit_end": "20211231",
+                "development_start": "20220101",
+                "development_end": "20220331",
+                "observed_type4_positives": 18,
+                "observed_type7_positives": 23
+              },
+              "coverage": {
+                "prediction_blocks": [
+                  "20211001"
+                ],
+                "meta_rows": 307971,
+                "meta_positives": 609,
+                "warmup_rows_kept_in_base_and_history": 92369,
+                "warmup_positives_kept_in_base": 91
+              },
+              "target_sha256": "02f893147bb010336538c4e4f402dfcbcd179fb2420c71bc35dc427d5305301b"
+            },
+            "code_sha256": "9c11500b5ec5621068ad34de3c1890865d9b09ccce578ab0978c00d84df5d534",
+            "linear_dependency_sha256": "300c611b78ca2ab8dda4b117a2c1034355fcf4df8c92f6e9578eb20b31392ecf",
+            "source_signature": {
+              "protocol_sha256": "ead7af221736958ab0631352e565b4576dfb62ebb4b7956fa051466ce92983d1",
+              "data_code_sha256": "becd5a52c2c4e4cce97824049fda49d625cc765e881d30fe89b69ecd219d01ec",
+              "block": {
+                "prediction_start": "20220101",
+                "prediction_end": "20220930",
+                "base_fit_rows": 400340,
+                "base_fit_positives": 700,
+                "prediction_rows": 1002470,
+                "prediction_positives": 3558,
+                "base_fit_end": "20211231",
+                "reused_supervised_fold": "2022Q1",
+                "supervised_record_sha256": "8e56aea46a669a6e6c5d0ead36239253b17b2a3b0a4ebde74f4951ba40fc1701"
+              },
+              "source_cache_signature": {
+                "signature": {
+                  "plan_sha256": "8ca339e345ec05193381c2f126ab4d72112dc08003940b191e4aa0326c4a8c7f",
+                  "builder_sha256": "2df1b6acc0fbf0a7d35a2b6417711a87f0fe143d191e48501ea048e399926b35",
+                  "feature_code_sha256": "e89b1c6e7a519ca014bada3b037f874656ee64fbdb4802aa22a64618be40f11a",
+                  "normalization_code_sha256": "6516b814b2aa2019852da4a7484e7c86570156cc4a54e54d3daca5229d2b3f18",
+                  "scoping_code_sha256": "073bf338cc46cbd7c52371feb9f9e4b24d1a727ea885ded5cfe529b7d41f3f62",
+                  "parent_history": {
+                    "signature": {
+                      "plan_sha256": "e273da929e6b941be13f9164db1167a1e0883072f53587601755c46e1d0d7078",
+                      "builder_sha256": "d1483687219e2294b703c3a39df0962335f3b5b37f42d716d4fae2e6b3f52c9b",
+                      "feature_code_sha256": "0b255149299bcfa0158dc30f69ae9f33365a6372c62bc998920bead9e89151e8",
+                      "base_context": {
+                        "signature": {
+                          "parent": "04c88b8a3b7d84a6b2214a0b7c9a3585cbb41a6a41a4a065a16bbd3b753fbbff",
+                          "plan": "d1ed4962f0e941e792b6c530e71e038cfc7bf60b731ef7e9b9267b921cc7cd94",
+                          "features": "6516b814b2aa2019852da4a7484e7c86570156cc4a54e54d3daca5229d2b3f18",
+                          "builder": "10417f500ae6ac5a2d833b7ff6a4cab4a9fb78fdee3ee2118a365cd1ab9fc838",
+                          "prior_cache": {
+                            "source_manifest": [
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+                                "bytes": 5587928,
+                                "sha256": "b45bc854d7cac9920594743aa0d38b84096e327e10b67d07e7d098b34e25f7d3"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+                                "bytes": 18656936,
+                                "sha256": "f03d6eee1ddbe78e87a4e35be0aa6d5ba51587d4184a6be8b3ae64310590d4db"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+                                "bytes": 23336151,
+                                "sha256": "30613b69f3287928543e86548d74619425629860c5c23240d7662ca45e088f43"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+                                "bytes": 17492982,
+                                "sha256": "fe0953e37103951fe866cc36db3801b191e34e781c3e7c437e700cd87c9eac10"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+                                "bytes": 19924525,
+                                "sha256": "d5fbb12c006504fa11e4e47a93b46531a1d19839ec2c8410e7ee3768604049ff"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+                                "bytes": 17734519,
+                                "sha256": "2df2b335faed8e37d74be91b4f0c4d3f2639ebdbb7cedb15aff897acea937457"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+                                "bytes": 18706719,
+                                "sha256": "fad53a94c8042c7c42c967c193b0dfad917350eef700d5f58284fe98dd0508ac"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+                                "bytes": 20340346,
+                                "sha256": "da804da5e0c290ce8fd03ea47784135e03898764f2b1ba6908ed12327fbeb552"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+                                "bytes": 20529520,
+                                "sha256": "811b561c86888dda0c5fab286678a5d93c473f916853893d430be92dfb9e0b04"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+                                "bytes": 19564085,
+                                "sha256": "b59d2cfd4c683bc3d1203341f22265a14c237ca8abdefa6b92d79cc0f3cca7fb"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+                                "bytes": 22459446,
+                                "sha256": "600cba06b5109bd8caa57517ed12fa39f0aa685e142c281bc89cbad7fd550560"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+                                "bytes": 24286322,
+                                "sha256": "88623e3209e5ee11b9d61c92570c92f330dd928673dca324f280b5df0877297c"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+                                "bytes": 22089376,
+                                "sha256": "ac2cee99844f19cc816793c77041d9131db5ca568d218624c836dd8172f449f6"
+                              },
+                              {
+                                "split": "training",
+                                "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+                                "bytes": 17891603,
+                                "sha256": "6360d8b96f73d49181e02e4714d9943aee688a5d8eef0ecd03077ca589a3df1a"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+                                "bytes": 702990,
+                                "sha256": "016e00aee8b9d1862c0185dd6000be4685471f19d94d5ea4d796ada64ad27439"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+                                "bytes": 2302783,
+                                "sha256": "9d37b56a32f4a4e0eac435acba42079331e7be06977ecf8c9cc69539a0805610"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+                                "bytes": 2920859,
+                                "sha256": "4827eb2cc8a637c7dbe190e008c64b3c5e78b8ebac82588fc49b9c2d9abd56a8"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+                                "bytes": 2189505,
+                                "sha256": "89b095c391e0c39f3cb76721154dfc26c3e182a8a84b8a84e645a8345dfa6161"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+                                "bytes": 2464749,
+                                "sha256": "c5ea4e8377da5a152473b8f35a3b487a1f68cec5bc58e782e651ae5655160a4f"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+                                "bytes": 2220793,
+                                "sha256": "d04d50d08d09bf1d5c434b1cfae29f10bbd551ffdbdcba19ab0b4fef619ef265"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+                                "bytes": 2344508,
+                                "sha256": "ba1a1f3e0c0d645a8c4f2cb304dd1327b2b420bf23951e5c77edee5c8a354989"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+                                "bytes": 2549137,
+                                "sha256": "4220562fad9c928788029af682482dd1c83b6baacd0dc3fa795fd51c0d73eff5"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+                                "bytes": 2567196,
+                                "sha256": "9eac8e76257c2ed34f87f458034b40be9fdc9276608613552cb7d0e6608f50c0"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+                                "bytes": 2451034,
+                                "sha256": "d0461a2cb014551959285f57db15d286b72188971e59c7b6385de1cf1247701b"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+                                "bytes": 2800901,
+                                "sha256": "793f6fa219d6cd54dfe68f8066aae84c50ea1c85ba128e6eff5ce8c701de9d2b"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+                                "bytes": 3038822,
+                                "sha256": "889395655013baa928dba8a4f0727c30606ec33bddb527c673e57257c376521b"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+                                "bytes": 2780284,
+                                "sha256": "cdcefce90f97ed5c209c3e6e36aa06a8301282632ada7d1bff0fc5e7a3a0645e"
+                              },
+                              {
+                                "split": "validation",
+                                "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+                                "bytes": 2243608,
+                                "sha256": "30b5b6a082f244ebaf67f4b8e5e852b2f56d03d717c5c48790a75a13c3718b62"
+                              }
+                            ],
+                            "prior_code": {
+                              "bank_context_features.py": "70c13f98793df84955312af7763661a2eff547677e95eac70c68663cad08de0d",
+                              "bank_context_v2.py": "073bf338cc46cbd7c52371feb9f9e4b24d1a727ea885ded5cfe529b7d41f3f62"
+                            },
+                            "window_code": "6d2c6f0d72886a27c8e6d81677bf47835caeeb5b2157fdf7510195c9b035152e"
+                          },
+                          "names": [
+                            "amount_log",
+                            "time_bucket",
+                            "fund_code",
+                            "channel_code",
+                            "same_institution",
+                            "day_of_week",
+                            "sender_7d_count_log",
+                            "sender_30d_count_log",
+                            "sender_90d_count_log",
+                            "sender_30d_mean_amount_log",
+                            "sender_90d_mean_amount_log",
+                            "sender_90d_max_amount_log",
+                            "amount_to_30d_mean",
+                            "amount_to_90d_mean",
+                            "amount_to_90d_max",
+                            "sender_90d_distinct_recipients_log",
+                            "recipient_90d_count_log",
+                            "recipient_bank_90d_count_log",
+                            "same_channel_90d_share",
+                            "same_fund_90d_share",
+                            "same_time_90d_share",
+                            "days_since_sender",
+                            "days_since_recipient",
+                            "sender_all_count_log",
+                            "sender_all_mean_amount_log",
+                            "sender_all_max_amount_log",
+                            "amount_to_all_mean",
+                            "amount_to_all_max",
+                            "sender_all_distinct_recipients_log",
+                            "recipient_all_count_log",
+                            "recipient_bank_all_count_log",
+                            "same_channel_all_share",
+                            "same_fund_all_share",
+                            "days_since_first_sender",
+                            "days_since_last_sender_all",
+                            "days_since_last_recipient_all",
+                            "graph_senderDayCount_log",
+                            "graph_senderDayAmount_log",
+                            "graph_senderDayDistinctRecipients_log",
+                            "graph_senderPairDayCount_log",
+                            "graph_sender24hCount_log",
+                            "graph_sender24hAmount_log",
+                            "graph_senderInflow7dCount_log",
+                            "graph_senderInflow30dCount_log",
+                            "graph_senderInflow90dCount_log",
+                            "graph_senderInflow90dAmount_log",
+                            "graph_senderInflow90dDistinctSources_log",
+                            "graph_senderDayInflowCount_log",
+                            "graph_senderDayInflowAmount_log",
+                            "graph_recipientInflow7dCount_log",
+                            "graph_recipientInflow30dCount_log",
+                            "graph_recipientInflow90dCount_log",
+                            "graph_recipientInflow90dAmount_log",
+                            "graph_recipientInflow90dDistinctSources_log",
+                            "graph_recipientDayInflowCount_log",
+                            "graph_recipientDayInflowAmount_log",
+                            "graph_recipientOutflow90dCount_log",
+                            "graph_recipientOutflow90dAmount_log",
+                            "graph_recipientDayOutflowCount_log",
+                            "graph_recipientDayOutflowAmount_log",
+                            "graph_amount_to_sender_day_mean",
+                            "graph_amount_to_sender_inflow_90d_mean",
+                            "graph_amount_to_sender_day_inflow",
+                            "graph_recipient_net_90d_signed_log",
+                            "graph_sender_net_day_signed_log",
+                            "graph_sender_pair_day_share",
+                            "window_sender_count_log",
+                            "window_sender_amount_log",
+                            "window_sender_mean_log",
+                            "window_sender_max_log",
+                            "window_sender_min_log",
+                            "window_sender_std_log",
+                            "window_sender_amount_cv",
+                            "window_amount_sender_total_share",
+                            "window_sender_distinct_recipients_log",
+                            "window_sender_distinct_amounts_log",
+                            "window_sender_same_amount_share",
+                            "window_pair_count_log",
+                            "window_pair_amount_log",
+                            "window_sender_pair_share",
+                            "window_recipient_count_log",
+                            "window_recipient_amount_log",
+                            "window_recipient_mean_log",
+                            "window_recipient_std_log",
+                            "window_recipient_distinct_senders_log",
+                            "window_reciprocal_count_log",
+                            "v3_sender_cold_start",
+                            "v3_pair_cold_start",
+                            "v3_sender_log_amount_mean",
+                            "v3_sender_log_amount_std",
+                            "v3_amount_log_zscore",
+                            "v3_amount_log_hist_percentile",
+                            "v3_sender_hour_entropy",
+                            "v3_hour_surprisal",
+                            "v3_hour_circular_distance",
+                            "v3_sender_channel_entropy",
+                            "v3_sender_fund_entropy",
+                            "v3_sender_recipient_entropy",
+                            "v3_sender_recipient_concentration",
+                            "v3_channel_surprisal",
+                            "v3_fund_surprisal",
+                            "v3_recipient_surprisal",
+                            "v3_window_sender_recipient_entropy",
+                            "v3_window_sender_recipient_concentration",
+                            "v3_window_sender_amount_concentration",
+                            "v3_window_sender_amount_percentile",
+                            "v3_window_sender_channel_entropy",
+                            "v3_window_sender_fund_entropy",
+                            "v3_window_sender_inflow_count_log",
+                            "v3_window_sender_inflow_amount_log",
+                            "v3_window_sender_net_flow_share",
+                            "v3_window_recipient_outflow_count_log",
+                            "v3_window_recipient_outflow_amount_log",
+                            "v3_window_recipient_net_flow_share"
+                          ]
+                        },
+                        "rows": 3002406,
+                        "shape": [
+                          3002406,
+                          28
+                        ],
+                        "ordered_source_identity_sha256": "96213efbcce171639e972a6be2d8b3af616ae7e82ec02366a08ce77ba4633b5b",
+                        "extra_sha256": "912adc9d07895e80ababa59a5506766fcaabec9d7790d018f60769bd5a90698b",
+                        "all_available_past_used": true,
+                        "no_2024_rows_read": true
+                      },
+                      "source_sha256": "bb7af31c16f2706c98b261b3bd6c18c18533062a86671738b15e243f2837ff8f",
+                      "normalization_code_sha256": "70c13f98793df84955312af7763661a2eff547677e95eac70c68663cad08de0d",
+                      "scoping_code_sha256": "073bf338cc46cbd7c52371feb9f9e4b24d1a727ea885ded5cfe529b7d41f3f62",
+                      "strict_raw_code_sha256": "6516b814b2aa2019852da4a7484e7c86570156cc4a54e54d3daca5229d2b3f18"
+                    },
+                    "rows": 3002406,
+                    "shape": [
+                      3002406,
+                      28
+                    ],
+                    "ordered_source_identity_sha256": "96213efbcce171639e972a6be2d8b3af616ae7e82ec02366a08ce77ba4633b5b",
+                    "extra_sha256": "948053bc3fb08fc35ea6e68246ea537da26325beab4f92d0d65382f617fab242",
+                    "complete_windows": 5891,
+                    "all_available_past_used": true,
+                    "no_2024_rows_read": true,
+                    "runtime_model_changed": false,
+                    "operational_release_ready": false
+                  }
+                },
+                "rows": 3002406,
+                "shape": [
+                  3002406,
+                  52
+                ],
+                "ordered_source_identity_sha256": "96213efbcce171639e972a6be2d8b3af616ae7e82ec02366a08ce77ba4633b5b",
+                "extra_sha256": "1575a1ba7c25170476141ee909f634a6485b74f7c1939ad60e514dd6db132c7c",
+                "complete_windows": 5891,
+                "all_available_past_used": true,
+                "no_2024_rows_read": true,
+                "training_started": false,
+                "runtime_model_changed": false,
+                "operational_release_ready": false
+              },
+              "feature_sha256": "61eb44e476b5b5dad11ee384a05672120f545771e6ccc1da3bfb3efee58ffdd5",
+              "target_sha256": "3e29cc106aa551fd14f356729da415d0dd6041ad8df1f3b892e89d259d8257b8",
+              "source_population": {
+                "fit_rows": 400340,
+                "development_rows": 1002470,
+                "fit_sample_rate": 1.0,
+                "fit_positive_types": {
+                  "1.0": 98,
+                  "2.0": 398,
+                  "3.0": 188,
+                  "5.0": 16
+                },
+                "development_positive_types": {
+                  "1.0": 698,
+                  "2.0": 2004,
+                  "3.0": 643,
+                  "4.0": 130,
+                  "5.0": 56,
+                  "7.0": 27
+                },
+                "unseen_positive_types": [
+                  "4.0",
+                  "7.0"
+                ],
+                "category_vocabulary_from_fit_only": {
+                  "2": [
+                    0.0,
+                    1.0,
+                    2.0,
+                    3.0
+                  ],
+                  "3": [
+                    0.0,
+                    1.0,
+                    2.0,
+                    3.0,
+                    4.0,
+                    5.0,
+                    6.0
+                  ]
+                },
+                "raw_category_mappings": {
+                  "자금구분": {
+                    "0": 0,
+                    "3": 1,
+                    "4": 2,
+                    "1": 3
+                  },
+                  "매체구분": {
+                    "4": 0,
+                    "7": 1,
+                    "2": 2,
+                    "6": 3,
+                    "5": 4,
+                    "3": 5,
+                    "1": 6
+                  }
+                },
+                "fit_unknown_categories": {
+                  "fund_code": 0,
+                  "channel_code": 0
+                },
+                "development_unknown_categories": {
+                  "fund_code": 0,
+                  "channel_code": 0
+                },
+                "verified_rows": 1402810,
+                "ordered_source_identity_sha256": "a25c0291998b44709eec0e1327d0bc13a1c7ca616df38c4da959802d344eb7ca"
+              },
+              "feature_names": [
+                "amount_log",
+                "time_bucket",
+                "fund_code",
+                "channel_code",
+                "same_institution",
+                "day_of_week",
+                "sender_7d_count_log",
+                "sender_30d_count_log",
+                "sender_90d_count_log",
+                "sender_30d_mean_amount_log",
+                "sender_90d_mean_amount_log",
+                "sender_90d_max_amount_log",
+                "amount_to_30d_mean",
+                "amount_to_90d_mean",
+                "amount_to_90d_max",
+                "sender_90d_distinct_recipients_log",
+                "recipient_90d_count_log",
+                "recipient_bank_90d_count_log",
+                "same_channel_90d_share",
+                "same_fund_90d_share",
+                "same_time_90d_share",
+                "days_since_sender",
+                "days_since_recipient",
+                "sender_all_count_log",
+                "sender_all_mean_amount_log",
+                "sender_all_max_amount_log",
+                "amount_to_all_mean",
+                "amount_to_all_max",
+                "sender_all_distinct_recipients_log",
+                "recipient_all_count_log",
+                "recipient_bank_all_count_log",
+                "same_channel_all_share",
+                "same_fund_all_share",
+                "days_since_first_sender",
+                "days_since_last_sender_all",
+                "days_since_last_recipient_all",
+                "graph_senderDayCount_log",
+                "graph_senderDayAmount_log",
+                "graph_senderDayDistinctRecipients_log",
+                "graph_senderPairDayCount_log",
+                "graph_sender24hCount_log",
+                "graph_sender24hAmount_log",
+                "graph_senderInflow7dCount_log",
+                "graph_senderInflow30dCount_log",
+                "graph_senderInflow90dCount_log",
+                "graph_senderInflow90dAmount_log",
+                "graph_senderInflow90dDistinctSources_log",
+                "graph_senderDayInflowCount_log",
+                "graph_senderDayInflowAmount_log",
+                "graph_recipientInflow7dCount_log",
+                "graph_recipientInflow30dCount_log",
+                "graph_recipientInflow90dCount_log",
+                "graph_recipientInflow90dAmount_log",
+                "graph_recipientInflow90dDistinctSources_log",
+                "graph_recipientDayInflowCount_log",
+                "graph_recipientDayInflowAmount_log",
+                "graph_recipientOutflow90dCount_log",
+                "graph_recipientOutflow90dAmount_log",
+                "graph_recipientDayOutflowCount_log",
+                "graph_recipientDayOutflowAmount_log",
+                "graph_amount_to_sender_day_mean",
+                "graph_amount_to_sender_inflow_90d_mean",
+                "graph_amount_to_sender_day_inflow",
+                "graph_recipient_net_90d_signed_log",
+                "graph_sender_net_day_signed_log",
+                "graph_sender_pair_day_share",
+                "window_sender_count_log",
+                "window_sender_amount_log",
+                "window_sender_mean_log",
+                "window_sender_max_log",
+                "window_sender_min_log",
+                "window_sender_std_log",
+                "window_sender_amount_cv",
+                "window_amount_sender_total_share",
+                "window_sender_distinct_recipients_log",
+                "window_sender_distinct_amounts_log",
+                "window_sender_same_amount_share",
+                "window_pair_count_log",
+                "window_pair_amount_log",
+                "window_sender_pair_share",
+                "window_recipient_count_log",
+                "window_recipient_amount_log",
+                "window_recipient_mean_log",
+                "window_recipient_std_log",
+                "window_recipient_distinct_senders_log",
+                "window_reciprocal_count_log",
+                "v3_sender_cold_start",
+                "v3_pair_cold_start",
+                "v3_sender_log_amount_mean",
+                "v3_sender_log_amount_std",
+                "v3_amount_log_zscore",
+                "v3_amount_log_hist_percentile",
+                "v3_sender_hour_entropy",
+                "v3_hour_surprisal",
+                "v3_hour_circular_distance",
+                "v3_sender_channel_entropy",
+                "v3_sender_fund_entropy",
+                "v3_sender_recipient_entropy",
+                "v3_sender_recipient_concentration",
+                "v3_channel_surprisal",
+                "v3_fund_surprisal",
+                "v3_recipient_surprisal",
+                "v3_window_sender_recipient_entropy",
+                "v3_window_sender_recipient_concentration",
+                "v3_window_sender_amount_concentration",
+                "v3_window_sender_amount_percentile",
+                "v3_window_sender_channel_entropy",
+                "v3_window_sender_fund_entropy",
+                "v3_window_sender_inflow_count_log",
+                "v3_window_sender_inflow_amount_log",
+                "v3_window_sender_net_flow_share",
+                "v3_window_recipient_outflow_count_log",
+                "v3_window_recipient_outflow_amount_log",
+                "v3_window_recipient_net_flow_share",
+                "v4_all_windows_cold",
+                "v4_all_windows_history_count_log",
+                "v4_all_windows_count_log_mean",
+                "v4_all_windows_count_log_std",
+                "v4_all_windows_count_log_zscore",
+                "v4_all_windows_count_log_percentile",
+                "v4_all_windows_amount_log_mean",
+                "v4_all_windows_amount_log_std",
+                "v4_all_windows_amount_log_zscore",
+                "v4_all_windows_amount_log_percentile",
+                "v4_all_windows_recipients_log_mean",
+                "v4_all_windows_recipients_log_std",
+                "v4_all_windows_recipients_log_zscore",
+                "v4_all_windows_recipients_log_percentile",
+                "v4_same_hour_windows_cold",
+                "v4_same_hour_windows_history_count_log",
+                "v4_same_hour_windows_count_log_mean",
+                "v4_same_hour_windows_count_log_std",
+                "v4_same_hour_windows_count_log_zscore",
+                "v4_same_hour_windows_count_log_percentile",
+                "v4_same_hour_windows_amount_log_mean",
+                "v4_same_hour_windows_amount_log_std",
+                "v4_same_hour_windows_amount_log_zscore",
+                "v4_same_hour_windows_amount_log_percentile",
+                "v4_same_hour_windows_recipients_log_mean",
+                "v4_same_hour_windows_recipients_log_std",
+                "v4_same_hour_windows_recipients_log_zscore",
+                "v4_same_hour_windows_recipients_log_percentile",
+                "v5_recipient_all_windows_cold",
+                "v5_recipient_all_windows_history_count_log",
+                "v5_recipient_all_windows_count_log_mean",
+                "v5_recipient_all_windows_count_log_std",
+                "v5_recipient_all_windows_count_log_zscore",
+                "v5_recipient_all_windows_amount_log_mean",
+                "v5_recipient_all_windows_amount_log_std",
+                "v5_recipient_all_windows_amount_log_zscore",
+                "v5_recipient_all_windows_parties_log_mean",
+                "v5_recipient_all_windows_parties_log_std",
+                "v5_recipient_all_windows_parties_log_zscore",
+                "v5_recipient_same_hour_windows_cold",
+                "v5_recipient_same_hour_windows_history_count_log",
+                "v5_recipient_same_hour_windows_count_log_mean",
+                "v5_recipient_same_hour_windows_count_log_std",
+                "v5_recipient_same_hour_windows_count_log_zscore",
+                "v5_recipient_same_hour_windows_amount_log_mean",
+                "v5_recipient_same_hour_windows_amount_log_std",
+                "v5_recipient_same_hour_windows_amount_log_zscore",
+                "v5_recipient_same_hour_windows_parties_log_mean",
+                "v5_recipient_same_hour_windows_parties_log_std",
+                "v5_recipient_same_hour_windows_parties_log_zscore",
+                "v5_peer_all_windows_cold",
+                "v5_peer_all_windows_history_count_log",
+                "v5_peer_all_windows_count_log_mean",
+                "v5_peer_all_windows_count_log_std",
+                "v5_peer_all_windows_count_log_zscore",
+                "v5_peer_all_windows_amount_log_mean",
+                "v5_peer_all_windows_amount_log_std",
+                "v5_peer_all_windows_amount_log_zscore",
+                "v5_peer_all_windows_parties_log_mean",
+                "v5_peer_all_windows_parties_log_std",
+                "v5_peer_all_windows_parties_log_zscore",
+                "v5_peer_same_hour_windows_cold",
+                "v5_peer_same_hour_windows_history_count_log",
+                "v5_peer_same_hour_windows_count_log_mean",
+                "v5_peer_same_hour_windows_count_log_std",
+                "v5_peer_same_hour_windows_count_log_zscore",
+                "v5_peer_same_hour_windows_amount_log_mean",
+                "v5_peer_same_hour_windows_amount_log_std",
+                "v5_peer_same_hour_windows_amount_log_zscore",
+                "v5_peer_same_hour_windows_parties_log_mean",
+                "v5_peer_same_hour_windows_parties_log_std",
+                "v5_peer_same_hour_windows_parties_log_zscore",
+                "v5_current_sender_peer_count_log",
+                "v5_current_sender_count_percentile",
+                "v5_current_sender_amount_percentile",
+                "v5_current_sender_parties_percentile",
+                "v5_current_recipient_peer_count_log",
+                "v5_current_recipient_count_percentile",
+                "v5_current_recipient_amount_percentile",
+                "v5_current_recipient_parties_percentile"
+              ],
+              "environment": {
+                "numpy": "2.5.3",
+                "xgboost": "3.4.1",
+                "scipy": "1.18.1",
+                "sklearn": "1.9.1"
+              },
+              "reuse_code_sha256": "b0e6c3f2297043941674e6ab3a7470faf260deb96062731fe398e09bf44be1b5",
+              "original_overlap": {
+                "rows": 385429,
+                "positives": 1034,
+                "target_sha256": "02f893147bb010336538c4e4f402dfcbcd179fb2420c71bc35dc427d5305301b",
+                "history_features_sha256": "18316c6b82333d2d2de412af82ba127a39c9fd60cd5cf312da24a956b30181d3",
+                "peer_features_sha256": "e9001348148973f7cf597dd6b1e1c59588524ebc40b53294c1b98933e3bd940c",
+                "normal_extracted_sha256": "55e229cf79df19926a55c326d0c6812568ab6af5da194004e89ea2dbd8062f79"
+              },
+              "reused_sources": {
+                "history142": {
+                  "record_path": "reports/bank_window_history_2022Q1.json",
+                  "record_sha256": "8e56aea46a669a6e6c5d0ead36239253b17b2a3b0a4ebde74f4951ba40fc1701",
+                  "artifact_path": "models/bank_window_candidates/window-history-142/2022Q1/model.ubj",
+                  "artifact_sha256": "5c76247fbca39f36523509f37053c077992305ef1a7ce18f6ed648875e3cdca8",
+                  "score_path": "data/.bank-window-history-cache/2022Q1-scores.npy",
+                  "score_sha256": "86d49a4051d49e350340dec0ce0be22bdb2d65bcec1d1ac35bf9b18231dcbf1a"
+                },
+                "peer-normal18": {
+                  "record_path": "reports/bank_peer_normal_peer-normal18_2022Q1.json",
+                  "record_sha256": "cc427f50cc1b209b2bc21024ce2ee2f715c747b34072d75dfd3c0a10bebbe1bb",
+                  "artifact_path": "models/bank_window_candidates/peer-normal18/2022Q1/model.npz",
+                  "artifact_sha256": "a4772c6c658706c2847f321328ded5e9e8d3ab00a22b2ea4e9bff5d82ce31cbf",
+                  "score_path": "data/.bank-peer-normal-cache/peer-normal18-2022Q1.npy",
+                  "score_sha256": "2866ead268075021481c9d8218d56f557c8ff4e4fecf1d18fe7ac5a2985a9343"
+                }
+              }
+            },
+            "warmup_record_sha256": "e608e7f3180b7b3a7bae19c569e1da9787f1cc42fc39f9843eba002603df7f56",
+            "extended_record_sha256": "3d1888085a8de3df8812363f23809186d460900084ae91105ec58cebe16f46c7",
+            "control_record_sha256": "b491dc0b22eb9d1ab28f678f3090d57f643f0aa85b3269ffa8f5e8b8ea981ce5",
+            "features_sha256": "e0ab3b696729c7d5d87822a0aa33aafbb15fdfe639b60bd984f9965add7b7550",
+            "targets_sha256": "70bb41e809693c8636ee5e411b83bce981ed4595281c519e96db79fd8a009157",
+            "numeric_names": [
+              "history142_logit",
+              "peer_normal18_novelty",
+              "sender_7d_count_log",
+              "sender_30d_count_log",
+              "sender_90d_count_log",
+              "sender_90d_distinct_recipients_log",
+              "recipient_90d_count_log",
+              "recipient_bank_90d_count_log",
+              "same_channel_90d_share",
+              "same_fund_90d_share",
+              "same_time_90d_share",
+              "days_since_sender",
+              "days_since_recipient",
+              "sender_all_count_log",
+              "sender_all_distinct_recipients_log",
+              "recipient_all_count_log",
+              "recipient_bank_all_count_log",
+              "same_channel_all_share",
+              "same_fund_all_share",
+              "days_since_first_sender",
+              "days_since_last_sender_all",
+              "days_since_last_recipient_all",
+              "window_sender_count_log",
+              "window_sender_distinct_recipients_log",
+              "window_pair_count_log",
+              "window_sender_pair_share",
+              "window_recipient_count_log",
+              "window_recipient_distinct_senders_log",
+              "window_reciprocal_count_log",
+              "v3_sender_cold_start",
+              "v3_pair_cold_start",
+              "v3_sender_hour_entropy",
+              "v3_hour_surprisal",
+              "v3_hour_circular_distance",
+              "v3_sender_channel_entropy",
+              "v3_sender_fund_entropy",
+              "v3_sender_recipient_entropy",
+              "v3_sender_recipient_concentration",
+              "v3_channel_surprisal",
+              "v3_fund_surprisal",
+              "v3_recipient_surprisal",
+              "v3_window_sender_recipient_entropy",
+              "v3_window_sender_recipient_concentration",
+              "v3_window_sender_channel_entropy",
+              "v3_window_sender_fund_entropy",
+              "v3_window_sender_inflow_count_log",
+              "v3_window_recipient_outflow_count_log",
+              "v4_all_windows_cold",
+              "v4_all_windows_history_count_log",
+              "v4_all_windows_count_log_mean",
+              "v4_all_windows_count_log_std",
+              "v4_all_windows_count_log_zscore",
+              "v4_all_windows_count_log_percentile",
+              "v4_all_windows_recipients_log_mean",
+              "v4_all_windows_recipients_log_std",
+              "v4_all_windows_recipients_log_zscore",
+              "v4_all_windows_recipients_log_percentile",
+              "v4_same_hour_windows_cold",
+              "v4_same_hour_windows_history_count_log",
+              "v4_same_hour_windows_count_log_mean",
+              "v4_same_hour_windows_count_log_std",
+              "v4_same_hour_windows_count_log_zscore",
+              "v4_same_hour_windows_count_log_percentile",
+              "v4_same_hour_windows_recipients_log_mean",
+              "v4_same_hour_windows_recipients_log_std",
+              "v4_same_hour_windows_recipients_log_zscore",
+              "v4_same_hour_windows_recipients_log_percentile",
+              "v5_recipient_all_windows_cold",
+              "v5_recipient_all_windows_history_count_log",
+              "v5_recipient_all_windows_count_log_mean",
+              "v5_recipient_all_windows_count_log_std",
+              "v5_recipient_all_windows_count_log_zscore",
+              "v5_recipient_all_windows_parties_log_mean",
+              "v5_recipient_all_windows_parties_log_std",
+              "v5_recipient_all_windows_parties_log_zscore",
+              "v5_recipient_same_hour_windows_cold",
+              "v5_recipient_same_hour_windows_history_count_log",
+              "v5_recipient_same_hour_windows_count_log_mean",
+              "v5_recipient_same_hour_windows_count_log_std",
+              "v5_recipient_same_hour_windows_count_log_zscore",
+              "v5_recipient_same_hour_windows_parties_log_mean",
+              "v5_recipient_same_hour_windows_parties_log_std",
+              "v5_recipient_same_hour_windows_parties_log_zscore",
+              "v5_peer_all_windows_cold",
+              "v5_peer_all_windows_history_count_log",
+              "v5_peer_all_windows_count_log_mean",
+              "v5_peer_all_windows_count_log_std",
+              "v5_peer_all_windows_count_log_zscore",
+              "v5_peer_all_windows_parties_log_mean",
+              "v5_peer_all_windows_parties_log_std",
+              "v5_peer_all_windows_parties_log_zscore",
+              "v5_peer_same_hour_windows_cold",
+              "v5_peer_same_hour_windows_history_count_log",
+              "v5_peer_same_hour_windows_count_log_mean",
+              "v5_peer_same_hour_windows_count_log_std",
+              "v5_peer_same_hour_windows_count_log_zscore",
+              "v5_peer_same_hour_windows_parties_log_mean",
+              "v5_peer_same_hour_windows_parties_log_std",
+              "v5_peer_same_hour_windows_parties_log_zscore",
+              "v5_current_sender_peer_count_log",
+              "v5_current_sender_count_percentile",
+              "v5_current_sender_parties_percentile",
+              "v5_current_recipient_peer_count_log",
+              "v5_current_recipient_count_percentile",
+              "v5_current_recipient_parties_percentile"
+            ],
+            "category_names": [
+              "time_bucket",
+              "fund_code",
+              "channel_code",
+              "same_institution",
+              "day_of_week"
+            ],
+            "raw_category_mappings": {
+              "자금구분": {
+                "0": 0,
+                "3": 1,
+                "4": 2,
+                "1": 3
+              },
+              "매체구분": {
+                "4": 0,
+                "7": 1,
+                "2": 2,
+                "6": 3,
+                "5": 4,
+                "3": 5,
+                "1": 6
+              }
+            },
+            "raw_mappings_equal_across_blocks": true,
+            "configuration": {
+              "id": "context-linear",
+              "hidden_layer_sizes": [],
+              "context": true
+            },
+            "training": {
+              "implementation": "MLPClassifier; an empty hidden layer tuple is the logistic control",
+              "epochs": 40,
+              "solver": "adam",
+              "activation": "relu",
+              "batch_size": 4096,
+              "learning_rate_init": 0.001,
+              "alpha": 0.001,
+              "random_state": 42,
+              "shuffle_within_past_training_only": true,
+              "early_stopping": false,
+              "tol": 0.0,
+              "n_iter_no_change": 41,
+              "sample_rate_of_eligible_oof_rows": 1.0,
+              "weights": "Normalize mean weight to1: negatives share half, observed positive subtypes equally share half; subtype is used only to create past training weights, never as a model input",
+              "warmup": "20210901-20210930 rows92369/positives91 remain in every later base fit and history. They have no earlier trained model and cannot receive honest OOF scores. Do not use in-sample or future-trained substitute scores."
+            },
+            "environment": {
+              "numpy": "2.5.3",
+              "scipy": "1.18.1",
+              "sklearn": "1.9.1",
+              "skops": "0.15.0"
+            }
+          },
+          "code_sha256": "0d894e4b359e6e65ef8065c9cd787b2f24da60fe51408a427ff72285a48dd662",
+          "context_dependency_sha256": "9c11500b5ec5621068ad34de3c1890865d9b09ccce578ab0978c00d84df5d534",
+          "context_control_record_sha256": "d060c5ef9602640f1d37810e8f9ebbd50276192a4e921bcfe84a758b7e26e805",
+          "configuration": {
+            "id": "context-mlp32x16",
+            "hidden_layer_sizes": [
+              32,
+              16
+            ],
+            "context": true
+          },
+          "training": {
+            "implementation": "MLPClassifier; an empty hidden layer tuple is the logistic control",
+            "epochs": 40,
+            "solver": "adam",
+            "activation": "relu",
+            "batch_size": 4096,
+            "learning_rate_init": 0.001,
+            "alpha": 0.001,
+            "random_state": 42,
+            "shuffle_within_past_training_only": true,
+            "early_stopping": false,
+            "tol": 0.0,
+            "n_iter_no_change": 41,
+            "sample_rate_of_eligible_oof_rows": 1.0,
+            "weights": "Normalize mean weight to1: negatives share half, observed positive subtypes equally share half; subtype is used only to create past training weights, never as a model input",
+            "warmup": "20210901-20210930 rows92369/positives91 remain in every later base fit and history. They have no earlier trained model and cannot receive honest OOF scores. Do not use in-sample or future-trained substitute scores."
+          }
+        },
+        "code_sha256": "717e054892635b51b6801f1e88801a0b3d31fe11a456f564f693877b67aa1588",
+        "configuration": "context-mlp32x16-relative",
+        "training": {
+          "implementation": "MLPClassifier; an empty hidden layer tuple is the logistic control",
+          "epochs": 40,
+          "solver": "adam",
+          "activation": "relu",
+          "batch_size": 4096,
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "random_state": 42,
+          "shuffle_within_past_training_only": true,
+          "early_stopping": false,
+          "tol": 0.0,
+          "n_iter_no_change": 41,
+          "sample_rate_of_eligible_oof_rows": 1.0,
+          "weights": "Normalize mean weight to1: negatives share half, observed positive subtypes equally share half; subtype is used only to create past training weights, never as a model input",
+          "warmup": "20210901-20210930 rows92369/positives91 remain in every later base fit and history. They have no earlier trained model and cannot receive honest OOF scores. Do not use in-sample or future-trained substitute scores."
+        },
+        "numeric_names": [
+          "history142_logit",
+          "peer_normal18_novelty",
+          "sender_7d_count_log",
+          "sender_30d_count_log",
+          "sender_90d_count_log",
+          "sender_90d_distinct_recipients_log",
+          "recipient_90d_count_log",
+          "recipient_bank_90d_count_log",
+          "same_channel_90d_share",
+          "same_fund_90d_share",
+          "same_time_90d_share",
+          "days_since_sender",
+          "days_since_recipient",
+          "sender_all_count_log",
+          "sender_all_distinct_recipients_log",
+          "recipient_all_count_log",
+          "recipient_bank_all_count_log",
+          "same_channel_all_share",
+          "same_fund_all_share",
+          "days_since_first_sender",
+          "days_since_last_sender_all",
+          "days_since_last_recipient_all",
+          "window_sender_count_log",
+          "window_sender_distinct_recipients_log",
+          "window_pair_count_log",
+          "window_sender_pair_share",
+          "window_recipient_count_log",
+          "window_recipient_distinct_senders_log",
+          "window_reciprocal_count_log",
+          "v3_sender_cold_start",
+          "v3_pair_cold_start",
+          "v3_sender_hour_entropy",
+          "v3_hour_surprisal",
+          "v3_hour_circular_distance",
+          "v3_sender_channel_entropy",
+          "v3_sender_fund_entropy",
+          "v3_sender_recipient_entropy",
+          "v3_sender_recipient_concentration",
+          "v3_channel_surprisal",
+          "v3_fund_surprisal",
+          "v3_recipient_surprisal",
+          "v3_window_sender_recipient_entropy",
+          "v3_window_sender_recipient_concentration",
+          "v3_window_sender_channel_entropy",
+          "v3_window_sender_fund_entropy",
+          "v3_window_sender_inflow_count_log",
+          "v3_window_recipient_outflow_count_log",
+          "v4_all_windows_cold",
+          "v4_all_windows_history_count_log",
+          "v4_all_windows_count_log_mean",
+          "v4_all_windows_count_log_std",
+          "v4_all_windows_count_log_zscore",
+          "v4_all_windows_count_log_percentile",
+          "v4_all_windows_recipients_log_mean",
+          "v4_all_windows_recipients_log_std",
+          "v4_all_windows_recipients_log_zscore",
+          "v4_all_windows_recipients_log_percentile",
+          "v4_same_hour_windows_cold",
+          "v4_same_hour_windows_history_count_log",
+          "v4_same_hour_windows_count_log_mean",
+          "v4_same_hour_windows_count_log_std",
+          "v4_same_hour_windows_count_log_zscore",
+          "v4_same_hour_windows_count_log_percentile",
+          "v4_same_hour_windows_recipients_log_mean",
+          "v4_same_hour_windows_recipients_log_std",
+          "v4_same_hour_windows_recipients_log_zscore",
+          "v4_same_hour_windows_recipients_log_percentile",
+          "v5_recipient_all_windows_cold",
+          "v5_recipient_all_windows_history_count_log",
+          "v5_recipient_all_windows_count_log_mean",
+          "v5_recipient_all_windows_count_log_std",
+          "v5_recipient_all_windows_count_log_zscore",
+          "v5_recipient_all_windows_parties_log_mean",
+          "v5_recipient_all_windows_parties_log_std",
+          "v5_recipient_all_windows_parties_log_zscore",
+          "v5_recipient_same_hour_windows_cold",
+          "v5_recipient_same_hour_windows_history_count_log",
+          "v5_recipient_same_hour_windows_count_log_mean",
+          "v5_recipient_same_hour_windows_count_log_std",
+          "v5_recipient_same_hour_windows_count_log_zscore",
+          "v5_recipient_same_hour_windows_parties_log_mean",
+          "v5_recipient_same_hour_windows_parties_log_std",
+          "v5_recipient_same_hour_windows_parties_log_zscore",
+          "v5_peer_all_windows_cold",
+          "v5_peer_all_windows_count_log_zscore",
+          "v5_peer_all_windows_parties_log_zscore",
+          "v5_peer_same_hour_windows_cold",
+          "v5_peer_same_hour_windows_count_log_zscore",
+          "v5_peer_same_hour_windows_parties_log_zscore",
+          "v5_current_sender_peer_count_log",
+          "v5_current_sender_count_percentile",
+          "v5_current_sender_parties_percentile",
+          "v5_current_recipient_peer_count_log",
+          "v5_current_recipient_count_percentile",
+          "v5_current_recipient_parties_percentile"
+        ],
+        "omitted_numeric_names": [
+          "v5_peer_all_windows_history_count_log",
+          "v5_peer_all_windows_count_log_mean",
+          "v5_peer_all_windows_count_log_std",
+          "v5_peer_all_windows_parties_log_mean",
+          "v5_peer_all_windows_parties_log_std",
+          "v5_peer_same_hour_windows_history_count_log",
+          "v5_peer_same_hour_windows_count_log_mean",
+          "v5_peer_same_hour_windows_count_log_std",
+          "v5_peer_same_hour_windows_parties_log_mean",
+          "v5_peer_same_hour_windows_parties_log_std"
+        ],
+        "reduced_features_sha256": "595977bb29589ae2305d417d20f80d43d87f409364273a8562620b0425ef4829",
+        "targets_sha256": "70bb41e809693c8636ee5e411b83bce981ed4595281c519e96db79fd8a009157"
+      },
+      "code_sha256": "72a7dac95bede33ae16b4b8014db6097fa2261ad0654b713142bfeb742bdf2dc",
+      "base_heads": {
+        "past_oof": {
+          "record_path": "reports/bank_peer_fusion_warmup_2021Q4.json",
+          "record_sha256": "e608e7f3180b7b3a7bae19c569e1da9787f1cc42fc39f9843eba002603df7f56",
+          "models": {
+            "history142": {
+              "configuration": "history142",
+              "stage": "completed",
+              "completed_rounds": 800,
+              "training_segments": [
+                {
+                  "start_round": 0,
+                  "end_round": 800,
+                  "seconds": 21.741
+                }
+              ],
+              "fit_rows": 92369,
+              "fit_positives": 91,
+              "checkpoint_sha256": "6b26d898ef425336dba857a98d522ccc9258ff8cf2f7df6bae3c6692310a2ef4",
+              "score_path": "data/.bank-peer-fusion-cache/2021Q4-history142.npy",
+              "score_sha256": "fe41e81e81f201c2e1892cfd6df4c22f801ffff3ed691d78c14d1119fcebdc69",
+              "artifact_path": "models/bank_window_candidates/peer-fusion-warmup/2021Q4/history142.ubj",
+              "artifact_sha256": "6b26d898ef425336dba857a98d522ccc9258ff8cf2f7df6bae3c6692310a2ef4",
+              "initial_scores_from_fitted_memory": true,
+              "serialized_predictions_verified": true
+            },
+            "peer-normal18": {
+              "configuration": "peer-normal18",
+              "stage": "completed",
+              "score_path": "data/.bank-peer-fusion-cache/2021Q4-peer-normal18.npy",
+              "score_sha256": "49e4a9975ead815a5d604cc03ca063aa07e3d8d325648ab2b14b90844f4ab290",
+              "artifact_path": "models/bank_window_candidates/peer-fusion-warmup/2021Q4/peer-normal18.npz",
+              "artifact_sha256": "8661e646570a6c3a85fd7a76619e6f88cf003c99a4b56b5654f351ae7a9bc916",
+              "initial_scores_from_fitted_memory": true,
+              "fit_seconds": 1.195,
+              "normal_fit_rows": 92278,
+              "partition_normal_counts": {
+                "0": 46827,
+                "2": 14315,
+                "3": 30165,
+                "10": 139,
+                "11": 829,
+                "15": 3
+              },
+              "scoring": {
+                "rows": 307971,
+                "context_matched_rows": 307872,
+                "context_global_fallback_rows": 99,
+                "unseen_partition_fallback_rows": 0,
+                "sender_cold_rows": 6795,
+                "availability_counts": {
+                  "0": 222358,
+                  "2": 34080,
+                  "3": 51533
+                }
+              },
+              "serialized_predictions_verified": true
+            }
+          }
+        },
+        "development": {
+          "record_path": "reports/bank_peer_fusion_2022Q1Q3.json",
+          "record_sha256": "3d1888085a8de3df8812363f23809186d460900084ae91105ec58cebe16f46c7",
+          "models": {
+            "history142": {
+              "stage": "completed",
+              "configuration": "history142",
+              "score_path": "data/.bank-peer-fusion-cache/2022Q1Q3-history142.npy",
+              "score_sha256": "de201ad3d3a0cc6821f4718de85c048ddb46c92d532d7331418f2511eafa3548",
+              "scoring": {
+                "rows": 1002470
+              },
+              "original_overlap_exact": true,
+              "saved_scores_verified": true,
+              "source_record_sha256": "8e56aea46a669a6e6c5d0ead36239253b17b2a3b0a4ebde74f4951ba40fc1701",
+              "source_artifact_sha256": "5c76247fbca39f36523509f37053c077992305ef1a7ce18f6ed648875e3cdca8",
+              "predictions_from_existing_artifact": true
+            },
+            "peer-normal18": {
+              "stage": "completed",
+              "configuration": "peer-normal18",
+              "score_path": "data/.bank-peer-fusion-cache/2022Q1Q3-peer-normal18.npy",
+              "score_sha256": "4ef85ff1d211adb8df3d1f6e230134e4db1093b2ba96876f6ea4a6473720b9ec",
+              "scoring": {
+                "rows": 1002470,
+                "context_matched_rows": 1002441,
+                "context_global_fallback_rows": 29,
+                "unseen_partition_fallback_rows": 0,
+                "sender_cold_rows": 2245,
+                "availability_counts": {
+                  "0": 800592,
+                  "2": 92612,
+                  "3": 109266
+                }
+              },
+              "original_overlap_exact": true,
+              "saved_scores_verified": true,
+              "source_record_sha256": "cc427f50cc1b209b2bc21024ce2ee2f715c747b34072d75dfd3c0a10bebbe1bb",
+              "source_artifact_sha256": "a4772c6c658706c2847f321328ded5e9e8d3ab00a22b2ea4e9bff5d82ce31cbf",
+              "predictions_from_existing_artifact": true
+            }
+          }
+        }
+      },
+      "parameters": {
+        "objective": "binary:logistic",
+        "booster": "gbtree",
+        "tree_method": "hist",
+        "device": "cpu",
+        "eta": 0.02,
+        "max_delta_step": 1.0,
+        "max_depth": 3,
+        "min_child_weight": 10.0,
+        "lambda": 10.0,
+        "alpha": 0.0,
+        "gamma": 0.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "colsample_bylevel": 1.0,
+        "colsample_bynode": 1.0,
+        "num_parallel_tree": 1,
+        "max_bin": 256,
+        "seed": 42,
+        "nthread": 8,
+        "base_score": 0.5,
+        "scale_pos_weight": 1.0,
+        "eval_metric": "logloss",
+        "validate_parameters": true
+      },
+      "rounds": 50,
+      "xgboost_version": "3.4.1",
+      "weights_sha256": "0112b2e19acb9e14390f124598720ff50b8a41437d0e6a57efb40bd2011d8f06",
+      "native_base_margins_sha256": "fb6cf0e67b54ce725fca4e98a46592cbe4a452a343bfe8f9f132c740593ed2e7",
+      "processor_arrays_sha256": {
+        "format_version": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+        "mean": "5a49a8e9d9021488d32d428ad4cbd6adc677462ae67c4ad18462b38e2bf7756c",
+        "scale": "fba33edcc526ecad71a407eccc788d006e1ace5697ddc5a323f145a66d425584",
+        "numeric_names": "e6aa6358626223cbe40e268a36ca740683131c1c9dea21c898f6a18930eaa291",
+        "category_names": "e897e4411cc0aaf9c4b314270fb2c208574cc68e94059413a9b9b405ade3cb49",
+        "vocabulary": "6013ec740d2b5ae9a88bfd68dfe62d59db1113f4280bb727f35becd8d1bdc0c8",
+        "offsets": "066908d07566adcc6296d96b629b40dcb16653e8a4d1c8d1a3adeec3571a8bd3"
+      }
+    },
+    "base_heads": {
+      "past_oof": {
+        "record_path": "reports/bank_peer_fusion_warmup_2021Q4.json",
+        "record_sha256": "e608e7f3180b7b3a7bae19c569e1da9787f1cc42fc39f9843eba002603df7f56",
+        "models": {
+          "history142": {
+            "configuration": "history142",
+            "stage": "completed",
+            "completed_rounds": 800,
+            "training_segments": [
+              {
+                "start_round": 0,
+                "end_round": 800,
+                "seconds": 21.741
+              }
+            ],
+            "fit_rows": 92369,
+            "fit_positives": 91,
+            "checkpoint_sha256": "6b26d898ef425336dba857a98d522ccc9258ff8cf2f7df6bae3c6692310a2ef4",
+            "score_path": "data/.bank-peer-fusion-cache/2021Q4-history142.npy",
+            "score_sha256": "fe41e81e81f201c2e1892cfd6df4c22f801ffff3ed691d78c14d1119fcebdc69",
+            "artifact_path": "models/bank_window_candidates/peer-fusion-warmup/2021Q4/history142.ubj",
+            "artifact_sha256": "6b26d898ef425336dba857a98d522ccc9258ff8cf2f7df6bae3c6692310a2ef4",
+            "initial_scores_from_fitted_memory": true,
+            "serialized_predictions_verified": true
+          },
+          "peer-normal18": {
+            "configuration": "peer-normal18",
+            "stage": "completed",
+            "score_path": "data/.bank-peer-fusion-cache/2021Q4-peer-normal18.npy",
+            "score_sha256": "49e4a9975ead815a5d604cc03ca063aa07e3d8d325648ab2b14b90844f4ab290",
+            "artifact_path": "models/bank_window_candidates/peer-fusion-warmup/2021Q4/peer-normal18.npz",
+            "artifact_sha256": "8661e646570a6c3a85fd7a76619e6f88cf003c99a4b56b5654f351ae7a9bc916",
+            "initial_scores_from_fitted_memory": true,
+            "fit_seconds": 1.195,
+            "normal_fit_rows": 92278,
+            "partition_normal_counts": {
+              "0": 46827,
+              "2": 14315,
+              "3": 30165,
+              "10": 139,
+              "11": 829,
+              "15": 3
+            },
+            "scoring": {
+              "rows": 307971,
+              "context_matched_rows": 307872,
+              "context_global_fallback_rows": 99,
+              "unseen_partition_fallback_rows": 0,
+              "sender_cold_rows": 6795,
+              "availability_counts": {
+                "0": 222358,
+                "2": 34080,
+                "3": 51533
+              }
+            },
+            "serialized_predictions_verified": true
+          }
+        }
+      },
+      "development": {
+        "record_path": "reports/bank_peer_fusion_2022Q1Q3.json",
+        "record_sha256": "3d1888085a8de3df8812363f23809186d460900084ae91105ec58cebe16f46c7",
+        "models": {
+          "history142": {
+            "stage": "completed",
+            "configuration": "history142",
+            "score_path": "data/.bank-peer-fusion-cache/2022Q1Q3-history142.npy",
+            "score_sha256": "de201ad3d3a0cc6821f4718de85c048ddb46c92d532d7331418f2511eafa3548",
+            "scoring": {
+              "rows": 1002470
+            },
+            "original_overlap_exact": true,
+            "saved_scores_verified": true,
+            "source_record_sha256": "8e56aea46a669a6e6c5d0ead36239253b17b2a3b0a4ebde74f4951ba40fc1701",
+            "source_artifact_sha256": "5c76247fbca39f36523509f37053c077992305ef1a7ce18f6ed648875e3cdca8",
+            "predictions_from_existing_artifact": true
+          },
+          "peer-normal18": {
+            "stage": "completed",
+            "configuration": "peer-normal18",
+            "score_path": "data/.bank-peer-fusion-cache/2022Q1Q3-peer-normal18.npy",
+            "score_sha256": "4ef85ff1d211adb8df3d1f6e230134e4db1093b2ba96876f6ea4a6473720b9ec",
+            "scoring": {
+              "rows": 1002470,
+              "context_matched_rows": 1002441,
+              "context_global_fallback_rows": 29,
+              "unseen_partition_fallback_rows": 0,
+              "sender_cold_rows": 2245,
+              "availability_counts": {
+                "0": 800592,
+                "2": 92612,
+                "3": 109266
+              }
+            },
+            "original_overlap_exact": true,
+            "saved_scores_verified": true,
+            "source_record_sha256": "cc427f50cc1b209b2bc21024ce2ee2f715c747b34072d75dfd3c0a10bebbe1bb",
+            "source_artifact_sha256": "a4772c6c658706c2847f321328ded5e9e8d3ab00a22b2ea4e9bff5d82ce31cbf",
+            "predictions_from_existing_artifact": true
+          }
+        }
+      }
+    },
+    "parameters": {
+      "objective": "binary:logistic",
+      "booster": "gbtree",
+      "tree_method": "hist",
+      "device": "cpu",
+      "eta": 0.02,
+      "max_delta_step": 1.0,
+      "max_depth": 3,
+      "min_child_weight": 10.0,
+      "lambda": 10.0,
+      "alpha": 0.0,
+      "gamma": 0.0,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "colsample_bylevel": 1.0,
+      "colsample_bynode": 1.0,
+      "num_parallel_tree": 1,
+      "max_bin": 256,
+      "seed": 42,
+      "nthread": 8,
+      "base_score": 0.5,
+      "scale_pos_weight": 1.0,
+      "eval_metric": "logloss",
+      "validate_parameters": true
+    },
+    "runner_code_sha256": "60ac5cbead3ed80fa6f6aa900f8070fa4a5299c2dbe752b85e228ac8fbb8632b",
+    "adapter_code_sha256": "40b59008cb4d89d0fe1f8fef26a228df7e21fa8394cd6cde9fc06c8f8472d0e1",
+    "relative_arrays_sha256": "abfe05889289dc767ca10d388a8ec16cdff82fe03d847712c15dab725fbc297a",
+    "xgboost_version": "3.4.1"
+  },
+  "parameters": {
+    "objective": "binary:logistic",
+    "booster": "gbtree",
+    "tree_method": "hist",
+    "device": "cpu",
+    "eta": 0.02,
+    "max_delta_step": 1.0,
+    "max_depth": 3,
+    "min_child_weight": 10.0,
+    "lambda": 10.0,
+    "alpha": 0.0,
+    "gamma": 0.0,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "colsample_bylevel": 1.0,
+    "colsample_bynode": 1.0,
+    "num_parallel_tree": 1,
+    "max_bin": 256,
+    "seed": 42,
+    "nthread": 8,
+    "base_score": 0.5,
+    "scale_pos_weight": 1.0,
+    "eval_metric": "logloss",
+    "validate_parameters": true
+  },
+  "completed_rounds": 800,
+  "checkpoints": [
+    {
+      "round": 1,
+      "past_weighted_logloss": 0.6832439618469748
+    },
+    {
+      "round": 20,
+      "past_weighted_logloss": 0.5139456667085568
+    },
+    {
+      "round": 40,
+      "past_weighted_logloss": 0.37294785760613347
+    },
+    {
+      "round": 60,
+      "past_weighted_logloss": 0.265810281449818
+    },
+    {
+      "round": 80,
+      "past_weighted_logloss": 0.18695001180777987
+    },
+    {
+      "round": 100,
+      "past_weighted_logloss": 0.1304789049871124
+    },
+    {
+      "round": 120,
+      "past_weighted_logloss": 0.09079457575842301
+    },
+    {
+      "round": 140,
+      "past_weighted_logloss": 0.06339130967622374
+    },
+    {
+      "round": 160,
+      "past_weighted_logloss": 0.04469042257241405
+    },
+    {
+      "round": 180,
+      "past_weighted_logloss": 0.03216521376483969
+    },
+    {
+      "round": 200,
+      "past_weighted_logloss": 0.02375107553476414
+    },
+    {
+      "round": 220,
+      "past_weighted_logloss": 0.01808149988878229
+    },
+    {
+      "round": 240,
+      "past_weighted_logloss": 0.01431062557145588
+    },
+    {
+      "round": 260,
+      "past_weighted_logloss": 0.01175672215497021
+    },
+    {
+      "round": 280,
+      "past_weighted_logloss": 0.01008722247117596
+    },
+    {
+      "round": 300,
+      "past_weighted_logloss": 0.00893909219631575
+    },
+    {
+      "round": 320,
+      "past_weighted_logloss": 0.00813964323486374
+    },
+    {
+      "round": 340,
+      "past_weighted_logloss": 0.00758211566500423
+    },
+    {
+      "round": 360,
+      "past_weighted_logloss": 0.00718884611538741
+    },
+    {
+      "round": 380,
+      "past_weighted_logloss": 0.00690549532373291
+    },
+    {
+      "round": 400,
+      "past_weighted_logloss": 0.00667452880877491
+    },
+    {
+      "round": 420,
+      "past_weighted_logloss": 0.00649139614720089
+    },
+    {
+      "round": 440,
+      "past_weighted_logloss": 0.00634323503087179
+    },
+    {
+      "round": 460,
+      "past_weighted_logloss": 0.00619927870195593
+    },
+    {
+      "round": 480,
+      "past_weighted_logloss": 0.0060714918729438
+    },
+    {
+      "round": 500,
+      "past_weighted_logloss": 0.0059413830359189
+    },
+    {
+      "round": 520,
+      "past_weighted_logloss": 0.00582883002545071
+    },
+    {
+      "round": 540,
+      "past_weighted_logloss": 0.00571994639899264
+    },
+    {
+      "round": 560,
+      "past_weighted_logloss": 0.00561358404915442
+    },
+    {
+      "round": 580,
+      "past_weighted_logloss": 0.00550056259838311
+    },
+    {
+      "round": 600,
+      "past_weighted_logloss": 0.00540034017263981
+    },
+    {
+      "round": 620,
+      "past_weighted_logloss": 0.00529711053217565
+    },
+    {
+      "round": 640,
+      "past_weighted_logloss": 0.00518416949101829
+    },
+    {
+      "round": 660,
+      "past_weighted_logloss": 0.00509499024922807
+    },
+    {
+      "round": 680,
+      "past_weighted_logloss": 0.00499989066434744
+    },
+    {
+      "round": 700,
+      "past_weighted_logloss": 0.0049195007960082
+    },
+    {
+      "round": 720,
+      "past_weighted_logloss": 0.00481899856923453
+    },
+    {
+      "round": 740,
+      "past_weighted_logloss": 0.00472372641470783
+    },
+    {
+      "round": 760,
+      "past_weighted_logloss": 0.00464418920120486
+    },
+    {
+      "round": 780,
+      "past_weighted_logloss": 0.00455144276389394
+    },
+    {
+      "round": 800,
+      "past_weighted_logloss": 0.00446695414388997
+    }
+  ],
+  "round_training_seconds": [
+    0.39436780000687577,
+    0.01582790000247769,
+    0.015719199989689514,
+    0.013751999998930842,
+    0.014826899976469576,
+    0.013421199982985854,
+    0.015323600004194304,
+    0.012718899990431964,
+    0.01317290001315996,
+    0.013978699978906661,
+    0.013195900013670325,
+    0.01407819997984916,
+    0.012518400006229058,
+    0.012838700000429526,
+    0.01883419998921454,
+    0.015075900009833276,
+    0.01541170000564307,
+    0.017050700000254437,
+    0.018022800009930506,
+    0.01658799999859184,
+    0.01343670001369901,
+    0.013530600001104176,
+    0.013668200001120567,
+    0.014286399993579835,
+    0.014080499997362494,
+    0.014794600021559745,
+    0.012557899986859411,
+    0.015548199997283518,
+    0.013412000000244007,
+    0.012866100005339831,
+    0.01511229999596253,
+    0.013424400007352233,
+    0.013149900012649596,
+    0.01310469998861663,
+    0.013166399992769584,
+    0.01409589999821037,
+    0.015182400005869567,
+    0.015060000005178154,
+    0.01764450001064688,
+    0.013998299982631579,
+    0.015814100013813004,
+    0.014418100006878376,
+    0.014403300010599196,
+    0.013450500002363697,
+    0.012985899986233562,
+    0.013888099987525493,
+    0.014038699999218807,
+    0.013638600008562207,
+    0.012878400011686608,
+    0.014721399988047779,
+    0.012852699990617111,
+    0.014700800005812198,
+    0.015610500006005168,
+    0.013218200008850545,
+    0.014362300018547103,
+    0.014555500005371869,
+    0.013046400010352954,
+    0.012663900008192286,
+    0.013277199992444366,
+    0.014346000010846183,
+    0.009350900014396757,
+    0.012839200004236773,
+    0.010173000016948208,
+    0.011622799996985123,
+    0.013300699996761978,
+    0.007741499983239919,
+    0.009773500001756474,
+    0.007878299977164716,
+    0.012442400009604171,
+    0.009824200009461492,
+    0.008026199997402728,
+    0.010616699990350753,
+    0.00894600001629442,
+    0.008627999981399626,
+    0.00840810002409853,
+    0.009855199983576313,
+    0.009998900000937283,
+    0.008440000005066395,
+    0.00845850000041537,
+    0.008353599987458438,
+    0.010130700014997274,
+    0.010704699991038069,
+    0.008466300001600757,
+    0.00950459999148734,
+    0.010635199985699728,
+    0.00852520001353696,
+    0.008585600007791072,
+    0.009289899986470118,
+    0.00891330000013113,
+    0.007595999981276691,
+    0.008028100011870265,
+    0.008420400001341477,
+    0.010302000009687617,
+    0.009051599976373836,
+    0.00871620001271367,
+    0.010117099998751655,
+    0.008360300009371713,
+    0.008684800006449223,
+    0.009256799996364862,
+    0.008692800009157509,
+    0.010213800007477403,
+    0.010828900005435571,
+    0.008197199989808723,
+    0.0085444999858737,
+    0.009303600003477186,
+    0.008634600002551451,
+    0.008287200005725026,
+    0.008813199994619936,
+    0.007979400019394234,
+    0.008421900012763217,
+    0.009057800023583695,
+    0.008273499988717958,
+    0.008613900019554421,
+    0.008828099991660565,
+    0.009662299999035895,
+    0.007914000016171485,
+    0.00865850000991486,
+    0.009542700019665062,
+    0.00855919998139143,
+    0.007755700004054233,
+    0.00937549999798648,
+    0.008692200004588813,
+    0.008733299997402355,
+    0.008529500017175451,
+    0.008235000015702099,
+    0.008540500013623387,
+    0.009071400010725483,
+    0.013594199990620837,
+    0.009185800008708611,
+    0.009033700014697388,
+    0.00867189999553375,
+    0.008326500013936311,
+    0.009436899999855086,
+    0.009361700009321794,
+    0.008313099999213591,
+    0.014026099990587682,
+    0.009713700012071058,
+    0.008253700012573972,
+    0.008953200012911111,
+    0.009160999994492158,
+    0.009770000004209578,
+    0.0097519000119064,
+    0.014496200019493699,
+    0.014361400011694059,
+    0.007946400000946596,
+    0.014385599992237985,
+    0.008551300008548424,
+    0.009014199982630089,
+    0.013849000009940937,
+    0.008444000006420538,
+    0.0094231000111904,
+    0.013167400000384077,
+    0.008566500007873401,
+    0.0076385999855119735,
+    0.008931499993195757,
+    0.016573800006881356,
+    0.008460600016405806,
+    0.01626069998019375,
+    0.009423699986655265,
+    0.009068099985597655,
+    0.01960760002839379,
+    0.010128599999006838,
+    0.009502300003077835,
+    0.01854230000753887,
+    0.01129580000997521,
+    0.016920399997616187,
+    0.0087964000122156,
+    0.007992099999682978,
+    0.015055399999255314,
+    0.01028219997533597,
+    0.01381159998709336,
+    0.015539999993052334,
+    0.013770700024906546,
+    0.013538500003051013,
+    0.01333590000285767,
+    0.013811300013912842,
+    0.014825099991867319,
+    0.013125299999956042,
+    0.01500870002200827,
+    0.012978600017959252,
+    0.015661500015994534,
+    0.01653329998953268,
+    0.014218600001186132,
+    0.013872500014258549,
+    0.014618299988796934,
+    0.014969500014558434,
+    0.015452999999979511,
+    0.013218100008089095,
+    0.013164900010451674,
+    0.008181099983630702,
+    0.014661299996078014,
+    0.008524899982148781,
+    0.008998200006317347,
+    0.013337199983652681,
+    0.008744999999180436,
+    0.009297899989178404,
+    0.008423200022662058,
+    0.012826899997889996,
+    0.01442189997760579,
+    0.012793899979442358,
+    0.013538499973947182,
+    0.014591999992262572,
+    0.012862800009315833,
+    0.013364799990085885,
+    0.016205200023250654,
+    0.013223000016296282,
+    0.014802199992118403,
+    0.014723500004038215,
+    0.013053400005446747,
+    0.01386350000393577,
+    0.012883399991551414,
+    0.012893799983430654,
+    0.014364500006195158,
+    0.014128099981462583,
+    0.015923800005111843,
+    0.015713100001448765,
+    0.014428900001803413,
+    0.013098099996568635,
+    0.015457100002095103,
+    0.012574799999129027,
+    0.016364899987820536,
+    0.0143744999950286,
+    0.01306169998133555,
+    0.013098200026433915,
+    0.015320900012739003,
+    0.01376549998531118,
+    0.013914700015448034,
+    0.014978699997300282,
+    0.013640699995448813,
+    0.014806899998802692,
+    0.013083500001812354,
+    0.013399500021478161,
+    0.015699499985203147,
+    0.012950100004673004,
+    0.013441500021144748,
+    0.012926700001116842,
+    0.014308499987237155,
+    0.013181000016629696,
+    0.013463099981890991,
+    0.013406399986706674,
+    0.01705180000863038,
+    0.014942199981305748,
+    0.013739099988015369,
+    0.013651699991896749,
+    0.014989599992986768,
+    0.01285299999290146,
+    0.01350169998477213,
+    0.01528709998819977,
+    0.014865499979350716,
+    0.01414040001691319,
+    0.013081300014164299,
+    0.01522339999792166,
+    0.01282929998706095,
+    0.01556870000786148,
+    0.01332399999955669,
+    0.014102699991781265,
+    0.015220700006466359,
+    0.013121099997079,
+    0.014369100012117997,
+    0.013621100020827726,
+    0.016305700002703816,
+    0.013662699988344684,
+    0.01616729999659583,
+    0.01288990001194179,
+    0.01449739999952726,
+    0.013169499987270683,
+    0.014343700022436678,
+    0.013025700027355924,
+    0.01587850000942126,
+    0.013511199998902157,
+    0.014073099999222904,
+    0.012844900018535554,
+    0.012961600004928187,
+    0.013856699981261045,
+    0.015513300022576004,
+    0.013518899999326095,
+    0.015860900020925328,
+    0.012636800005566329,
+    0.01312249997863546,
+    0.013945099984994158,
+    0.014250500011257827,
+    0.014685000001918525,
+    0.015054799994686618,
+    0.015075700008310378,
+    0.013702199998078868,
+    0.014097100007347763,
+    0.014890799997374415,
+    0.012967899994691834,
+    0.017306900001130998,
+    0.015907199995126575,
+    0.015246499999193475,
+    0.013710200000787154,
+    0.014772299997275695,
+    0.015022300009150058,
+    0.013791700010187924,
+    0.014400999993085861,
+    0.0139152999909129,
+    0.013053900009253994,
+    0.01295960001880303,
+    0.013262599997688085,
+    0.01358489997801371,
+    0.018156500009354204,
+    0.013271099975099787,
+    0.013286600005812943,
+    0.014414300007047132,
+    0.013217699975939468,
+    0.012950999982422218,
+    0.015061200014315546,
+    0.015451899991603568,
+    0.015259999985573813,
+    0.01280860000406392,
+    0.014391200005775318,
+    0.014682000008178875,
+    0.013260200008517131,
+    0.012651700002606958,
+    0.013441000017337501,
+    0.015824200003407896,
+    0.01472410000860691,
+    0.013766699994448572,
+    0.013662299985298887,
+    0.015366699983133003,
+    0.01606329999049194,
+    0.013309000001754612,
+    0.013144500000635162,
+    0.01652440000907518,
+    0.015008499991381541,
+    0.012555599998449907,
+    0.016324900003382936,
+    0.013547999988077208,
+    0.01521169999614358,
+    0.01321449998067692,
+    0.015639499993994832,
+    0.01695570000447333,
+    0.013156999979401007,
+    0.015253299992764369,
+    0.013039999990724027,
+    0.012516399991000071,
+    0.012497499992605299,
+    0.016071799997007474,
+    0.013460999995004386,
+    0.013912499998696148,
+    0.012715699995169416,
+    0.014538699993863702,
+    0.014162299979943782,
+    0.015069800021592528,
+    0.013911099988035858,
+    0.014450799993937835,
+    0.013231799995992333,
+    0.0165151999972295,
+    0.015838899998925626,
+    0.016829000000143424,
+    0.015612799994414672,
+    0.016888100013602525,
+    0.013356500014197081,
+    0.01352559999213554,
+    0.013591900002211332,
+    0.012596399988979101,
+    0.014185299980454147,
+    0.015616599994245917,
+    0.012234399997396395,
+    0.015926099993521348,
+    0.013430400023935363,
+    0.01610960002290085,
+    0.013708800019230694,
+    0.01450930000282824,
+    0.012752600014209747,
+    0.013376900024013594,
+    0.01615999999921769,
+    0.014748999994480982,
+    0.015366500010713935,
+    0.014830400003120303,
+    0.01513299997895956,
+    0.01435819998732768,
+    0.013967600010801107,
+    0.012628099997527897,
+    0.016443399974377826,
+    0.01265729998704046,
+    0.01428130001295358,
+    0.014269900013459846,
+    0.013306600012583658,
+    0.01603379999869503,
+    0.014709800016134977,
+    0.01278190000448376,
+    0.013536299986299127,
+    0.015606899978592992,
+    0.013561700005084276,
+    0.01615069998661056,
+    0.01244099999894388,
+    0.016139999992446974,
+    0.015225399984046817,
+    0.014412899996386841,
+    0.015093300025910139,
+    0.013657700008479878,
+    0.013884399988455698,
+    0.015626200009137392,
+    0.013990000006742775,
+    0.012776799994753674,
+    0.01544420002028346,
+    0.013807300012558699,
+    0.014176800003042445,
+    0.013788500014925376,
+    0.013759199995547533,
+    0.016643300012219697,
+    0.014163800020469353,
+    0.014883899973938242,
+    0.014396000013221055,
+    0.013704400014830753,
+    0.01502799999434501,
+    0.013402800017502159,
+    0.014015299995662645,
+    0.012958300008904189,
+    0.013545800000429153,
+    0.014508899999782443,
+    0.014412599994102493,
+    0.01225719999638386,
+    0.01602949999505654,
+    0.012597900000400841,
+    0.012554800021462142,
+    0.012421299994457513,
+    0.013626900006784126,
+    0.015991799999028444,
+    0.014249200001358986,
+    0.013729800004512072,
+    0.013000000006286427,
+    0.014889099984429777,
+    0.012729800015222281,
+    0.012704900000244379,
+    0.012018599984003231,
+    0.015317900018999353,
+    0.012554799992358312,
+    0.012515400012489408,
+    0.012406399997416884,
+    0.014309499994851649,
+    0.012885199976153672,
+    0.013499499997124076,
+    0.01248839998152107,
+    0.014669500000309199,
+    0.012821000011172146,
+    0.012822800024878234,
+    0.013615700008813292,
+    0.01512430000002496,
+    0.008783299999777228,
+    0.013393899978836998,
+    0.014425400004256517,
+    0.014280500006861985,
+    0.008727400010684505,
+    0.014206400024704635,
+    0.015652399975806475,
+    0.013354899972910061,
+    0.009789499978069216,
+    0.015151800005696714,
+    0.014518999989377335,
+    0.016348600009223446,
+    0.010209500003838912,
+    0.01585909997811541,
+    0.009956800000509247,
+    0.0165184999932535,
+    0.012784999998984858,
+    0.010476099996594712,
+    0.015484800009289756,
+    0.01391670000157319,
+    0.009661800024332479,
+    0.015693599998485297,
+    0.014028800011146814,
+    0.015300200000638142,
+    0.013965500023914501,
+    0.014550599997164682,
+    0.010142900020582601,
+    0.015100699994945899,
+    0.010431599977891892,
+    0.014266499987570569,
+    0.009649999992689118,
+    0.014785800012759864,
+    0.010280199989210814,
+    0.015151400002650917,
+    0.010932600009255111,
+    0.012115999998059124,
+    0.014830100000835955,
+    0.01031340000918135,
+    0.014471799979219213,
+    0.013746100012212992,
+    0.01471240000682883,
+    0.00950729998294264,
+    0.01331509998999536,
+    0.013518299994757399,
+    0.013095099973725155,
+    0.01233130000764504,
+    0.013440899987472221,
+    0.010630000004312024,
+    0.013511799974367023,
+    0.01170170001569204,
+    0.015145800018217415,
+    0.010635800019372255,
+    0.014332000020658597,
+    0.01583849999587983,
+    0.011207800009287894,
+    0.012920800014398992,
+    0.01395079999929294,
+    0.01589470001636073,
+    0.010002900002291426,
+    0.01376410000375472,
+    0.015538600011495873,
+    0.009890599991194904,
+    0.014342100010253489,
+    0.010693299991544336,
+    0.013473400002112612,
+    0.010304700001142919,
+    0.013172600010875612,
+    0.01012970000738278,
+    0.01269149998552166,
+    0.016371200006688014,
+    0.009942600008798763,
+    0.013669399981154129,
+    0.014382399996975437,
+    0.010242499993182719,
+    0.012867999990703538,
+    0.015326000022469088,
+    0.016991699987556785,
+    0.012006600009044632,
+    0.016070099984062836,
+    0.011969500017585233,
+    0.008249800011981279,
+    0.014668999996501952,
+    0.01251659999252297,
+    0.012376500002574176,
+    0.012792699999408796,
+    0.014336599997477606,
+    0.011932299996260554,
+    0.0099165000137873,
+    0.012835800007451326,
+    0.012824600009480491,
+    0.010256500012474135,
+    0.01279380000778474,
+    0.01589889999013394,
+    0.008709099987754598,
+    0.009425500000361353,
+    0.013025800028117374,
+    0.012236099981237203,
+    0.010019500012276694,
+    0.011839999991934747,
+    0.010446100000990555,
+    0.011694599990732968,
+    0.01102900001569651,
+    0.00980369999888353,
+    0.011674199980916455,
+    0.0122278000053484,
+    0.008807700010947883,
+    0.014591799990739673,
+    0.011005999986082315,
+    0.01120990002527833,
+    0.010824400000274181,
+    0.011051600013161078,
+    0.011047600011806935,
+    0.00865999999223277,
+    0.009123099996941164,
+    0.012825199984945357,
+    0.010042200010502711,
+    0.009174800012260675,
+    0.008571399986976758,
+    0.00917559998924844,
+    0.010806200007209554,
+    0.010636699997121468,
+    0.008873999991919845,
+    0.00909559999126941,
+    0.009178300009807572,
+    0.010098099999595433,
+    0.010813699977006763,
+    0.009023399994475767,
+    0.009645999991334975,
+    0.009576900018146262,
+    0.009361300006275997,
+    0.011934500013012439,
+    0.012338300002738833,
+    0.012297500012209639,
+    0.010587199998553842,
+    0.009540400002151728,
+    0.009817399986786768,
+    0.008953099983045831,
+    0.009126300021307543,
+    0.01427680000779219,
+    0.01048990001436323,
+    0.011457100015832111,
+    0.009537400008412078,
+    0.01464999999734573,
+    0.009626200015190989,
+    0.011586700013140216,
+    0.009799699997529387,
+    0.013791899982606992,
+    0.010352800018154085,
+    0.008433599985437468,
+    0.013237500010291114,
+    0.01094459998421371,
+    0.01389889998245053,
+    0.011547000001883134,
+    0.010311299993190914,
+    0.00879769999301061,
+    0.013102600001730025,
+    0.011646200000541285,
+    0.008310000004712492,
+    0.009092799999052659,
+    0.011614899995038286,
+    0.013884500018320978,
+    0.010555299988482147,
+    0.014470499998424202,
+    0.00902729999506846,
+    0.011547100002644584,
+    0.014170100010233,
+    0.009925899998052046,
+    0.010459500015713274,
+    0.015021800005342811,
+    0.008898100000806153,
+    0.010469300003023818,
+    0.009851900016656145,
+    0.014330699981655926,
+    0.013960899988887832,
+    0.010149300011107698,
+    0.010647399991285056,
+    0.00908970000455156,
+    0.01634530001319945,
+    0.009414700005436316,
+    0.008964500011643395,
+    0.010967000009259209,
+    0.01419980000355281,
+    0.010028199991211295,
+    0.014601999981096014,
+    0.015257200022460893,
+    0.010469600005308166,
+    0.01090149997617118,
+    0.013394200010225177,
+    0.00893249997170642,
+    0.009817399986786768,
+    0.008726900006877258,
+    0.01487829998950474,
+    0.009444499999517575,
+    0.00979329997790046,
+    0.012743800005409867,
+    0.00930009997682646,
+    0.012379599997075275,
+    0.01091340000857599,
+    0.009052400011569262,
+    0.009646199992857873,
+    0.009803499997360632,
+    0.011586600012378767,
+    0.010963600012473762,
+    0.009652900014771149,
+    0.009256900026230142,
+    0.009600099991075695,
+    0.012805899983504787,
+    0.009243300009984523,
+    0.009282599989091977,
+    0.0118988000031095,
+    0.014897899993229657,
+    0.01339969999389723,
+    0.010573900013696402,
+    0.009336599992820993,
+    0.013159399997675791,
+    0.013625599996885285,
+    0.011198899999726564,
+    0.008684300002641976,
+    0.011876099975779653,
+    0.009724100003950298,
+    0.010171500005526468,
+    0.010000399983255193,
+    0.014175200019963086,
+    0.009995500004151836,
+    0.010766199993668124,
+    0.014988100010668859,
+    0.010788299987325445,
+    0.008844900003168732,
+    0.013084200007142499,
+    0.009034499991685152,
+    0.008991000009700656,
+    0.008192100009182468,
+    0.008662500011269003,
+    0.01168540000799112,
+    0.01096539999707602,
+    0.009013699978822842,
+    0.010203499987255782,
+    0.014827700011665002,
+    0.011187299998709932,
+    0.009332799992989749,
+    0.010866399999940768,
+    0.009588699991581962,
+    0.013894700008677319,
+    0.009767200011992827,
+    0.010994500014930964,
+    0.010358399973483756,
+    0.013809600000968203,
+    0.017161900002975017,
+    0.009988600009819493,
+    0.00940519999130629,
+    0.010363500012317672,
+    0.014439400023547933,
+    0.010383899993030354,
+    0.013363799982471392,
+    0.01585190001060255,
+    0.008769200008828193,
+    0.013100200012559071,
+    0.009390999999595806,
+    0.009735400002682582,
+    0.013481400004820898,
+    0.009017300006235018,
+    0.014075100014451891,
+    0.014863899996271357,
+    0.008263099996838719,
+    0.010645599977578968,
+    0.011743799987016246,
+    0.00900660001207143,
+    0.010133999981917441,
+    0.01186920001055114,
+    0.008028399985050783,
+    0.01395960000809282,
+    0.009890300018014386,
+    0.011065099999541417,
+    0.009691899991594255,
+    0.011781100009102374,
+    0.007863800012273714,
+    0.013511599972844124,
+    0.016852300002938136,
+    0.009403500007465482,
+    0.010181999998167157,
+    0.008476999995764345,
+    0.008630099997390062,
+    0.009549900016281754,
+    0.009098100010305643,
+    0.011176300002261996,
+    0.01680589999887161,
+    0.00826430000597611,
+    0.008780700009083375,
+    0.014249100000597537,
+    0.010225599980913103,
+    0.01308099998277612,
+    0.012885800009826198,
+    0.012397000013152137,
+    0.008444200007943437,
+    0.016054000006988645,
+    0.009727699973154813,
+    0.008653299999423325,
+    0.009944000019459054,
+    0.008399000013014302,
+    0.016945999988820404,
+    0.01126460000523366,
+    0.01235949998954311,
+    0.008216100017307326,
+    0.010726300009991974,
+    0.009449300006963313,
+    0.011063699988881126,
+    0.012648000003537163,
+    0.010885700001381338,
+    0.007838799996534362,
+    0.009252999996533617,
+    0.011762200010707602,
+    0.012148099980549887,
+    0.013999299990246072,
+    0.015144100005272776,
+    0.010155199997825548,
+    0.008950899995397776,
+    0.014770399982808158,
+    0.01004090000060387,
+    0.00974739997764118,
+    0.014821699995081872,
+    0.01032080000732094,
+    0.016922600014368072,
+    0.008397600002354011,
+    0.015919400000711903,
+    0.009162000002106652,
+    0.012989399983780459,
+    0.009782700013602152,
+    0.014070999983232468,
+    0.011743699986254796,
+    0.015723399992566556,
+    0.015244899987010285,
+    0.015186800010269508,
+    0.008899800013750792,
+    0.01558929999009706,
+    0.009247100009815767,
+    0.009821200015721843,
+    0.010442099999636412,
+    0.01452719999360852,
+    0.011226900009205565,
+    0.009051900007762015,
+    0.008599499997217208,
+    0.014139400009298697,
+    0.011183700000401586,
+    0.015244899987010285,
+    0.01054759998805821,
+    0.013317500008270144,
+    0.010821000003488734,
+    0.010233600012725219,
+    0.015857899998081848,
+    0.00831929998821579,
+    0.008333800011314452,
+    0.011259300023084506,
+    0.013664099999004975,
+    0.012609500001417473,
+    0.010932300006970763,
+    0.009332199988421053,
+    0.013772700011031702,
+    0.010398900019936264,
+    0.009177300002193078
+  ],
+  "fit_rows": 307971,
+  "fit_positives": 609,
+  "fit_sample_rate": 1.0,
+  "development_rows": 385429,
+  "development_positives": 1034,
+  "actual_research_candidate_fits": 1,
+  "new_base_normal_scalar_scaler_fits": 0,
+  "tree_component_started": true,
+  "runtime_model_changed": false,
+  "independent_validation": false,
+  "operational_release_ready": false,
+  "processor_path": "models/bank_window_candidates/peer-fusion/context-xgb-calibrated50/2022Q1/preprocessor.npz",
+  "processor_sha256": "d0fe17cd5bcce54508faf7ff77dd638da7393010141215b2f5bdf0e6fcc54015",
+  "amount_scale_path": "models/bank_window_candidates/peer-fusion/context-xgb-relative-amount128/2022Q1/amount-scale.npz",
+  "amount_scale_sha256": "c5d992b3fa40dcfa2d749f67c842bdc5c4c266ffecb4a5687e085f5c8843dc6e",
+  "relative_arrays_path": "data/.bank-peer-fusion-cache/context128-relative-amount-inputs.npz",
+  "relative_arrays_sha256": "abfe05889289dc767ca10d388a8ec16cdff82fe03d847712c15dab725fbc297a",
+  "selection_path": "models/bank_window_candidates/peer-fusion/standalone129/2022Q1/selection.json",
+  "selection_sha256": "ad471ea692f055dedc12916ddb80fcda54574cae60f8055843b07a15629bf74e",
+  "matrix_signature": {
+    "original_full_encoded_sha256": "81704c1230ad75dcb263ecd754af3abbf74df5732e39091b07d3f0a9dcfed0e5",
+    "expanded_encoded_sha256": "86a2820904f3e261963a97a7bd7ccf84f2ff0cd71a001a7e946d764d680e6205",
+    "scaled_amount_sha256": "8a67665866d6ae2c8d3b9921965d23baa5bcbd0804dfe42635868c3ffc526ab8",
+    "native_margin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_weights_sha256": "90832a0988943fcdb2b392ae2a1f528439e8bf90987b6f036f8944bb409855ee",
+    "labels_sha256": "1bcd688d148e1fc1169316f47245b1e74c23cb02dc223d60903b2d39e34a62a0"
+  },
+  "fit_unknown_categories": {
+    "time_bucket": 0,
+    "fund_code": 0,
+    "channel_code": 0,
+    "same_institution": 0,
+    "day_of_week": 0
+  },
+  "tree_encoded_features": 129,
+  "fit_positive_types": {
+    "1.0": 98,
+    "2.0": 319,
+    "3.0": 180,
+    "5.0": 12
+  },
+  "native_initial_margin_zero_full_past": true,
+  "tree_bound": {
+    "trees": 800,
+    "leaves": 5078,
+    "root_features": {
+      "history142_logit": 422,
+      "v5_peer_all_windows_amount_log_zscore": 69,
+      "v5_peer_same_hour_windows_amount_log_zscore": 30,
+      "v5_current_recipient_amount_percentile": 51,
+      "peer_normal18_novelty": 42,
+      "v5_current_sender_peer_count_log": 30,
+      "time_bucket__onehot_1": 12,
+      "sender_30d_count_log": 23,
+      "v4_same_hour_windows_recipients_log_percentile": 5,
+      "v5_current_recipient_count_percentile": 28,
+      "v3_hour_circular_distance": 10,
+      "v3_sender_hour_entropy": 6,
+      "v5_peer_all_windows_count_log_zscore": 3,
+      "v5_recipient_same_hour_windows_amount_log_zscore": 11,
+      "v3_hour_surprisal": 5,
+      "day_of_week__onehot_2": 5,
+      "v5_recipient_all_windows_history_count_log": 20,
+      "v5_current_sender_amount_percentile": 11,
+      "recipient_bank_90d_count_log": 11,
+      "v5_recipient_same_hour_windows_count_log_mean": 1,
+      "v5_current_sender_parties_percentile": 5
+    },
+    "split_features": {
+      "history142_logit": 664,
+      "v5_peer_all_windows_amount_log_zscore": 150,
+      "sender_7d_count_log": 98,
+      "window_sender_count_log": 69,
+      "v5_current_recipient_amount_percentile": 225,
+      "recipient_bank_all_count_log": 43,
+      "day_of_week__onehot_1": 54,
+      "v3_hour_surprisal": 115,
+      "v3_window_sender_channel_entropy": 39,
+      "recipient_bank_90d_count_log": 72,
+      "v4_same_hour_windows_count_log_percentile": 30,
+      "fund_code__onehot_1": 87,
+      "v3_channel_surprisal": 240,
+      "sender_30d_count_log": 138,
+      "v5_peer_all_windows_count_log_zscore": 104,
+      "days_since_first_sender": 74,
+      "peer_normal18_novelty": 101,
+      "v5_peer_same_hour_windows_amount_log_zscore": 138,
+      "v3_window_sender_fund_entropy": 10,
+      "v3_window_sender_recipient_entropy": 91,
+      "same_channel_90d_share": 5,
+      "same_time_90d_share": 13,
+      "same_channel_all_share": 47,
+      "v4_same_hour_windows_recipients_log_percentile": 93,
+      "v5_recipient_all_windows_amount_log_zscore": 28,
+      "v3_hour_circular_distance": 205,
+      "v5_current_sender_peer_count_log": 82,
+      "v4_all_windows_recipients_log_std": 40,
+      "v5_recipient_same_hour_windows_amount_log_zscore": 14,
+      "sender_all_distinct_recipients_log": 1,
+      "v4_same_hour_windows_recipients_log_std": 26,
+      "v5_recipient_same_hour_windows_history_count_log": 1,
+      "v4_same_hour_windows_recipients_log_zscore": 15,
+      "v4_same_hour_windows_count_log_zscore": 14,
+      "v5_current_recipient_count_percentile": 64,
+      "v5_current_recipient_parties_percentile": 112,
+      "v4_all_windows_count_log_zscore": 12,
+      "v5_current_sender_amount_percentile": 93,
+      "v4_same_hour_windows_history_count_log": 14,
+      "v5_current_sender_parties_percentile": 131,
+      "v4_same_hour_windows_count_log_std": 50,
+      "v5_recipient_same_hour_windows_count_log_zscore": 7,
+      "v4_all_windows_count_log_mean": 13,
+      "v4_all_windows_recipients_log_mean": 27,
+      "v5_recipient_all_windows_history_count_log": 59,
+      "recipient_90d_count_log": 2,
+      "time_bucket__onehot_1": 31,
+      "v4_same_hour_windows_count_log_mean": 3,
+      "v5_current_sender_count_percentile": 81,
+      "v5_recipient_all_windows_count_log_mean": 4,
+      "v4_all_windows_count_log_percentile": 13,
+      "v3_sender_hour_entropy": 42,
+      "days_since_sender": 25,
+      "v3_fund_surprisal": 11,
+      "v5_current_recipient_peer_count_log": 46,
+      "v5_peer_same_hour_windows_count_log_zscore": 43,
+      "v3_sender_recipient_concentration": 35,
+      "v4_all_windows_recipients_log_percentile": 25,
+      "v5_recipient_all_windows_parties_log_mean": 14,
+      "v5_peer_same_hour_windows_parties_log_zscore": 28,
+      "channel_code__onehot_1": 8,
+      "sender_90d_distinct_recipients_log": 20,
+      "v3_recipient_surprisal": 5,
+      "day_of_week__onehot_3": 6,
+      "v4_all_windows_count_log_std": 24,
+      "v5_recipient_same_hour_windows_count_log_mean": 6,
+      "v3_sender_fund_entropy": 8,
+      "v5_peer_all_windows_parties_log_zscore": 13,
+      "v3_window_sender_recipient_concentration": 20,
+      "v5_recipient_all_windows_count_log_std": 3,
+      "v5_recipient_all_windows_count_log_zscore": 26,
+      "day_of_week__onehot_2": 8,
+      "v4_same_hour_windows_recipients_log_mean": 3,
+      "v5_recipient_all_windows_cold": 2,
+      "v4_all_windows_history_count_log": 5,
+      "days_since_recipient": 5,
+      "v5_recipient_all_windows_parties_log_zscore": 5
+    },
+    "maximum_absolute_shrunk_leaf": 0.019999999552965164,
+    "sum_tree_absolute_bounds": 15.537738623097539,
+    "declared_absolute_bound": 16.0,
+    "native_parameters": {
+      "objective": "binary:logistic",
+      "booster": "gbtree",
+      "tree_method": "hist",
+      "device": "cpu",
+      "eta": 0.0199999996,
+      "max_delta_step": 1.0,
+      "max_depth": 3.0,
+      "min_child_weight": 10.0,
+      "lambda": 10.0,
+      "alpha": 0.0,
+      "gamma": 0.0,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "colsample_bylevel": 1.0,
+      "colsample_bynode": 1.0,
+      "num_parallel_tree": 1.0,
+      "max_bin": 256.0,
+      "seed": 42.0,
+      "nthread": 8.0,
+      "base_score": 0.5,
+      "scale_pos_weight": 1.0,
+      "eval_metric": [
+        "logloss"
+      ],
+      "validate_parameters": 1.0
+    },
+    "base_score_split_count": 664,
+    "relative_amount_split_count": 648
+  },
+  "checkpoint_path": "models/bank_window_candidates/peer-fusion/standalone129/2022Q1/checkpoint.ubj",
+  "checkpoint_sha256": "0b19f187effee63149d7a0f7d2e53bb30462c6d89adfdb20523169ab9a4f9053",
+  "eligible_past_tree_row_uses": 246376800,
+  "score_path": "data/.bank-peer-fusion-cache/standalone129-2022Q1.npy",
+  "score_sha256": "25f091ad38d7bcc892b5cf912945cbcefea21fa925165bf64466e8fbf51badd3",
+  "past_score_path": "data/.bank-peer-fusion-cache/standalone129-past.npy",
+  "past_score_sha256": "cfadb911c8220d4f121b778653359a4668e6392201cfa584d578c25f61b6d026",
+  "artifact_path": "models/bank_window_candidates/peer-fusion/standalone129/2022Q1/model.ubj",
+  "artifact_sha256": "0b19f187effee63149d7a0f7d2e53bb30462c6d89adfdb20523169ab9a4f9053",
+  "ap": 0.6387037980823755,
+  "policy": {
+    "feasible": true,
+    "threshold": 0.9998860359191895,
+    "target_precision": 0.9,
+    "max_alert_rate": 0.02
+  },
+  "diagnostic": {
+    "rows": 385429,
+    "positives": 1034,
+    "precision": 0.9,
+    "recall": 0.008704061895551257,
+    "precision_defined": true,
+    "recall_defined": true,
+    "false_positive_rate": 2.601490654144825e-06,
+    "alert_count": 10,
+    "confusion": {
+      "tp": 9,
+      "fp": 1,
+      "fn": 1025,
+      "tn": 384394
+    },
+    "precision_wilson_95": [
+      0.5958499732047615,
+      0.9821237869049271
+    ],
+    "recall_wilson_95": [
+      0.004585909240114894,
+      0.016459172968792735
+    ],
+    "alert_rate": 2.5945115702243474e-05,
+    "subtypes": {
+      "1.0": {
+        "name": "갑작스러운 거래패턴의 변화",
+        "positives": 195,
+        "detected": 1,
+        "missed": 194,
+        "recall": 0.005128205128205128,
+        "recall_wilson_95": [
+          0.0009058284432263645,
+          0.028471640698969368
+        ]
+      },
+      "2.0": {
+        "name": "신규 수신처 거래",
+        "positives": 529,
+        "detected": 7,
+        "missed": 522,
+        "recall": 0.013232514177693762,
+        "recall_wilson_95": [
+          0.006424295556265143,
+          0.027059320490019148
+        ]
+      },
+      "3.0": {
+        "name": "분할 거래",
+        "positives": 253,
+        "detected": 0,
+        "missed": 253,
+        "recall": 0.0,
+        "recall_wilson_95": [
+          0.0,
+          0.014956537150709458
+        ]
+      },
+      "4.0": {
+        "name": "다중 거래의 동시 요청",
+        "positives": 18,
+        "detected": 0,
+        "missed": 18,
+        "recall": 0.0,
+        "recall_wilson_95": [
+          0.0,
+          0.17587922364665765
+        ]
+      },
+      "5.0": {
+        "name": "거액 입금 후 당일 인출",
+        "positives": 16,
+        "detected": 1,
+        "missed": 15,
+        "recall": 0.0625,
+        "recall_wilson_95": [
+          0.01111934476464252,
+          0.28328737570298945
+        ]
+      },
+      "7.0": {
+        "name": "심야·새벽 대량 거래",
+        "positives": 23,
+        "detected": 0,
+        "missed": 23,
+        "recall": 0.0,
+        "recall_wilson_95": [
+          0.0,
+          0.14311661845042686
+        ]
+      }
+    }
+  },
+  "controls": {
+    "history142": {
+      "ap": 0.8518786495447759,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.731182873249054,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.9011164274322169,
+        "recall": 0.5464216634429401,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.00016129242055697916,
+        "alert_count": 627,
+        "confusion": {
+          "tp": 565,
+          "fp": 62,
+          "fn": 469,
+          "tn": 384333
+        },
+        "precision_wilson_95": [
+          0.8752523396652568,
+          0.9220953821225865
+        ],
+        "recall_wilson_95": [
+          0.5159612052807468,
+          0.5765384719908525
+        ],
+        "alert_rate": 0.0016267587545306659,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 85,
+            "missed": 110,
+            "recall": 0.4358974358974359,
+            "recall_wilson_95": [
+              0.36820146088743944,
+              0.5060702320066274
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 355,
+            "missed": 174,
+            "recall": 0.6710775047258979,
+            "recall_wilson_95": [
+              0.6299334095771998,
+              0.7097548729385721
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 121,
+            "missed": 132,
+            "recall": 0.4782608695652174,
+            "recall_wilson_95": [
+              0.41749450900874663,
+              0.539677514345632
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 4,
+            "missed": 12,
+            "recall": 0.25,
+            "recall_wilson_95": [
+              0.10182067491213048,
+              0.49498316535508774
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    },
+    "score-linear": {
+      "ap": 0.848458725941911,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.9939795697396347,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.9,
+        "recall": 0.504835589941973,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.00015088645794039985,
+        "alert_count": 580,
+        "confusion": {
+          "tp": 522,
+          "fp": 58,
+          "fn": 512,
+          "tn": 384337
+        },
+        "precision_wilson_95": [
+          0.8728917722351471,
+          0.9218445264464113
+        ],
+        "recall_wilson_95": [
+          0.4743995727289034,
+          0.5352358103202215
+        ],
+        "alert_rate": 0.0015048167107301214,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 83,
+            "missed": 112,
+            "recall": 0.4256410256410256,
+            "recall_wilson_95": [
+              0.3583386264833687,
+              0.4958165372737487
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 347,
+            "missed": 182,
+            "recall": 0.6559546313799622,
+            "recall_wilson_95": [
+              0.6144785330346075,
+              0.6951820559991072
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 89,
+            "missed": 164,
+            "recall": 0.35177865612648224,
+            "recall_wilson_95": [
+              0.2955535955040211,
+              0.412437472821288
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 3,
+            "missed": 13,
+            "recall": 0.1875,
+            "recall_wilson_95": [
+              0.06591599071428142,
+              0.4300888096197414
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    },
+    "context-linear": {
+      "ap": 0.7580974564320054,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.9996372183377212,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.9016393442622951,
+        "recall": 0.2127659574468085,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 6.24357756994758e-05,
+        "alert_count": 244,
+        "confusion": {
+          "tp": 220,
+          "fp": 24,
+          "fn": 814,
+          "tn": 384371
+        },
+        "precision_wilson_95": [
+          0.857819462495749,
+          0.9330086779317174
+        ],
+        "recall_wilson_95": [
+          0.18890722472443686,
+          0.2387510221575426
+        ],
+        "alert_rate": 0.0006330608231347408,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 52,
+            "missed": 143,
+            "recall": 0.26666666666666666,
+            "recall_wilson_95": [
+              0.20954414621515716,
+              0.33280481591924604
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 114,
+            "missed": 415,
+            "recall": 0.21550094517958412,
+            "recall_wilson_95": [
+              0.18258019902940067,
+              0.25252381733939844
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 53,
+            "missed": 200,
+            "recall": 0.20948616600790515,
+            "recall_wilson_95": [
+              0.1638741864958826,
+              0.2637883074217233
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 1,
+            "missed": 15,
+            "recall": 0.0625,
+            "recall_wilson_95": [
+              0.01111934476464252,
+              0.28328737570298945
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    },
+    "context-mlp32x16": {
+      "ap": 0.7590086097706017,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.9999897990732637,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.9,
+        "recall": 0.21760154738878143,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 6.503726635362063e-05,
+        "alert_count": 250,
+        "confusion": {
+          "tp": 225,
+          "fp": 25,
+          "fn": 809,
+          "tn": 384370
+        },
+        "precision_wilson_95": [
+          0.8565482893919354,
+          0.9313450710117088
+        ],
+        "recall_wilson_95": [
+          0.19352195042496217,
+          0.2437716795061422
+        ],
+        "alert_rate": 0.0006486278925560868,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 61,
+            "missed": 134,
+            "recall": 0.3128205128205128,
+            "recall_wilson_95": [
+              0.25189205916786506,
+              0.38098128408280996
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 160,
+            "missed": 369,
+            "recall": 0.30245746691871456,
+            "recall_wilson_95": [
+              0.26485545476580263,
+              0.3429077991248253
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 2,
+            "missed": 251,
+            "recall": 0.007905138339920948,
+            "recall_wilson_95": [
+              0.002170557751493109,
+              0.02835978908853319
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 2,
+            "missed": 14,
+            "recall": 0.125,
+            "recall_wilson_95": [
+              0.03497748774324047,
+              0.36022827265758695
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    },
+    "context-mlp32x16-row-uniform": {
+      "ap": 0.7488225583311116,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.9498930875262739,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.9017341040462428,
+        "recall": 0.15087040618955513,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 4.422534112046203e-05,
+        "alert_count": 173,
+        "confusion": {
+          "tp": 156,
+          "fp": 17,
+          "fn": 878,
+          "tn": 384378
+        },
+        "precision_wilson_95": [
+          0.8482749610592719,
+          0.9377398169625326
+        ],
+        "recall_wilson_95": [
+          0.13034868744439185,
+          0.1739766564087886
+        ],
+        "alert_rate": 0.0004488505016488121,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 36,
+            "missed": 159,
+            "recall": 0.18461538461538463,
+            "recall_wilson_95": [
+              0.1364378069032751,
+              0.2449789221355336
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 120,
+            "missed": 409,
+            "recall": 0.22684310018903592,
+            "recall_wilson_95": [
+              0.19319921881237012,
+              0.2644255676679719
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 0,
+            "missed": 253,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.014956537150709458
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 0,
+            "missed": 16,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.1936076805344365
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    },
+    "context-mlp32x16-relative": {
+      "ap": 0.7556087096854163,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.9999804873233159,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.9011406844106464,
+        "recall": 0.22920696324951645,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 6.763875700776545e-05,
+        "alert_count": 263,
+        "confusion": {
+          "tp": 237,
+          "fp": 26,
+          "fn": 797,
+          "tn": 384369
+        },
+        "precision_wilson_95": [
+          0.8590913952325058,
+          0.9316403034042599
+        ],
+        "recall_wilson_95": [
+          0.2046175988839181,
+          0.2558009503650861
+        ],
+        "alert_rate": 0.0006823565429690034,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 47,
+            "missed": 148,
+            "recall": 0.24102564102564103,
+            "recall_wilson_95": [
+              0.18637030840334246,
+              0.3056873308886875
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 133,
+            "missed": 396,
+            "recall": 0.2514177693761815,
+            "recall_wilson_95": [
+              0.2163308027076998,
+              0.2900889856809852
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 56,
+            "missed": 197,
+            "recall": 0.22134387351778656,
+            "recall_wilson_95": [
+              0.1745690819912326,
+              0.2764541264603485
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 1,
+            "missed": 15,
+            "recall": 0.0625,
+            "recall_wilson_95": [
+              0.01111934476464252,
+              0.28328737570298945
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    },
+    "context122": {
+      "ap": 0.8385540258246971,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.999823525789582,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.9,
+        "recall": 0.5657640232108317,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.00016909689251941364,
+        "alert_count": 650,
+        "confusion": {
+          "tp": 585,
+          "fp": 65,
+          "fn": 449,
+          "tn": 384330
+        },
+        "precision_wilson_95": [
+          0.8745351524997781,
+          0.9207646758988398
+        ],
+        "recall_wilson_95": [
+          0.5353643573826552,
+          0.5956768520854439
+        ],
+        "alert_rate": 0.0016864325206458258,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 86,
+            "missed": 109,
+            "recall": 0.441025641025641,
+            "recall_wilson_95": [
+              0.3731439129397827,
+              0.5111860445227586
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 357,
+            "missed": 172,
+            "recall": 0.6748582230623819,
+            "recall_wilson_95": [
+              0.633804319195137,
+              0.7133908866911491
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 137,
+            "missed": 116,
+            "recall": 0.541501976284585,
+            "recall_wilson_95": [
+              0.4799406380421683,
+              0.601821862826745
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 5,
+            "missed": 11,
+            "recall": 0.3125,
+            "recall_wilson_95": [
+              0.14164643854782039,
+              0.5559564416525933
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    },
+    "context128": {
+      "ap": 0.8502051048065657,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.9998969721301588,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.9,
+        "recall": 0.5309477756286267,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.00015869092990283433,
+        "alert_count": 610,
+        "confusion": {
+          "tp": 549,
+          "fp": 61,
+          "fn": 485,
+          "tn": 384334
+        },
+        "precision_wilson_95": [
+          0.8736327462091584,
+          0.9213608030006661
+        ],
+        "recall_wilson_95": [
+          0.5004717989449677,
+          0.5611946525694319
+        ],
+        "alert_rate": 0.001582652057836852,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 86,
+            "missed": 109,
+            "recall": 0.441025641025641,
+            "recall_wilson_95": [
+              0.3731439129397827,
+              0.5111860445227586
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 355,
+            "missed": 174,
+            "recall": 0.6710775047258979,
+            "recall_wilson_95": [
+              0.6299334095771998,
+              0.7097548729385721
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 103,
+            "missed": 150,
+            "recall": 0.40711462450592883,
+            "recall_wilson_95": [
+              0.3484037526445763,
+              0.4686039835059507
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 5,
+            "missed": 11,
+            "recall": 0.3125,
+            "recall_wilson_95": [
+              0.14164643854782039,
+              0.5559564416525933
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    },
+    "node_half128": {
+      "ap": 0.8484763808101102,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.9998877287783166,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 385429,
+        "positives": 1034,
+        "precision": 0.9003378378378378,
+        "recall": 0.5154738878143134,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.0001534879485945447,
+        "alert_count": 592,
+        "confusion": {
+          "tp": 533,
+          "fp": 59,
+          "fn": 501,
+          "tn": 384336
+        },
+        "precision_wilson_95": [
+          0.8735667556111567,
+          0.9219468713495348
+        ],
+        "recall_wilson_95": [
+          0.4850115936447768,
+          0.5458216321124228
+        ],
+        "alert_rate": 0.0015359508495728137,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 195,
+            "detected": 83,
+            "missed": 112,
+            "recall": 0.4256410256410256,
+            "recall_wilson_95": [
+              0.3583386264833687,
+              0.4958165372737487
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 529,
+            "detected": 355,
+            "missed": 174,
+            "recall": 0.6710775047258979,
+            "recall_wilson_95": [
+              0.6299334095771998,
+              0.7097548729385721
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 253,
+            "detected": 90,
+            "missed": 163,
+            "recall": 0.3557312252964427,
+            "recall_wilson_95": [
+              0.2993015080229642,
+              0.4164764651470033
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 18,
+            "detected": 0,
+            "missed": 18,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.17587922364665765
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 16,
+            "detected": 5,
+            "missed": 11,
+            "recall": 0.3125,
+            "recall_wilson_95": [
+              0.14164643854782039,
+              0.5559564416525933
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 23,
+            "detected": 0,
+            "missed": 23,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              0.0,
+              0.14311661845042686
+            ]
+          }
+        }
+      }
+    }
+  },
+  "same_fold_changes": {
+    "history142": {
+      "lost_positive": {
+        "rows": 557,
+        "positive_types": {
+          "1.0": 84,
+          "2.0": 348,
+          "3.0": 121,
+          "4.0": 0,
+          "5.0": 4,
+          "7.0": 0
+        }
+      },
+      "recovered_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "retained_positive": {
+        "rows": 8,
+        "positive_types": {
+          "1.0": 1,
+          "2.0": 7,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "new_false_positive": {
+        "rows": 0,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "removed_false_positive": {
+        "rows": 61,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      }
+    },
+    "score-linear": {
+      "lost_positive": {
+        "rows": 514,
+        "positive_types": {
+          "1.0": 82,
+          "2.0": 340,
+          "3.0": 89,
+          "4.0": 0,
+          "5.0": 3,
+          "7.0": 0
+        }
+      },
+      "recovered_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "retained_positive": {
+        "rows": 8,
+        "positive_types": {
+          "1.0": 1,
+          "2.0": 7,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "new_false_positive": {
+        "rows": 0,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "removed_false_positive": {
+        "rows": 57,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      }
+    },
+    "context-linear": {
+      "lost_positive": {
+        "rows": 215,
+        "positive_types": {
+          "1.0": 52,
+          "2.0": 109,
+          "3.0": 53,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "recovered_positive": {
+        "rows": 4,
+        "positive_types": {
+          "1.0": 1,
+          "2.0": 2,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "retained_positive": {
+        "rows": 5,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 5,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "new_false_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "removed_false_positive": {
+        "rows": 24,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      }
+    },
+    "context-mlp32x16": {
+      "lost_positive": {
+        "rows": 218,
+        "positive_types": {
+          "1.0": 60,
+          "2.0": 154,
+          "3.0": 2,
+          "4.0": 0,
+          "5.0": 2,
+          "7.0": 0
+        }
+      },
+      "recovered_positive": {
+        "rows": 2,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 1,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "retained_positive": {
+        "rows": 7,
+        "positive_types": {
+          "1.0": 1,
+          "2.0": 6,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "new_false_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "removed_false_positive": {
+        "rows": 25,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      }
+    },
+    "context-mlp32x16-row-uniform": {
+      "lost_positive": {
+        "rows": 152,
+        "positive_types": {
+          "1.0": 36,
+          "2.0": 116,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "recovered_positive": {
+        "rows": 5,
+        "positive_types": {
+          "1.0": 1,
+          "2.0": 3,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "retained_positive": {
+        "rows": 4,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 4,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "new_false_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "removed_false_positive": {
+        "rows": 17,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      }
+    },
+    "context-mlp32x16-relative": {
+      "lost_positive": {
+        "rows": 231,
+        "positive_types": {
+          "1.0": 46,
+          "2.0": 128,
+          "3.0": 56,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "recovered_positive": {
+        "rows": 3,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 2,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "retained_positive": {
+        "rows": 6,
+        "positive_types": {
+          "1.0": 1,
+          "2.0": 5,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "new_false_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "removed_false_positive": {
+        "rows": 26,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      }
+    },
+    "context122": {
+      "lost_positive": {
+        "rows": 577,
+        "positive_types": {
+          "1.0": 85,
+          "2.0": 350,
+          "3.0": 137,
+          "4.0": 0,
+          "5.0": 5,
+          "7.0": 0
+        }
+      },
+      "recovered_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "retained_positive": {
+        "rows": 8,
+        "positive_types": {
+          "1.0": 1,
+          "2.0": 7,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "new_false_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "removed_false_positive": {
+        "rows": 65,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      }
+    },
+    "context128": {
+      "lost_positive": {
+        "rows": 541,
+        "positive_types": {
+          "1.0": 85,
+          "2.0": 348,
+          "3.0": 103,
+          "4.0": 0,
+          "5.0": 5,
+          "7.0": 0
+        }
+      },
+      "recovered_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "retained_positive": {
+        "rows": 8,
+        "positive_types": {
+          "1.0": 1,
+          "2.0": 7,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "new_false_positive": {
+        "rows": 0,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "removed_false_positive": {
+        "rows": 60,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      }
+    },
+    "node_half128": {
+      "lost_positive": {
+        "rows": 525,
+        "positive_types": {
+          "1.0": 82,
+          "2.0": 348,
+          "3.0": 90,
+          "4.0": 0,
+          "5.0": 5,
+          "7.0": 0
+        }
+      },
+      "recovered_positive": {
+        "rows": 1,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 1,
+          "7.0": 0
+        }
+      },
+      "retained_positive": {
+        "rows": 8,
+        "positive_types": {
+          "1.0": 1,
+          "2.0": 7,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "new_false_positive": {
+        "rows": 0,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      },
+      "removed_false_positive": {
+        "rows": 58,
+        "positive_types": {
+          "1.0": 0,
+          "2.0": 0,
+          "3.0": 0,
+          "4.0": 0,
+          "5.0": 0,
+          "7.0": 0
+        }
+      }
+    }
+  },
+  "night_common_threshold_optimistic_bound": {
+    "maximum_cohort_detected_with_fp_budget": 16,
+    "cohort_positives": 23,
+    "required_cohort_detected": 12,
+    "minimum_first_fold_fp_for_required": 527,
+    "inclusive_threshold_for_required_diagnostic_only": 0.9959153532981873,
+    "optimistic_global_fp_budget": 550,
+    "cannot_reach_required_even_with_all_other_folds_perfect": false
+  },
+  "later_fit_expansion_blocked_by_night_bound": false,
+  "common_policy_selected": false,
+  "four_goals_verified": false,
+  "past_diagnostic": {
+    "ap": 0.9345790720615821,
+    "policy": {
+      "feasible": true,
+      "threshold": 0.9979333877563477,
+      "target_precision": 0.9,
+      "max_alert_rate": 0.02
+    },
+    "diagnostic": {
+      "rows": 307971,
+      "positives": 609,
+      "precision": 0.9001996007984032,
+      "recall": 0.7405582922824302,
+      "precision_defined": true,
+      "recall_defined": true,
+      "false_positive_rate": 0.00016267463121661104,
+      "alert_count": 501,
+      "confusion": {
+        "tp": 451,
+        "fp": 50,
+        "fn": 158,
+        "tn": 307312
+      },
+      "precision_wilson_95": [
+        0.8708315944008088,
+        0.9234771791629414
+      ],
+      "recall_wilson_95": [
+        0.704314141704509,
+        0.7737866717812939
+      ],
+      "alert_rate": 0.0016267765471424257,
+      "subtypes": {
+        "1.0": {
+          "name": "갑작스러운 거래패턴의 변화",
+          "positives": 98,
+          "detected": 72,
+          "missed": 26,
+          "recall": 0.7346938775510204,
+          "recall_wilson_95": [
+            0.6396396953475812,
+            0.8120427582687727
+          ]
+        },
+        "2.0": {
+          "name": "신규 수신처 거래",
+          "positives": 319,
+          "detected": 262,
+          "missed": 57,
+          "recall": 0.8213166144200627,
+          "recall_wilson_95": [
+            0.7755308329155115,
+            0.8594557662308417
+          ]
+        },
+        "3.0": {
+          "name": "분할 거래",
+          "positives": 180,
+          "detected": 105,
+          "missed": 75,
+          "recall": 0.5833333333333334,
+          "recall_wilson_95": [
+            0.510305304279413,
+            0.6528787794003181
+          ]
+        },
+        "5.0": {
+          "name": "거액 입금 후 당일 인출",
+          "positives": 12,
+          "detected": 12,
+          "missed": 0,
+          "recall": 1.0,
+          "recall_wilson_95": [
+            0.7575059933447592,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "first_fold_target_existence": {
+    "standalone129": {
+      "distinct_thresholds_checked": 303848,
+      "eligible_thresholds": 0
+    },
+    "history142": {
+      "distinct_thresholds_checked": 362356,
+      "eligible_thresholds": 0
+    },
+    "score-linear": {
+      "distinct_thresholds_checked": 329900,
+      "eligible_thresholds": 0
+    },
+    "context-linear": {
+      "distinct_thresholds_checked": 380230,
+      "eligible_thresholds": 0
+    },
+    "context-mlp32x16": {
+      "distinct_thresholds_checked": 380230,
+      "eligible_thresholds": 0
+    },
+    "context-mlp32x16-row-uniform": {
+      "distinct_thresholds_checked": 380231,
+      "eligible_thresholds": 0
+    },
+    "context-mlp32x16-relative": {
+      "distinct_thresholds_checked": 380231,
+      "eligible_thresholds": 0
+    },
+    "context122": {
+      "distinct_thresholds_checked": 180265,
+      "eligible_thresholds": 0
+    },
+    "context128": {
+      "distinct_thresholds_checked": 175184,
+      "eligible_thresholds": 0
+    },
+    "node_half128": {
+      "distinct_thresholds_checked": 178530,
+      "eligible_thresholds": 0
+    }
+  },
+  "all_four_goals_checked": true,
+  "all_four_goals_met": false,
+  "scalar_b_added": false,
+  "native_base_margin_empty": true,
+  "numeric_training": {
+    "margin_sha256": "068b4a16f42e43d96a4d1e87081585607bc7aac0896ef0129572ac9a911dac38",
+    "score_sha256": "a55420c605b45154be04cd25a2898a2068ce96d6c51d73a89773a4a46c2d368c",
+    "minimum_margin": -13.21533203125,
+    "maximum_margin": 9.052090644836426,
+    "maximum_native_probability_sigmoid_gap": 8.615749835794162e-08
+  },
+  "numeric_development": {
+    "margin_sha256": "e14ce5a3c342300cca36c9eba57da5fe4a5f010f18af592132b1b7e8c9175abf",
+    "score_sha256": "16d686508ffc53ad95775d436fc1fde6cc77c24b24f01c3f03170b2ed6caeae3",
+    "minimum_margin": -13.39495849609375,
+    "maximum_margin": 9.218413352966309,
+    "maximum_native_probability_sigmoid_gap": 8.710261900635174e-08
+  },
+  "development_unknown_categories": {
+    "time_bucket": 0,
+    "fund_code": 0,
+    "channel_code": 0,
+    "same_institution": 0,
+    "day_of_week": 0
+  },
+  "development_matrix_signature": {
+    "original_full_encoded_sha256": "dba4ebd5320cdbc88ff60b2a964a90a257cb69c72d051e8851e74ac209da4a34",
+    "expanded_encoded_sha256": "a8a3bd97869a0fb4c4c96f034633237cbcd7aad0e44536c13b9b6aec5e61391f",
+    "scaled_amount_sha256": "c81b1cc204e3beef7a12742c76aa3a56a1b4ce19a266ea04f84b808b4d611747",
+    "native_margin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_weights_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "labels_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "full_saved_outputs_exact": true,
+  "tree_component_completed": true,
+  "training_seconds": 10.311717600532575,
+  "seconds": 46.931
+}

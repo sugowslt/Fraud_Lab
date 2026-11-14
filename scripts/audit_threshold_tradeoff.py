@@ -32,11 +32,11 @@ def operating_metrics(labels: np.ndarray, scores: np.ndarray, threshold: float) 
 def evaluate(kind: str, loader) -> dict:
     artifact = load_artifact(kind)
     mappings = artifact["mappings"]
-    x_tune, y_tune, _, _ = loader(
+    x_tune, y_tune, *_ = loader(
         "training", mappings, sample_rate=1.0, seed=42,
         fit=False, select=lambda period: period == (2023, 4),
     )
-    x_validation, y_validation, _, _ = loader(
+    x_validation, y_validation, *_ = loader(
         "validation", mappings, sample_rate=1.0, seed=42,
         fit=False, select=lambda period: period[0] == 2024,
     )

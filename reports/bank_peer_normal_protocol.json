@@ -1,0 +1,202 @@
+{
+  "protocol_id": "bank-peer-normal-past-only-20261007",
+  "stage_at_freeze": "planned_not_trained",
+  "training_started_at_freeze": false,
+  "peer_input_protocol_sha256": "8ca339e345ec05193381c2f126ab4d72112dc08003940b191e4aa0326c4a8c7f",
+  "error_audit_sha256": "7a65a9ada68c99c66b5d7ad7e801b44393f2c5cf8828f6b92c3b7228004454ec",
+  "error_verification_sha256": "14b65d1a612270ffd6c7a0929a64273d77a226bf28029229e01be1258771fbcf",
+  "peer_feature_code_sha256": "e89b1c6e7a519ca014bada3b037f874656ee64fbdb4802aa22a64618be40f11a",
+  "peer_cache_sha256": "1575a1ba7c25170476141ee909f634a6485b74f7c1939ad60e514dd6db132c7c",
+  "copula_reference_code_sha256": "a6348611dc93707fd2a456fb93472c266b89e9e17eebe83b4b5d29f00e50d2b7",
+  "targets": {
+    "precision": 0.9,
+    "recall": 0.8,
+    "each_observed_type_recall": 0.5,
+    "maximum_alert_rate": 0.02
+  },
+  "folds": [
+    {
+      "fold": {
+        "id": "2022Q1",
+        "fit_end": "20211231",
+        "development_start": "20220101",
+        "development_end": "20220331",
+        "observed_type4_positives": 18,
+        "observed_type7_positives": 23
+      },
+      "fit_rows": 400340,
+      "normal_fit_rows": 399640,
+      "positive_rows_not_used_to_fit_normal_reference": 700,
+      "target_sha256": "02f893147bb010336538c4e4f402dfcbcd179fb2420c71bc35dc427d5305301b",
+      "classifier194_record_sha256": "7d436cb58a6ee481155a35a6ec8897f8c9a7266c3a86cfd4906f44708dccfb8b",
+      "classifier142_record_sha256": "8e56aea46a669a6e6c5d0ead36239253b17b2a3b0a4ebde74f4951ba40fc1701"
+    },
+    {
+      "fold": {
+        "id": "2022Q4",
+        "fit_end": "20220930",
+        "development_start": "20221001",
+        "development_end": "20221231",
+        "observed_type4_positives": 271,
+        "observed_type7_positives": 0
+      },
+      "fit_rows": 1402810,
+      "normal_fit_rows": 1398552,
+      "positive_rows_not_used_to_fit_normal_reference": 4258,
+      "target_sha256": "1be6d7b3c79d36bb0c0c383e7f55ac733b5b032b8df155705457d5a2d0d7915d",
+      "classifier194_record_sha256": "0099aa53980bd53a7a4085a547fb8ffa8fb221d4f350a629af8241e2dc30b886",
+      "classifier142_record_sha256": "f317ca3be29bae893fe3080e5b9941df09d42a31a23ed1bd07077017cbe38d74"
+    },
+    {
+      "fold": {
+        "id": "2023Q2",
+        "fit_end": "20230331",
+        "development_start": "20230401",
+        "development_end": "20230630",
+        "observed_type4_positives": 8,
+        "observed_type7_positives": 0
+      },
+      "fit_rows": 2004681,
+      "normal_fit_rows": 1998311,
+      "positive_rows_not_used_to_fit_normal_reference": 6370,
+      "target_sha256": "a61131dec27630d19160d8635ffb423c37c07243865b17405eae94354f727e40",
+      "classifier194_record_sha256": "ccde5781a88a409cf8524d203a83ba043e8f8cad6e1e1e025f1515306e8a3624",
+      "classifier142_record_sha256": "f0d697390a37a3b42721a3f811ccde407f3bb2dda23f9155c12f4085d127b29f"
+    },
+    {
+      "fold": {
+        "id": "2023Q4",
+        "fit_end": "20230930",
+        "development_start": "20231001",
+        "development_end": "20231231",
+        "observed_type4_positives": 0,
+        "observed_type7_positives": 0
+      },
+      "fit_rows": 2679830,
+      "normal_fit_rows": 2671115,
+      "positive_rows_not_used_to_fit_normal_reference": 8715,
+      "target_sha256": "0413275eb3c5b20afa7da9e654e8ba5e249a056ef73f6b6676e7cbb03240f83c",
+      "classifier194_record_sha256": "35815f4bc69b11f154927b8c6a36cb60577491dd7b3bd7f979374e76e1dab2f2",
+      "classifier142_record_sha256": "11f232c291fc5b527e5abd0898f7c52519b03d184c26621a13bc4bf58d2ae993"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "peer-normal18",
+      "feature_names": [
+        "v5_recipient_all_windows_count_log_zscore",
+        "v5_recipient_all_windows_amount_log_zscore",
+        "v5_recipient_all_windows_parties_log_zscore",
+        "v5_recipient_same_hour_windows_count_log_zscore",
+        "v5_recipient_same_hour_windows_amount_log_zscore",
+        "v5_recipient_same_hour_windows_parties_log_zscore",
+        "v5_peer_all_windows_count_log_zscore",
+        "v5_peer_all_windows_amount_log_zscore",
+        "v5_peer_all_windows_parties_log_zscore",
+        "v5_peer_same_hour_windows_count_log_zscore",
+        "v5_peer_same_hour_windows_amount_log_zscore",
+        "v5_peer_same_hour_windows_parties_log_zscore",
+        "v5_current_sender_count_percentile",
+        "v5_current_sender_amount_percentile",
+        "v5_current_sender_parties_percentile",
+        "v5_current_recipient_count_percentile",
+        "v5_current_recipient_amount_percentile",
+        "v5_current_recipient_parties_percentile"
+      ],
+      "next_substage": "27-13"
+    },
+    {
+      "id": "peer-normal12-no-amount",
+      "feature_names": [
+        "v5_recipient_all_windows_count_log_zscore",
+        "v5_recipient_all_windows_parties_log_zscore",
+        "v5_recipient_same_hour_windows_count_log_zscore",
+        "v5_recipient_same_hour_windows_parties_log_zscore",
+        "v5_peer_all_windows_count_log_zscore",
+        "v5_peer_all_windows_parties_log_zscore",
+        "v5_peer_same_hour_windows_count_log_zscore",
+        "v5_peer_same_hour_windows_parties_log_zscore",
+        "v5_current_sender_count_percentile",
+        "v5_current_sender_parties_percentile",
+        "v5_current_recipient_count_percentile",
+        "v5_current_recipient_parties_percentile"
+      ],
+      "next_substage": "27-14"
+    }
+  ],
+  "fit_policy": "Every earlier normal-labelled row for the normal reference, with zero sampling and no clipping. All earlier positive and negative rows remain in history inputs and in the saved supervised classifiers. Model boundaries and targets are unchanged; no 2024 use.",
+  "source": "AIHub71925 synthetic labels, not verified real fraud. Complete three-hour windows; current-peer ranks are unavailable before window close. No exact transaction-order or concurrency claim.",
+  "method": {
+    "algorithm": "Gaussian-rank joint normal reference on new peer comparisons; not refitting the prior eight-feature normal models",
+    "rank": "Exact marginal midrank ndtri((less + 0.5*equal + 0.5)/(N+1)); ties retained, original joint row alignment retained, no clipping.",
+    "availability_flags": [
+      "v5_recipient_all_windows_cold",
+      "v5_recipient_same_hour_windows_cold",
+      "v5_peer_all_windows_cold",
+      "v5_peer_same_hour_windows_cold"
+    ],
+    "availability_policy": "Partition earlier normal rows by the four known binary reference-absence flags. Within a partition, exclude the three z-score inputs of each absent reference, or two for the amount-free control. Never interpret an unavailable reference encoded as zero as observed normal history.",
+    "global_reference": "Learn sorted marginals and regularized joint distance on all normal rows of each availability partition. Also fit a current-peer-only reference from every past normal row for unseen availability partitions.",
+    "local_context": [
+      "time_bucket",
+      "channel_code",
+      "v3_sender_cold_start"
+    ],
+    "local_reference": "Rank using the partition global marginals. Learn local-context joint mean and second moments from aligned past normal rows; shrink toward the partition global moments with Nlocal/(Nlocal+500). Fit empirical distances for each fitted ellipse.",
+    "covariance_diagonal_ridge": 0.001,
+    "shrinkage_normal_rows": 500,
+    "tail": "Inclusive upper distance tail (N-count_less+1)/(N+1). Combine local and partition global tails with Nlocal/(Nlocal+500); novelty=-log(tail).",
+    "fallback": "Unseen local context uses the fitted partition global reference. Unseen availability partition uses the current-peer-only reference learned from all earlier normal rows (six inputs, or four for no-amount). Record fallback row counts by fold and cohort.",
+    "output_limit": "Normal-distance novelty is not a fraud probability or a calibrated p-value. One regularized ellipse per availability/context is a modeling assumption, not evidence of an optimal or universally suitable boundary."
+  },
+  "selection": {
+    "supervised_controls": [
+      "saved-window-history-142",
+      "saved-peer-context-194"
+    ],
+    "novelty_tail_levels": [
+      0.1,
+      0.05,
+      0.02,
+      0.01,
+      0.005,
+      0.002,
+      0.001,
+      0.0005,
+      0.0002,
+      0.0001,
+      5e-05,
+      2e-05,
+      1e-05,
+      5e-06,
+      2e-06,
+      1e-06
+    ],
+    "policy": "For each declared normal configuration and each saved supervised control, evaluate supervised>=a OR novelty>=b. Include disabled novelty and disabled supervision. For each frozen b examine every distinct supervised score with inclusive ties. No account identity, anomaly type or fixed night-hour rule enters prediction.",
+    "eligibility": "All four targets apply to the same full 1337000-row pooled development population, including all observed anomaly types. No eligible policy means selected_policy=null. Compare matched alert budgets and hard cohorts without excluding failed types.",
+    "diagnostic": "Keep 142 and194 controls and standalone normal scores, report all folds, AP, precision/recall/counts, cold and every observed type, gained/lost alerts and fallback counts. Per-fold optimized thresholds are diagnostics only, not deployed common policies.",
+    "limit": "Declared finite novelty grid only; not exhaustive continuous two-dimensional policy optimization. Reused past development labels after inspecting errors; not pre-registration or independent validation."
+  },
+  "verification_requirements": [
+    "Feature names and availability dimensions exactly match this protocol and the signed194 input cache.",
+    "Normal fit counts equal all original pre-boundary normal rows; no future rows, sampled rows or shuffled joint-column alignment.",
+    "Hand-calculated ranks, ties, covariance distances and tails; absent/unseen reference, categorical context, finite/singular input and deterministic fallback tests.",
+    "Numeric artifacts without pickle; metadata, shapes, schema, checksums, finite values and actual fit boundaries validated. Save/reload full development predictions must agree.",
+    "Preserve exact original target, feature, classifier and protocol signatures; independently recount union predictions and target eligibility.",
+    "At most one heavy fit at a time, check actual usage windows between fits, save each completed fold and stop safely at two percent remaining."
+  ],
+  "planned_new_normal_fits": 8,
+  "new_models_fit_at_freeze": 0,
+  "phase_numbers_unchanged": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "promotion_policy": "No model promotion until every research target passes and phase28 independent verified-label validation passes. New independent labels remain required; prior viewed2024 data is not a fresh blind test.",
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "performance_improvement_claim": null
+}

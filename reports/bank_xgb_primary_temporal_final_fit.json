@@ -1,0 +1,41 @@
+{
+  "stage": "completed_fit",
+  "signature": {
+    "plan_sha256": "b61dcad7e603be87e64df27bfbea5236187554d281409c345e031f4f4b133a83",
+    "fit_id": "final",
+    "block": "full-fit",
+    "rounds": 200,
+    "selection_sha256": "dce90e97f3f4c88f713a2a973a0143b68c3a93a5e7adc7723a80a66acef950cb",
+    "population": {
+      "rows": 400340,
+      "positives": 700,
+      "positive_types": {
+        "1.0": 98,
+        "2.0": 398,
+        "3.0": 188,
+        "5.0": 16
+      },
+      "feature_sha256": "11fc6fd3dc89514cc76bcbe259ca4ca7f40f1b3bdf8560bf66fea0518d8d0cdf",
+      "target_sha256": "9751a4d8377d82405b34da4ae595f3be591362f425a2dbc6f4f72f7db544eba4"
+    }
+  },
+  "fit_id": "final",
+  "completed_rounds": 200,
+  "fit_started": true,
+  "new_research_fits": 1,
+  "fit_sample_rate": 1.0,
+  "training_segments": [
+    {
+      "start_round": 0,
+      "end_round": 200,
+      "seconds": 10.976
+    }
+  ],
+  "checkpoint_sha256": "49fc129118db7da62c57839f9faa46fdf9655bd1578458a54531a5cf10e726ef",
+  "artifact_path": "models/bank_window_candidates/xgb-primary-temporal/final.ubj",
+  "artifact_sha256": "49fc129118db7da62c57839f9faa46fdf9655bd1578458a54531a5cf10e726ef",
+  "native_config_path": "models/bank_window_candidates/xgb-primary-temporal/final-native-config.json",
+  "native_config_sha256": "5695f708e7264b8604fa56a11e3cf601ffa5b9828f5362511622e04ea993e0ed",
+  "fit_prediction_sha256": "465eedf3392ff6f6b21ce0ae66fda92e8f81fc353f085cc9f2517adf57a41344",
+  "serialized_predictions_verified": true
+}

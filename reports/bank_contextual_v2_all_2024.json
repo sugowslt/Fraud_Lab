@@ -1,0 +1,1375 @@
+{
+  "model_version": "bank-context-v2-candidate-55a5324717a6",
+  "artifact_sha256": "55a5324717a630f1188d4955402ecdfd8fc335e2bc4840f872d5c0561d54fc8f",
+  "feature_schema_version": "bank-context-v2-candidate",
+  "selection_and_threshold": "Frozen 2023Q4 selection; no refit, selection, or threshold adjustment using any 2024 labels or scores.",
+  "evaluation_scope": "All 2024 rows of official training and validation partitions; retrospective synthetic-label evaluation, previously examined, not a blinded or real-fraud test.",
+  "observed_history_sources": "Earlier raw rows from both partitions, including 2024 training observations, with labels excluded and same-bucket/future events excluded.",
+  "matrix_counts": {
+    "validation": 1431700
+  },
+  "source_manifest": [
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+      "bytes": 5587928,
+      "sha256": "b45bc854d7cac9920594743aa0d38b84096e327e10b67d07e7d098b34e25f7d3"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+      "bytes": 18656936,
+      "sha256": "f03d6eee1ddbe78e87a4e35be0aa6d5ba51587d4184a6be8b3ae64310590d4db"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+      "bytes": 23336151,
+      "sha256": "30613b69f3287928543e86548d74619425629860c5c23240d7662ca45e088f43"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+      "bytes": 17492982,
+      "sha256": "fe0953e37103951fe866cc36db3801b191e34e781c3e7c437e700cd87c9eac10"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+      "bytes": 19924525,
+      "sha256": "d5fbb12c006504fa11e4e47a93b46531a1d19839ec2c8410e7ee3768604049ff"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+      "bytes": 17734519,
+      "sha256": "2df2b335faed8e37d74be91b4f0c4d3f2639ebdbb7cedb15aff897acea937457"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+      "bytes": 18706719,
+      "sha256": "fad53a94c8042c7c42c967c193b0dfad917350eef700d5f58284fe98dd0508ac"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+      "bytes": 20340346,
+      "sha256": "da804da5e0c290ce8fd03ea47784135e03898764f2b1ba6908ed12327fbeb552"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+      "bytes": 20529520,
+      "sha256": "811b561c86888dda0c5fab286678a5d93c473f916853893d430be92dfb9e0b04"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+      "bytes": 19564085,
+      "sha256": "b59d2cfd4c683bc3d1203341f22265a14c237ca8abdefa6b92d79cc0f3cca7fb"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+      "bytes": 22459446,
+      "sha256": "600cba06b5109bd8caa57517ed12fa39f0aa685e142c281bc89cbad7fd550560"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+      "bytes": 24286322,
+      "sha256": "88623e3209e5ee11b9d61c92570c92f330dd928673dca324f280b5df0877297c"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+      "bytes": 22089376,
+      "sha256": "ac2cee99844f19cc816793c77041d9131db5ca568d218624c836dd8172f449f6"
+    },
+    {
+      "split": "training",
+      "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+      "bytes": 17891603,
+      "sha256": "6360d8b96f73d49181e02e4714d9943aee688a5d8eef0ecd03077ca589a3df1a"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2021_3분기.csv",
+      "bytes": 702990,
+      "sha256": "016e00aee8b9d1862c0185dd6000be4685471f19d94d5ea4d796ada64ad27439"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2021_4분기.csv",
+      "bytes": 2302783,
+      "sha256": "9d37b56a32f4a4e0eac435acba42079331e7be06977ecf8c9cc69539a0805610"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2022_1분기.csv",
+      "bytes": 2920859,
+      "sha256": "4827eb2cc8a637c7dbe190e008c64b3c5e78b8ebac82588fc49b9c2d9abd56a8"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2022_2분기.csv",
+      "bytes": 2189505,
+      "sha256": "89b095c391e0c39f3cb76721154dfc26c3e182a8a84b8a84e645a8345dfa6161"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2022_3분기.csv",
+      "bytes": 2464749,
+      "sha256": "c5ea4e8377da5a152473b8f35a3b487a1f68cec5bc58e782e651ae5655160a4f"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2022_4분기.csv",
+      "bytes": 2220793,
+      "sha256": "d04d50d08d09bf1d5c434b1cfae29f10bbd551ffdbdcba19ab0b4fef619ef265"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2023_1분기.csv",
+      "bytes": 2344508,
+      "sha256": "ba1a1f3e0c0d645a8c4f2cb304dd1327b2b420bf23951e5c77edee5c8a354989"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2023_2분기.csv",
+      "bytes": 2549137,
+      "sha256": "4220562fad9c928788029af682482dd1c83b6baacd0dc3fa795fd51c0d73eff5"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2023_3분기.csv",
+      "bytes": 2567196,
+      "sha256": "9eac8e76257c2ed34f87f458034b40be9fdc9276608613552cb7d0e6608f50c0"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2023_4분기.csv",
+      "bytes": 2451034,
+      "sha256": "d0461a2cb014551959285f57db15d286b72188971e59c7b6385de1cf1247701b"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2024_1분기.csv",
+      "bytes": 2800901,
+      "sha256": "793f6fa219d6cd54dfe68f8066aae84c50ea1c85ba128e6eff5ce8c701de9d2b"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2024_2분기.csv",
+      "bytes": 3038822,
+      "sha256": "889395655013baa928dba8a4f0727c30606ec33bddb527c673e57257c376521b"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2024_3분기.csv",
+      "bytes": 2780284,
+      "sha256": "cdcefce90f97ed5c209c3e6e36aa06a8301282632ada7d1bff0fc5e7a3a0645e"
+    },
+    {
+      "split": "validation",
+      "file": "21-2_전자금융공동망_데이터_2024_4분기.csv",
+      "bytes": 2243608,
+      "sha256": "30b5b6a082f244ebaf67f4b8e5e852b2f56d03d717c5c48790a75a13c3718b62"
+    }
+  ],
+  "retrospective_pattern_availability": {
+    "label_1/type_2.0": {
+      "rows": 4295,
+      "with_prior_same_day_outflow": 188,
+      "with_prior_same_day_inflow": 0,
+      "same_bucket_sender_siblings": 587
+    },
+    "label_0/type_normal": {
+      "rows": 1425064,
+      "with_prior_same_day_outflow": 109803,
+      "with_prior_same_day_inflow": 0,
+      "same_bucket_sender_siblings": 271847
+    },
+    "label_1/type_1.0": {
+      "rows": 955,
+      "with_prior_same_day_outflow": 152,
+      "with_prior_same_day_inflow": 0,
+      "same_bucket_sender_siblings": 340
+    },
+    "label_1/type_3.0": {
+      "rows": 732,
+      "with_prior_same_day_outflow": 59,
+      "with_prior_same_day_inflow": 0,
+      "same_bucket_sender_siblings": 732
+    },
+    "label_1/type_5.0": {
+      "rows": 80,
+      "with_prior_same_day_outflow": 9,
+      "with_prior_same_day_inflow": 72,
+      "same_bucket_sender_siblings": 14
+    },
+    "label_1/type_4.0": {
+      "rows": 564,
+      "with_prior_same_day_outflow": 63,
+      "with_prior_same_day_inflow": 0,
+      "same_bucket_sender_siblings": 564
+    },
+    "label_1/type_7.0": {
+      "rows": 10,
+      "with_prior_same_day_outflow": 6,
+      "with_prior_same_day_inflow": 0,
+      "same_bucket_sender_siblings": 10
+    }
+  },
+  "evaluation": {
+    "tuning": {
+      "rows": 322576,
+      "positives": 1824,
+      "prevalence": 0.005654481424532514,
+      "average_precision": 0.8335282626892236,
+      "roc_auc": 0.9985844514705136,
+      "threshold": 0.4111204066353864,
+      "alert_rate": 0.005490179058578444,
+      "precision": 0.7515527950310559,
+      "recall": 0.7297149122807017,
+      "confusion": {
+        "tn": 320312,
+        "fp": 440,
+        "fn": 493,
+        "tp": 1331
+      },
+      "precision_wilson_95": [
+        0.7308977674862631,
+        0.7711189031137302
+      ],
+      "recall_wilson_95": [
+        0.708866941138076,
+        0.7495973288105165
+      ]
+    },
+    "validation": {
+      "rows": 1431700,
+      "positives": 6636,
+      "prevalence": 0.00463504924215967,
+      "average_precision": 0.816656320383425,
+      "roc_auc": 0.9987999381016981,
+      "threshold": 0.4111204066353864,
+      "alert_rate": 0.0044883704686736045,
+      "precision": 0.725645813881108,
+      "recall": 0.7026823387582881,
+      "confusion": {
+        "tn": 1423301,
+        "fp": 1763,
+        "fn": 1973,
+        "tp": 4663
+      },
+      "precision_wilson_95": [
+        0.714604155104024,
+        0.7364178519816521
+      ],
+      "recall_wilson_95": [
+        0.6915703667431616,
+        0.7135597883490914
+      ]
+    },
+    "matched_legacy_alert_count": {
+      "count": 11910,
+      "candidate": {
+        "alerts": 11910,
+        "tp": 5978,
+        "fp": 5932,
+        "precision": 0.5019311502938707,
+        "recall": 0.9008438818565401
+      },
+      "legacy": {
+        "alerts": 11910,
+        "tp": 5415,
+        "fp": 6495,
+        "precision": 0.45465994962216627,
+        "recall": 0.816003616636528
+      },
+      "amount_only": {
+        "alerts": 11910,
+        "tp": 5013,
+        "fp": 6897,
+        "precision": 0.4209068010075567,
+        "recall": 0.7554249547920434
+      }
+    },
+    "high_amount_matched_legacy_alert_count": {
+      "count": 11910,
+      "candidate": {
+        "alerts": 11910,
+        "tp": 5978,
+        "fp": 5932,
+        "precision": 0.5019311502938707,
+        "recall": 0.9008438818565401
+      },
+      "legacy": {
+        "alerts": 11910,
+        "tp": 5415,
+        "fp": 6495,
+        "precision": 0.45465994962216627,
+        "recall": 0.816003616636528
+      },
+      "amount_only": {
+        "alerts": 11910,
+        "tp": 5013,
+        "fp": 6897,
+        "precision": 0.4209068010075567,
+        "recall": 0.7554249547920434
+      }
+    },
+    "amount_only_reference": {
+      "average_precision": 0.4507700971764889,
+      "high_amount_average_precision": 0.4507700971764889
+    },
+    "same_amount_discrimination": {
+      "mixed_label_amount_values": 22,
+      "rows": 16941,
+      "positives": 6636,
+      "positive_negative_pairs": 12069498,
+      "candidate_within_amount_auc": 0.8312321688938512,
+      "legacy_within_amount_auc": 0.602182584561512,
+      "amount_only_within_amount_auc": 0.5,
+      "interpretation": "Pairwise rank discrimination among transactions with the same amount; retrospective 2024 synthetic validation."
+    },
+    "amount_bands": {
+      "below_100k": {
+        "rows": 960206,
+        "positives": 0,
+        "average_precision": null,
+        "roc_auc": null,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion": {
+          "tn": 960206,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "precision_wilson_95": null,
+        "recall_wilson_95": null
+      },
+      "100k_to_below_1m": {
+        "rows": 446896,
+        "positives": 0,
+        "average_precision": null,
+        "roc_auc": null,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion": {
+          "tn": 446896,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "precision_wilson_95": null,
+        "recall_wilson_95": null
+      },
+      "1m_to_below_2m": {
+        "rows": 7657,
+        "positives": 0,
+        "average_precision": null,
+        "roc_auc": null,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion": {
+          "tn": 7657,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "precision_wilson_95": null,
+        "recall_wilson_95": null
+      },
+      "2m_to_below_5m": {
+        "rows": 6104,
+        "positives": 1969,
+        "prevalence": 0.3225753604193971,
+        "average_precision": 0.746652456884868,
+        "roc_auc": 0.8195264815032028,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.29357798165137616,
+        "precision": 0.6729910714285714,
+        "recall": 0.6124936515997969,
+        "confusion": {
+          "tn": 3549,
+          "fp": 586,
+          "fn": 763,
+          "tp": 1206
+        },
+        "precision_wilson_95": [
+          0.6509209302355485,
+          0.6943211271602896
+        ],
+        "recall_wilson_95": [
+          0.5907757811239532,
+          0.6337734334210473
+        ]
+      },
+      "5m_plus": {
+        "rows": 10837,
+        "positives": 4667,
+        "prevalence": 0.43065424010334963,
+        "average_precision": 0.8425507208357613,
+        "roc_auc": 0.8382649444928512,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.42760911691427517,
+        "precision": 0.746007768666379,
+        "recall": 0.7407328047996572,
+        "confusion": {
+          "tn": 4993,
+          "fp": 1177,
+          "fn": 1210,
+          "tp": 3457
+        },
+        "precision_wilson_95": [
+          0.7332746270085073,
+          0.75833338077789
+        ],
+        "recall_wilson_95": [
+          0.7279655788993019,
+          0.7531040570132234
+        ]
+      }
+    },
+    "quarter": {
+      "2024Q1": {
+        "rows": 370399,
+        "positives": 2123,
+        "prevalence": 0.005731656942918313,
+        "average_precision": 0.8046514200782975,
+        "roc_auc": 0.9984050117248329,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.005631764664591427,
+        "precision": 0.6989453499520614,
+        "recall": 0.6867640131888837,
+        "confusion": {
+          "tn": 367648,
+          "fp": 628,
+          "fn": 665,
+          "tp": 1458
+        },
+        "precision_wilson_95": [
+          0.6789093668119573,
+          0.7182499471143594
+        ],
+        "recall_wilson_95": [
+          0.6667122771829233,
+          0.7061410902889091
+        ]
+      },
+      "2024Q2": {
+        "rows": 400879,
+        "positives": 1899,
+        "prevalence": 0.004737090244188396,
+        "average_precision": 0.809944309883458,
+        "roc_auc": 0.998771890701489,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.004619847884274307,
+        "precision": 0.7267818574514039,
+        "recall": 0.708794102159031,
+        "confusion": {
+          "tn": 398474,
+          "fp": 506,
+          "fn": 553,
+          "tp": 1346
+        },
+        "precision_wilson_95": [
+          0.7060332339886163,
+          0.7465916365290318
+        ],
+        "recall_wilson_95": [
+          0.6879552329040803,
+          0.72878994380206
+        ]
+      },
+      "2024Q3": {
+        "rows": 365276,
+        "positives": 1190,
+        "prevalence": 0.003257810532309815,
+        "average_precision": 0.8236786989985171,
+        "roc_auc": 0.9992128879699076,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.0029183411995313134,
+        "precision": 0.7664165103189493,
+        "recall": 0.6865546218487395,
+        "confusion": {
+          "tn": 363837,
+          "fp": 249,
+          "fn": 373,
+          "tp": 817
+        },
+        "precision_wilson_95": [
+          0.7400881223399729,
+          0.7908316651826726
+        ],
+        "recall_wilson_95": [
+          0.6596331073632334,
+          0.7122755717327279
+        ]
+      },
+      "2024Q4": {
+        "rows": 295146,
+        "positives": 1424,
+        "prevalence": 0.004824730811191749,
+        "average_precision": 0.8397786515498511,
+        "roc_auc": 0.9988713590696362,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.00481795450387266,
+        "precision": 0.7327707454289732,
+        "recall": 0.7317415730337079,
+        "confusion": {
+          "tn": 293342,
+          "fp": 380,
+          "fn": 382,
+          "tp": 1042
+        },
+        "precision_wilson_95": [
+          0.7091662498635871,
+          0.7551209932269152
+        ],
+        "recall_wilson_95": [
+          0.7081289194988437,
+          0.7541072734081181
+        ]
+      }
+    },
+    "anomaly_type": {
+      "1.0": {
+        "positives": 955,
+        "detected": 667,
+        "recall": 0.6984293193717277,
+        "recall_wilson_95": [
+          0.6685745125587153,
+          0.7266941697802218
+        ]
+      },
+      "2.0": {
+        "positives": 4295,
+        "detected": 3630,
+        "recall": 0.8451688009313155,
+        "recall_wilson_95": [
+          0.8340422831349218,
+          0.8556784307835189
+        ]
+      },
+      "3.0": {
+        "positives": 732,
+        "detected": 170,
+        "recall": 0.23224043715846995,
+        "recall_wilson_95": [
+          0.20309660093855778,
+          0.26417994987139
+        ]
+      },
+      "4.0": {
+        "positives": 564,
+        "detected": 120,
+        "recall": 0.2127659574468085,
+        "recall_wilson_95": [
+          0.18099124733410316,
+          0.24842695563950418
+        ]
+      },
+      "5.0": {
+        "positives": 80,
+        "detected": 76,
+        "recall": 0.95,
+        "recall_wilson_95": [
+          0.8783772379535698,
+          0.9803864454644556
+        ]
+      },
+      "7.0": {
+        "positives": 10,
+        "detected": 0,
+        "recall": 0.0,
+        "recall_wilson_95": [
+          0.0,
+          0.2775327998628892
+        ]
+      }
+    },
+    "calibration": {
+      "tuning": {
+        "brier": 0.002052865457682601,
+        "expected_calibration_error": 0.0005400337022006973,
+        "fixed_score_bins": [
+          {
+            "score_from": 0.0,
+            "score_to": 0.001,
+            "rows": 317375,
+            "positives": 0,
+            "mean_model_score": 1.246594882605695e-06,
+            "observed_label_rate": 0.0,
+            "observed_label_rate_wilson_95": [
+              0.0,
+              1.2103701693020855e-05
+            ]
+          },
+          {
+            "score_from": 0.001,
+            "score_to": 0.01,
+            "rows": 70,
+            "positives": 4,
+            "mean_model_score": 0.006164277858489847,
+            "observed_label_rate": 0.05714285714285714,
+            "observed_label_rate_wilson_95": [
+              0.02244377910071125,
+              0.1379195047483823
+            ]
+          },
+          {
+            "score_from": 0.01,
+            "score_to": 0.05,
+            "rows": 766,
+            "positives": 57,
+            "mean_model_score": 0.03253746168215506,
+            "observed_label_rate": 0.07441253263707572,
+            "observed_label_rate_wilson_95": [
+              0.057876250416763544,
+              0.09519612243415211
+            ]
+          },
+          {
+            "score_from": 0.05,
+            "score_to": 0.1,
+            "rows": 876,
+            "positives": 95,
+            "mean_model_score": 0.07289236257539325,
+            "observed_label_rate": 0.10844748858447488,
+            "observed_label_rate_wilson_95": [
+              0.08953995344008914,
+              0.1307741234624835
+            ]
+          },
+          {
+            "score_from": 0.1,
+            "score_to": 0.2,
+            "rows": 861,
+            "positives": 133,
+            "mean_model_score": 0.14478965756295065,
+            "observed_label_rate": 0.15447154471544716,
+            "observed_label_rate_wilson_95": [
+              0.1318712721350826,
+              0.1801413586986108
+            ]
+          },
+          {
+            "score_from": 0.2,
+            "score_to": 0.4,
+            "rows": 827,
+            "positives": 197,
+            "mean_model_score": 0.28958955639156925,
+            "observed_label_rate": 0.23821039903264812,
+            "observed_label_rate_wilson_95": [
+              0.21042963369807238,
+              0.26841197272031087
+            ]
+          },
+          {
+            "score_from": 0.4,
+            "score_to": 0.6,
+            "rows": 477,
+            "positives": 210,
+            "mean_model_score": 0.49382282642409936,
+            "observed_label_rate": 0.44025157232704404,
+            "observed_label_rate_wilson_95": [
+              0.39635586627737496,
+              0.4851019428312707
+            ]
+          },
+          {
+            "score_from": 0.6,
+            "score_to": 0.8,
+            "rows": 375,
+            "positives": 236,
+            "mean_model_score": 0.6887207268588456,
+            "observed_label_rate": 0.6293333333333333,
+            "observed_label_rate_wilson_95": [
+              0.5793689268695744,
+              0.6766748554079881
+            ]
+          },
+          {
+            "score_from": 0.8,
+            "score_to": 0.95,
+            "rows": 320,
+            "positives": 279,
+            "mean_model_score": 0.8957134364575584,
+            "observed_label_rate": 0.871875,
+            "observed_label_rate_wilson_95": [
+              0.8307953978905382,
+              0.904132121478675
+            ]
+          },
+          {
+            "score_from": 0.95,
+            "score_to": 1.0,
+            "rows": 629,
+            "positives": 613,
+            "mean_model_score": 0.9757336244324105,
+            "observed_label_rate": 0.9745627980922098,
+            "observed_label_rate_wilson_95": [
+              0.9590813692081178,
+              0.9842828678829775
+            ]
+          }
+        ],
+        "interpretation": "Model score is not a verified fraud probability; calibration is retrospective on synthetic labels."
+      },
+      "validation": {
+        "brier": 0.0017964678713581518,
+        "expected_calibration_error": 0.0005639393430139076,
+        "fixed_score_bins": [
+          {
+            "score_from": 0.0,
+            "score_to": 0.001,
+            "rows": 1414759,
+            "positives": 0,
+            "mean_model_score": 1.2566579979341776e-06,
+            "observed_label_rate": 0.0,
+            "observed_label_rate_wilson_95": [
+              0.0,
+              2.7152669748754767e-06
+            ]
+          },
+          {
+            "score_from": 0.001,
+            "score_to": 0.01,
+            "rows": 274,
+            "positives": 18,
+            "mean_model_score": 0.0063113294066098405,
+            "observed_label_rate": 0.06569343065693431,
+            "observed_label_rate_wilson_95": [
+              0.04195475812200147,
+              0.10144161976127888
+            ]
+          },
+          {
+            "score_from": 0.01,
+            "score_to": 0.05,
+            "rows": 2140,
+            "positives": 308,
+            "mean_model_score": 0.032670166781142936,
+            "observed_label_rate": 0.14392523364485982,
+            "observed_label_rate_wilson_95": [
+              0.1296910384850736,
+              0.15943549942676563
+            ]
+          },
+          {
+            "score_from": 0.05,
+            "score_to": 0.1,
+            "rows": 2455,
+            "positives": 314,
+            "mean_model_score": 0.07272929898190357,
+            "observed_label_rate": 0.12790224032586558,
+            "observed_label_rate_wilson_95": [
+              0.11526984766357216,
+              0.14169729291967517
+            ]
+          },
+          {
+            "score_from": 0.1,
+            "score_to": 0.2,
+            "rows": 2786,
+            "positives": 484,
+            "mean_model_score": 0.14433354387895292,
+            "observed_label_rate": 0.17372577171572146,
+            "observed_label_rate_wilson_95": [
+              0.1601089177170622,
+              0.18824114918297785
+            ]
+          },
+          {
+            "score_from": 0.2,
+            "score_to": 0.4,
+            "rows": 2745,
+            "positives": 807,
+            "mean_model_score": 0.28851610461675475,
+            "observed_label_rate": 0.2939890710382514,
+            "observed_label_rate_wilson_95": [
+              0.2772433620547068,
+              0.31131057350575997
+            ]
+          },
+          {
+            "score_from": 0.4,
+            "score_to": 0.6,
+            "rows": 1784,
+            "positives": 788,
+            "mean_model_score": 0.4982551261521855,
+            "observed_label_rate": 0.44170403587443946,
+            "observed_label_rate_wilson_95": [
+              0.4188102147556096,
+              0.4648483731053062
+            ]
+          },
+          {
+            "score_from": 0.6,
+            "score_to": 0.8,
+            "rows": 1447,
+            "positives": 856,
+            "mean_model_score": 0.6937417120096327,
+            "observed_label_rate": 0.5915687629578438,
+            "observed_label_rate_wilson_95": [
+              0.5660321583379496,
+              0.6166204660331537
+            ]
+          },
+          {
+            "score_from": 0.8,
+            "score_to": 0.95,
+            "rows": 1157,
+            "positives": 966,
+            "mean_model_score": 0.887988999415214,
+            "observed_label_rate": 0.8349178910976663,
+            "observed_label_rate_wilson_95": [
+              0.8124241720805437,
+              0.855194988237289
+            ]
+          },
+          {
+            "score_from": 0.95,
+            "score_to": 1.0,
+            "rows": 2153,
+            "positives": 2095,
+            "mean_model_score": 0.9771311031644481,
+            "observed_label_rate": 0.9730608453320948,
+            "observed_label_rate_wilson_95": [
+              0.9653337104657176,
+              0.9791028829933954
+            ]
+          }
+        ],
+        "interpretation": "Model score is not a verified fraud probability; calibration is retrospective on synthetic labels."
+      }
+    },
+    "missing_history_stress": {
+      "retrospective_validation": {
+        "rows": 1431700,
+        "positives": 6636,
+        "prevalence": 0.00463504924215967,
+        "average_precision": 0.41039786204137785,
+        "roc_auc": 0.9965010818718234,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion": {
+          "tn": 1425064,
+          "fp": 0,
+          "fn": 6636,
+          "tp": 0
+        },
+        "precision_wilson_95": null,
+        "recall_wilson_95": [
+          0.0,
+          0.0005785467687019756
+        ]
+      },
+      "alert_decision_changes": 6426,
+      "interpretation": "Counterfactual removal of all history from the same 2024 rows. This is an input-availability stress test; it is not an observed cold-start cohort or verified fresh-clone accuracy."
+    },
+    "official_validation_partition": {
+      "rows": 159380,
+      "positives": 725,
+      "prevalence": 0.004548876897979671,
+      "average_precision": 0.8037125030713843,
+      "roc_auc": 0.9987453235658809,
+      "threshold": 0.4111204066353864,
+      "alert_rate": 0.004454762203538713,
+      "precision": 0.7126760563380282,
+      "recall": 0.6979310344827586,
+      "confusion": {
+        "tn": 158451,
+        "fp": 204,
+        "fn": 219,
+        "tp": 506
+      },
+      "precision_wilson_95": [
+        0.6783163410563032,
+        0.7447467862926195
+      ],
+      "recall_wilson_95": [
+        0.6635372279402394,
+        0.7302383957247232
+      ]
+    },
+    "2024_training_partition": {
+      "rows": 1272320,
+      "positives": 5911,
+      "prevalence": 0.004645843812877264,
+      "average_precision": 0.8181442238163082,
+      "roc_auc": 0.9988063384910494,
+      "threshold": 0.4111204066353864,
+      "alert_rate": 0.004492580482897384,
+      "precision": 0.7272568229531141,
+      "recall": 0.7032650989680257,
+      "confusion": {
+        "tn": 1264850,
+        "fp": 1559,
+        "fn": 1754,
+        "tp": 4157
+      },
+      "precision_wilson_95": [
+        0.7155612972707079,
+        0.738647096214319
+      ],
+      "recall_wilson_95": [
+        0.6914905310489922,
+        0.7147756413801015
+      ]
+    },
+    "fixed_development_fpr": {
+      "0.001": {
+        "development_target_fpr": 0.001,
+        "threshold": 0.48606563414970255,
+        "development": {
+          "rows": 322576,
+          "positives": 1824,
+          "prevalence": 0.005654481424532514,
+          "average_precision": 0.8335282626892236,
+          "roc_auc": 0.9985844514705136,
+          "threshold": 0.48606563414970255,
+          "alert_rate": 0.004863970041168592,
+          "precision": 0.7960484384958573,
+          "recall": 0.6847587719298246,
+          "confusion": {
+            "tn": 320432,
+            "fp": 320,
+            "fn": 575,
+            "tp": 1249
+          },
+          "precision_wilson_95": [
+            0.7753991556358383,
+            0.815251602449187
+          ],
+          "recall_wilson_95": [
+            0.6630674503574764,
+            0.7056735018446137
+          ]
+        },
+        "retrospective_validation": {
+          "rows": 1431700,
+          "positives": 6636,
+          "prevalence": 0.00463504924215967,
+          "average_precision": 0.816656320383425,
+          "roc_auc": 0.9987999381016981,
+          "threshold": 0.48606563414970255,
+          "alert_rate": 0.004028776978417266,
+          "precision": 0.7588418862690708,
+          "recall": 0.6595840867992767,
+          "confusion": {
+            "tn": 1423673,
+            "fp": 1391,
+            "fn": 2259,
+            "tp": 4377
+          },
+          "precision_wilson_95": [
+            0.7476321220110681,
+            0.7697071052188672
+          ],
+          "recall_wilson_95": [
+            0.6480938952668374,
+            0.6708896246162082
+          ]
+        }
+      },
+      "0.005": {
+        "development_target_fpr": 0.005,
+        "threshold": 0.12269571098485872,
+        "development": {
+          "rows": 322576,
+          "positives": 1824,
+          "prevalence": 0.005654481424532514,
+          "average_precision": 0.8335282626892236,
+          "roc_auc": 0.9985844514705136,
+          "threshold": 0.12269571098485872,
+          "alert_rate": 0.010034844501760825,
+          "precision": 0.5047883843064566,
+          "recall": 0.8958333333333334,
+          "confusion": {
+            "tn": 319149,
+            "fp": 1603,
+            "fn": 190,
+            "tp": 1634
+          },
+          "precision_wilson_95": [
+            0.487569203522522,
+            0.5219962134822581
+          ],
+          "recall_wilson_95": [
+            0.8809725961272044,
+            0.9090302747627335
+          ]
+        },
+        "retrospective_validation": {
+          "rows": 1431700,
+          "positives": 6636,
+          "prevalence": 0.00463504924215967,
+          "average_precision": 0.816656320383425,
+          "roc_auc": 0.9987999381016981,
+          "threshold": 0.12269571098485872,
+          "alert_rate": 0.007871760843752183,
+          "precision": 0.5229813664596273,
+          "recall": 0.8881856540084389,
+          "confusion": {
+            "tn": 1419688,
+            "fp": 5376,
+            "fn": 742,
+            "tp": 5894
+          },
+          "precision_wilson_95": [
+            0.5137537025320887,
+            0.5321933690044472
+          ],
+          "recall_wilson_95": [
+            0.8803777324364627,
+            0.895544408468849
+          ]
+        }
+      },
+      "0.01": {
+        "development_target_fpr": 0.01,
+        "threshold": 0.019166614754008163,
+        "development": {
+          "rows": 322576,
+          "positives": 1824,
+          "prevalence": 0.005654481424532514,
+          "average_precision": 0.8335282626892236,
+          "roc_auc": 0.9985844514705136,
+          "threshold": 0.019166614754008163,
+          "alert_rate": 0.015568424185308268,
+          "precision": 0.36140979689366787,
+          "recall": 0.9950657894736842,
+          "confusion": {
+            "tn": 317545,
+            "fp": 3207,
+            "fn": 9,
+            "tp": 1815
+          },
+          "precision_wilson_95": [
+            0.3482335704936905,
+            0.3747978837602146
+          ],
+          "recall_wilson_95": [
+            0.9906487622753624,
+            0.9974019197379529
+          ]
+        },
+        "retrospective_validation": {
+          "rows": 1431700,
+          "positives": 6636,
+          "prevalence": 0.00463504924215967,
+          "average_precision": 0.816656320383425,
+          "roc_auc": 0.9987999381016981,
+          "threshold": 0.019166614754008163,
+          "alert_rate": 0.011438150450513376,
+          "precision": 0.4015021983390327,
+          "recall": 0.9908077154912598,
+          "confusion": {
+            "tn": 1415263,
+            "fp": 9801,
+            "fn": 61,
+            "tp": 6575
+          },
+          "precision_wilson_95": [
+            0.39401822704288836,
+            0.4090323697464493
+          ],
+          "recall_wilson_95": [
+            0.9882107728186784,
+            0.9928367477281381
+          ]
+        }
+      }
+    },
+    "cohorts_prior_day_sender_v1_definition": {
+      "cold_no_prior_ever": {
+        "rows": 12,
+        "positives": 1,
+        "prevalence": 0.08333333333333333,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion": {
+          "tn": 11,
+          "fp": 0,
+          "fn": 1,
+          "tp": 0
+        },
+        "precision_wilson_95": null,
+        "recall_wilson_95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "known_sender_no_prior_90d": {
+        "rows": 16917,
+        "positives": 204,
+        "prevalence": 0.012058875687178578,
+        "average_precision": 0.7117909274673999,
+        "roc_auc": 0.9968464140278261,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.016965182952060058,
+        "precision": 0.6236933797909407,
+        "recall": 0.8774509803921569,
+        "confusion": {
+          "tn": 16605,
+          "fp": 108,
+          "fn": 25,
+          "tp": 179
+        },
+        "precision_wilson_95": [
+          0.5663585849107851,
+          0.6777606692281923
+        ],
+        "recall_wilson_95": [
+          0.825351293652429,
+          0.9155980860998396
+        ]
+      },
+      "sparse_1_to_4_prior_90d": {
+        "rows": 105939,
+        "positives": 976,
+        "prevalence": 0.009212848903614344,
+        "average_precision": 0.9726905756583519,
+        "roc_auc": 0.9997848871179118,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.010147348946091619,
+        "precision": 0.8744186046511628,
+        "recall": 0.9631147540983607,
+        "confusion": {
+          "tn": 104828,
+          "fp": 135,
+          "fn": 36,
+          "tp": 940
+        },
+        "precision_wilson_95": [
+          0.8532666420042023,
+          0.8929041631852495
+        ],
+        "recall_wilson_95": [
+          0.9493588127751584,
+          0.9732394217270084
+        ]
+      },
+      "warm_5_plus_prior_90d": {
+        "rows": 1308832,
+        "positives": 5455,
+        "prevalence": 0.004167838194665167,
+        "average_precision": 0.7758520736276022,
+        "roc_auc": 0.998629713007093,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.003869098555047554,
+        "precision": 0.6998420221169036,
+        "recall": 0.6496791934005499,
+        "confusion": {
+          "tn": 1301857,
+          "fp": 1520,
+          "fn": 1911,
+          "tp": 3544
+        },
+        "precision_wilson_95": [
+          0.6870710207940813,
+          0.7123100601742629
+        ],
+        "recall_wilson_95": [
+          0.6369178950761863,
+          0.6622298292749779
+        ]
+      },
+      "high_amount_2m_plus": {
+        "rows": 16941,
+        "positives": 6636,
+        "prevalence": 0.39171241367097576,
+        "average_precision": 0.8166563203834248,
+        "roc_auc": 0.834045122848948,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.3793164512130335,
+        "precision": 0.725645813881108,
+        "recall": 0.7026823387582881,
+        "confusion": {
+          "tn": 8542,
+          "fp": 1763,
+          "fn": 1973,
+          "tp": 4663
+        },
+        "precision_wilson_95": [
+          0.714604155104024,
+          0.7364178519816521
+        ],
+        "recall_wilson_95": [
+          0.6915703667431616,
+          0.7135597883490914
+        ]
+      },
+      "high_amount_warm": {
+        "rows": 15024,
+        "positives": 5455,
+        "prevalence": 0.3630857294994675,
+        "average_precision": 0.7758520736276022,
+        "roc_auc": 0.8133555700748071,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.33706070287539935,
+        "precision": 0.6998420221169036,
+        "recall": 0.6496791934005499,
+        "confusion": {
+          "tn": 8049,
+          "fp": 1520,
+          "fn": 1911,
+          "tp": 3544
+        },
+        "precision_wilson_95": [
+          0.6870710207940813,
+          0.7123100601742629
+        ],
+        "recall_wilson_95": [
+          0.6369178950761863,
+          0.6622298292749779
+        ]
+      }
+    },
+    "cohorts": {
+      "cold_no_sender_or_graph_history": {
+        "rows": 8,
+        "positives": 1,
+        "prevalence": 0.125,
+        "average_precision": 1.0,
+        "roc_auc": 1.0,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion": {
+          "tn": 7,
+          "fp": 0,
+          "fn": 1,
+          "tp": 0
+        },
+        "precision_wilson_95": null,
+        "recall_wilson_95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "graph_context_without_prior_day_sender_history": {
+        "rows": 4,
+        "positives": 0,
+        "average_precision": null,
+        "roc_auc": null,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "confusion": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "precision_wilson_95": null,
+        "recall_wilson_95": null
+      },
+      "sender_prior_day_history": {
+        "rows": 1431688,
+        "positives": 6635,
+        "prevalence": 0.004634389615614575,
+        "average_precision": 0.8167138063828425,
+        "roc_auc": 0.9988006581530223,
+        "threshold": 0.4111204066353864,
+        "alert_rate": 0.004488408088913227,
+        "precision": 0.725645813881108,
+        "recall": 0.7027882441597588,
+        "confusion": {
+          "tn": 1423290,
+          "fp": 1763,
+          "fn": 1972,
+          "tp": 4663
+        },
+        "precision_wilson_95": [
+          0.714604155104024,
+          0.7364178519816521
+        ],
+        "recall_wilson_95": [
+          0.6916764943695368,
+          0.7136653136389379
+        ]
+      }
+    },
+    "duplicate_input_audit": {
+      "key": "all nine raw fields including date and three-hour bucket; label excluded",
+      "fit_to_development_exact_input_overlap": 0,
+      "fit_to_evaluation_exact_input_overlap": 0,
+      "development_to_evaluation_exact_input_overlap": 0,
+      "basis": "Disjoint dates; all source rows retained because exact repeated inputs are not reliable transaction IDs.",
+      "cohorts": {
+        "repeated_exact_raw_inputs": {
+          "rows": 36076,
+          "positives": 362,
+          "prevalence": 0.010034371881583324,
+          "average_precision": 0.4088234155411703,
+          "roc_auc": 0.9923082920574966,
+          "threshold": 0.4111204066353864,
+          "alert_rate": 0.005848763721033374,
+          "precision": 0.35545023696682465,
+          "recall": 0.20718232044198895,
+          "confusion": {
+            "tn": 35578,
+            "fp": 136,
+            "fn": 287,
+            "tp": 75
+          },
+          "precision_wilson_95": [
+            0.29397874992150846,
+            0.42209094940542463
+          ],
+          "recall_wilson_95": [
+            0.16861308454956925,
+            0.2519009253076207
+          ]
+        },
+        "nonrepeated_exact_raw_inputs": {
+          "rows": 1395624,
+          "positives": 6274,
+          "prevalence": 0.004495480157979513,
+          "average_precision": 0.8344934513661982,
+          "roc_auc": 0.9989768300845063,
+          "threshold": 0.4111204066353864,
+          "alert_rate": 0.004453205161275529,
+          "precision": 0.7382139983909896,
+          "recall": 0.7312719158431623,
+          "confusion": {
+            "tn": 1387723,
+            "fp": 1627,
+            "fn": 1686,
+            "tp": 4588
+          },
+          "precision_wilson_95": [
+            0.7271399477331569,
+            0.7489937533117813
+          ],
+          "recall_wilson_95": [
+            0.7201637216887894,
+            0.7420970759174547
+          ]
+        }
+      }
+    }
+  },
+  "recorded_at": "2026-09-30T16:10:00+00:00"
+}

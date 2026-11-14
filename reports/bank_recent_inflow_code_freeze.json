@@ -1,0 +1,20 @@
+{
+  "stage": "27-52_code_frozen_before_results",
+  "files_sha256": {
+    "scripts/bank_recent_inflow_features.py": "7f96ca739de6380536ee3a73f03a9d81744ff786bc5456e2e5f6863e6e3c7a74",
+    "scripts/bank_xgb_recent_inflow.py": "c5bb5e758b684bb745bb8e7fa5d34eaba4f719471aa308a35b9e808a3d88f70f",
+    "scripts/verify_bank_recent_inflow.py": "1b4478b027ee03f21e66577130b9d7a60fb4a5990b529a44d4063ccdc0ae7587",
+    "tests/test_bank_recent_inflow.py": "4f75072d1707ae815181d6de2039ae18601526c400ae2c2ed5b633a0d119e1a8"
+  },
+  "parent_progress_sha256": "296883514334ffa52ab85d0bac734dd9cb4708b3267a3f0ebb452b900e02d6e8",
+  "design_sha256": "0223f0e683d695f8f894bff55c20188d8e57995916b7ce5526d4b19a1df7fef8",
+  "parent_signatures_verified": 1120,
+  "prior_research_fits_total": 79,
+  "maximum_new_research_fits": 4,
+  "new_research_fits": 0,
+  "environment": {
+    "python": "3.14.0",
+    "numpy": "2.5.3",
+    "xgboost": "3.4.1"
+  }
+}

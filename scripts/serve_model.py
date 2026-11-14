@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import numpy as np
@@ -36,6 +37,11 @@ MODEL_VERSIONS = {kind: model_version(kind) for kind in ("card", "bank")}
 CONTEXT_MODEL_PATH = ROOT / "models" / "bank_contextual_v1.skops"
 CONTEXT_REPORT_PATH = ROOT / "reports" / "bank_contextual_v1.json"
 CONTEXT_BODY_LIMIT = 4 * 1024 * 1024
+XGB_PREVIEW = None
+if os.environ.get("FRAUD_DASHBOARD_PREVIEW") == "true":
+    from xgb_window_preview import PreviewModel
+    XGB_PREVIEW = PreviewModel()
+    MODEL_VERSIONS["bank_closed_window_xgb_preview"] = XGB_PREVIEW.report["model_version"]
 
 
 def load_context_artifact():
@@ -325,7 +331,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(404, {"error": "Not found"})
 
     def do_POST(self) -> None:
-        if self.path not in ("/score", "/score/bank", "/score/bank/contextual", "/score/bank/contextual-v2", "/score/bank/window"):
+        if self.path not in ("/score", "/score/bank", "/score/bank/contextual", "/score/bank/contextual-v2", "/score/bank/window", "/score/bank/window-xgb-preview"):
             self.send_json(404, {"error": "Not found"})
             return
         if self.path == "/score/bank/contextual" and CONTEXT_ARTIFACT is None:
@@ -338,12 +344,15 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(503, {"error": "Closed-window research model is unavailable"})
             return
         try:
+            if self.path == "/score/bank/window-xgb-preview" and XGB_PREVIEW is None:
+                self.send_json(503, {"error": "XGBoost preview path is disabled"})
+                return
             length = int(self.headers.get("Content-Length", "0"))
-            limit = 16 * 1024 * 1024 if self.path == "/score/bank/window" else CONTEXT_BODY_LIMIT if self.path in ("/score/bank/contextual", "/score/bank/contextual-v2") else 65_536
+            limit = 16 * 1024 * 1024 if self.path in ("/score/bank/window", "/score/bank/window-xgb-preview") else CONTEXT_BODY_LIMIT if self.path in ("/score/bank/contextual", "/score/bank/contextual-v2") else 65_536
             if not 0 < length <= limit:
                 raise ValueError(f"Request body size must be 1–{limit} bytes")
             transaction = json.loads(self.rfile.read(length))
-            scorer = (score_bank_window if self.path == "/score/bank/window" else score_bank_graph if self.path == "/score/bank/contextual-v2" else
+            scorer = (XGB_PREVIEW.score if self.path == "/score/bank/window-xgb-preview" else score_bank_window if self.path == "/score/bank/window" else score_bank_graph if self.path == "/score/bank/contextual-v2" else
                       score_bank_contextual if self.path == "/score/bank/contextual" else
                       score_bank_transaction if self.path == "/score/bank" else score_transaction)
             self.send_json(200, scorer(transaction))

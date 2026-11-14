@@ -1,0 +1,83 @@
+{
+  "stage": "raw142_temporal_candidate_independently_verified",
+  "plan_sha256": "b61dcad7e603be87e64df27bfbea5236187554d281409c345e031f4f4b133a83",
+  "report_sha256": "23e1dc5035d7d8f8a12de2a010bf9ab2251d5f466186014468bb36e58489c592",
+  "selection_sha256": "dce90e97f3f4c88f713a2a973a0143b68c3a93a5e7adc7723a80a66acef950cb",
+  "code_sha256": "734bcc13310e279c0279eb563e4fc1e8dd2fa5695983795bd0631cc89fef56fb",
+  "source": {
+    "source_rows": 785769,
+    "unique_original_ids": 785769,
+    "ordered_source_identity_sha256": "f6d4021377dd95b7de0095708abb0b0a7c24b3de88f5e99304faaf6c3621faee",
+    "split_date_order_verified": true,
+    "fit_only_vocabulary_verified": {
+      "inner": {
+        "자금구분": {
+          "0": 0,
+          "3": 1,
+          "4": 2,
+          "1": 3
+        },
+        "매체구분": {
+          "4": 0,
+          "7": 1,
+          "2": 2,
+          "6": 3,
+          "5": 4,
+          "3": 5,
+          "1": 6
+        }
+      },
+      "final": {
+        "자금구분": {
+          "0": 0,
+          "3": 1,
+          "4": 2,
+          "1": 3
+        },
+        "매체구분": {
+          "4": 0,
+          "7": 1,
+          "2": 2,
+          "6": 3,
+          "5": 4,
+          "3": 5,
+          "1": 6
+        }
+      }
+    },
+    "all142_cached_features_reconstructed": true,
+    "feature_history_limit": "Uses immutable causal feature caches and builders; this verifier rechecks source rows/maps, not an independent full historical feature implementation."
+  },
+  "inner_native": {
+    "rounds": 800,
+    "max_actual_depth": 3,
+    "fit_rows": 92369,
+    "actual_base_score": 0.000985179
+  },
+  "final_native": {
+    "rounds": 200,
+    "max_actual_depth": 3,
+    "fit_rows": 400340,
+    "actual_base_score": 0.0017485138
+  },
+  "original142_control_reused": true,
+  "all_prefixes_replayed": [
+    50,
+    100,
+    200,
+    400,
+    600,
+    800
+  ],
+  "selection_development_rows_used": 0,
+  "development_rows": 385429,
+  "development_positives": 1034,
+  "all_goal_thresholds_checked": 8430,
+  "eligible_thresholds": 0,
+  "fit_count_verified": 2,
+  "new_models_fit_by_verifier": 0,
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "seconds": 14.051,
+  "evaluation_limit": "Seen synthetic development labels, not independent real-fraud validation."
+}

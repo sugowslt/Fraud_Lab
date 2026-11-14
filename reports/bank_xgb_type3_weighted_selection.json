@@ -1,0 +1,817 @@
+{
+  "stage": "type3_past_selection_frozen",
+  "plan_sha256": "2fb8529625b2dc6e8d7445108640cc3e60e49cfdb3fcdc79a35dee4bc3d5595b",
+  "candidates": {
+    "1": {
+      "ap": 0.8651549295173407,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.8007896542549133,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 205960,
+        "positives": 441,
+        "precision": 0.9025270758122743,
+        "recall": 0.5668934240362812,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.00013137471474656846,
+        "alert_count": 277,
+        "confusion": {
+          "tp": 250,
+          "fp": 27,
+          "fn": 191,
+          "tn": 205492
+        },
+        "precision_wilson_95": [
+          0.8618980871559816,
+          0.9321442203310211
+        ],
+        "recall_wilson_95": [
+          0.5202659627956575,
+          0.6123655598066043
+        ],
+        "alert_rate": 0.0013449213439502817,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 87,
+            "detected": 42,
+            "missed": 45,
+            "recall": 0.4827586206896552,
+            "recall_wilson_95": [
+              0.3807266446376226,
+              0.5862487866363125
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 204,
+            "detected": 145,
+            "missed": 59,
+            "recall": 0.7107843137254902,
+            "recall_wilson_95": [
+              0.6451255825813496,
+              0.7686513437738134
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 144,
+            "detected": 63,
+            "missed": 81,
+            "recall": 0.4375,
+            "recall_wilson_95": [
+              0.35914242941500235,
+              0.5191055252278772
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          }
+        }
+      },
+      "goal_checks": {
+        "precision": true,
+        "recall": false,
+        "each_observed_type_recall": false,
+        "maximum_alert_rate": true
+      },
+      "all_goals_passed": false,
+      "periods": {
+        "november": {
+          "ap": 0.8477154651481674,
+          "policy": {
+            "feasible": true,
+            "threshold": 0.7701843976974487,
+            "target_precision": 0.9,
+            "max_alert_rate": 0.02
+          },
+          "diagnostic": {
+            "rows": 86282,
+            "positives": 164,
+            "precision": 0.9101123595505618,
+            "recall": 0.49390243902439024,
+            "precision_defined": true,
+            "recall_defined": true,
+            "false_positive_rate": 9.289579414292018e-05,
+            "alert_count": 89,
+            "confusion": {
+              "tp": 81,
+              "fp": 8,
+              "fn": 83,
+              "tn": 86110
+            },
+            "precision_wilson_95": [
+              0.832539083053294,
+              0.9537475708540494
+            ],
+            "recall_wilson_95": [
+              0.4184045401918173,
+              0.569679452797444
+            ],
+            "alert_rate": 0.0010315013560186367,
+            "subtypes": {
+              "1.0": {
+                "name": "갑작스러운 거래패턴의 변화",
+                "positives": 25,
+                "detected": 12,
+                "missed": 13,
+                "recall": 0.48,
+                "recall_wilson_95": [
+                  0.30031285954112974,
+                  0.6650148304964322
+                ]
+              },
+              "2.0": {
+                "name": "신규 수신처 거래",
+                "positives": 86,
+                "detected": 60,
+                "missed": 26,
+                "recall": 0.6976744186046512,
+                "recall_wilson_95": [
+                  0.5938796504460166,
+                  0.7845647831852016
+                ]
+              },
+              "3.0": {
+                "name": "분할 거래",
+                "positives": 52,
+                "detected": 9,
+                "missed": 43,
+                "recall": 0.17307692307692307,
+                "recall_wilson_95": [
+                  0.09382474391310205,
+                  0.29730864124480794
+                ]
+              },
+              "5.0": {
+                "name": "거액 입금 후 당일 인출",
+                "positives": 1,
+                "detected": 0,
+                "missed": 1,
+                "recall": 0.0,
+                "recall_wilson_95": [
+                  0.0,
+                  0.7934506856227626
+                ]
+              }
+            }
+          },
+          "goal_checks": {
+            "precision": true,
+            "recall": false,
+            "each_observed_type_recall": false,
+            "maximum_alert_rate": true
+          },
+          "all_goals_passed": false,
+          "score_sha256": "97913e712f52e79ed8291cc49e1f3cf9d99b5057801a795f931d08bbacb425ae"
+        },
+        "december": {
+          "ap": 0.8815866751388721,
+          "policy": {
+            "feasible": true,
+            "threshold": 0.8007896542549133,
+            "target_precision": 0.9,
+            "max_alert_rate": 0.02
+          },
+          "diagnostic": {
+            "rows": 119678,
+            "positives": 277,
+            "precision": 0.9,
+            "recall": 0.6173285198555957,
+            "precision_defined": true,
+            "recall_defined": true,
+            "false_positive_rate": 0.00015912764549710638,
+            "alert_count": 190,
+            "confusion": {
+              "tp": 171,
+              "fp": 19,
+              "fn": 106,
+              "tn": 119382
+            },
+            "precision_wilson_95": [
+              0.8491030549232077,
+              0.9350429215090166
+            ],
+            "recall_wilson_95": [
+              0.558856471917986,
+              0.672590837439212
+            ],
+            "alert_rate": 0.0015875933755577466,
+            "subtypes": {
+              "1.0": {
+                "name": "갑작스러운 거래패턴의 변화",
+                "positives": 62,
+                "detected": 30,
+                "missed": 32,
+                "recall": 0.4838709677419355,
+                "recall_wilson_95": [
+                  0.36409859838245745,
+                  0.6055254039433933
+                ]
+              },
+              "2.0": {
+                "name": "신규 수신처 거래",
+                "positives": 118,
+                "detected": 85,
+                "missed": 33,
+                "recall": 0.7203389830508474,
+                "recall_wilson_95": [
+                  0.6333941439231597,
+                  0.7933899778635377
+                ]
+              },
+              "3.0": {
+                "name": "분할 거래",
+                "positives": 92,
+                "detected": 56,
+                "missed": 36,
+                "recall": 0.6086956521739131,
+                "recall_wilson_95": [
+                  0.5065341915409213,
+                  0.7021437673100305
+                ]
+              },
+              "5.0": {
+                "name": "거액 입금 후 당일 인출",
+                "positives": 5,
+                "detected": 0,
+                "missed": 5,
+                "recall": 0.0,
+                "recall_wilson_95": [
+                  0.0,
+                  0.43448246478317476
+                ]
+              }
+            }
+          },
+          "goal_checks": {
+            "precision": true,
+            "recall": false,
+            "each_observed_type_recall": false,
+            "maximum_alert_rate": true
+          },
+          "all_goals_passed": false,
+          "score_sha256": "1d8606b1c15594b7ef626e179265eec09d1ebb16f60813ff2d8f952f334c49c8"
+        }
+      },
+      "pooled_score_sha256": "817557dd5436aa47f70a7eb9c57a7422b1dde94ff42988659dcdfb830f7dd766"
+    },
+    "3": {
+      "ap": 0.8716637354102431,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.8899567127227783,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 205960,
+        "positives": 441,
+        "precision": 0.9014598540145985,
+        "recall": 0.5600907029478458,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.00013137471474656846,
+        "alert_count": 274,
+        "confusion": {
+          "tp": 247,
+          "fp": 27,
+          "fn": 194,
+          "tn": 205492
+        },
+        "precision_wilson_95": [
+          0.8604271286336853,
+          0.9313913455918539
+        ],
+        "recall_wilson_95": [
+          0.5134417600822094,
+          0.6057018110689749
+        ],
+        "alert_rate": 0.001330355408817246,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 87,
+            "detected": 35,
+            "missed": 52,
+            "recall": 0.40229885057471265,
+            "recall_wilson_95": [
+              0.3055081892296068,
+              0.5073525879893592
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 204,
+            "detected": 127,
+            "missed": 77,
+            "recall": 0.6225490196078431,
+            "recall_wilson_95": [
+              0.5543430076716483,
+              0.6862249727674
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 144,
+            "detected": 85,
+            "missed": 59,
+            "recall": 0.5902777777777778,
+            "recall_wilson_95": [
+              0.5086247622347749,
+              0.6672393032810656
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          }
+        }
+      },
+      "goal_checks": {
+        "precision": true,
+        "recall": false,
+        "each_observed_type_recall": false,
+        "maximum_alert_rate": true
+      },
+      "all_goals_passed": false,
+      "periods": {
+        "november": {
+          "ap": 0.8668954301260455,
+          "policy": {
+            "feasible": true,
+            "threshold": 0.8345692157745361,
+            "target_precision": 0.9,
+            "max_alert_rate": 0.02
+          },
+          "diagnostic": {
+            "rows": 86282,
+            "positives": 164,
+            "precision": 0.9204545454545454,
+            "recall": 0.49390243902439024,
+            "precision_defined": true,
+            "recall_defined": true,
+            "false_positive_rate": 8.128381987505516e-05,
+            "alert_count": 88,
+            "confusion": {
+              "tp": 81,
+              "fp": 7,
+              "fn": 83,
+              "tn": 86111
+            },
+            "precision_wilson_95": [
+              0.8448011874267765,
+              0.960935142877746
+            ],
+            "recall_wilson_95": [
+              0.4184045401918173,
+              0.569679452797444
+            ],
+            "alert_rate": 0.0010199114531420227,
+            "subtypes": {
+              "1.0": {
+                "name": "갑작스러운 거래패턴의 변화",
+                "positives": 25,
+                "detected": 12,
+                "missed": 13,
+                "recall": 0.48,
+                "recall_wilson_95": [
+                  0.30031285954112974,
+                  0.6650148304964322
+                ]
+              },
+              "2.0": {
+                "name": "신규 수신처 거래",
+                "positives": 86,
+                "detected": 58,
+                "missed": 28,
+                "recall": 0.6744186046511628,
+                "recall_wilson_95": [
+                  0.569778553659483,
+                  0.7641430054268858
+                ]
+              },
+              "3.0": {
+                "name": "분할 거래",
+                "positives": 52,
+                "detected": 11,
+                "missed": 41,
+                "recall": 0.21153846153846154,
+                "recall_wilson_95": [
+                  0.12244370532487485,
+                  0.34032104628504567
+                ]
+              },
+              "5.0": {
+                "name": "거액 입금 후 당일 인출",
+                "positives": 1,
+                "detected": 0,
+                "missed": 1,
+                "recall": 0.0,
+                "recall_wilson_95": [
+                  0.0,
+                  0.7934506856227626
+                ]
+              }
+            }
+          },
+          "goal_checks": {
+            "precision": true,
+            "recall": false,
+            "each_observed_type_recall": false,
+            "maximum_alert_rate": true
+          },
+          "all_goals_passed": false,
+          "score_sha256": "d7e3d9189e7cef90233e34cb361c50b5b32f64301fc4dbd0f5b38f12e9886d2b"
+        },
+        "december": {
+          "ap": 0.879721594468992,
+          "policy": {
+            "feasible": true,
+            "threshold": 0.9263986945152283,
+            "target_precision": 0.9,
+            "max_alert_rate": 0.02
+          },
+          "diagnostic": {
+            "rows": 119678,
+            "positives": 277,
+            "precision": 0.9017341040462428,
+            "recall": 0.5631768953068592,
+            "precision_defined": true,
+            "recall_defined": true,
+            "false_positive_rate": 0.00014237736702372677,
+            "alert_count": 173,
+            "confusion": {
+              "tp": 156,
+              "fp": 17,
+              "fn": 121,
+              "tn": 119384
+            },
+            "precision_wilson_95": [
+              0.8482749610592719,
+              0.9377398169625326
+            ],
+            "recall_wilson_95": [
+              0.5042976591147863,
+              0.6203278151544742
+            ],
+            "alert_rate": 0.0014455455472183693,
+            "subtypes": {
+              "1.0": {
+                "name": "갑작스러운 거래패턴의 변화",
+                "positives": 62,
+                "detected": 21,
+                "missed": 41,
+                "recall": 0.3387096774193548,
+                "recall_wilson_95": [
+                  0.23341701875208906,
+                  0.4628230045064181
+                ]
+              },
+              "2.0": {
+                "name": "신규 수신처 거래",
+                "positives": 118,
+                "detected": 69,
+                "missed": 49,
+                "recall": 0.5847457627118644,
+                "recall_wilson_95": [
+                  0.49453649386124565,
+                  0.6696112452874842
+                ]
+              },
+              "3.0": {
+                "name": "분할 거래",
+                "positives": 92,
+                "detected": 66,
+                "missed": 26,
+                "recall": 0.717391304347826,
+                "recall_wilson_95": [
+                  0.6181127107236785,
+                  0.799243206978225
+                ]
+              },
+              "5.0": {
+                "name": "거액 입금 후 당일 인출",
+                "positives": 5,
+                "detected": 0,
+                "missed": 5,
+                "recall": 0.0,
+                "recall_wilson_95": [
+                  0.0,
+                  0.43448246478317476
+                ]
+              }
+            }
+          },
+          "goal_checks": {
+            "precision": true,
+            "recall": false,
+            "each_observed_type_recall": false,
+            "maximum_alert_rate": true
+          },
+          "all_goals_passed": false,
+          "score_sha256": "98e743cf272af3a6d9243497a1bd7d8bca38f0c8d2913f36fcdff01c7c897910"
+        }
+      },
+      "pooled_score_sha256": "e32aaae201ef2c1186702b8ef4c05c5bbaa7189b3ba2151721e1ee63ff9db47a"
+    },
+    "8": {
+      "ap": 0.8684162652946468,
+      "policy": {
+        "feasible": true,
+        "threshold": 0.9084705114364624,
+        "target_precision": 0.9,
+        "max_alert_rate": 0.02
+      },
+      "diagnostic": {
+        "rows": 205960,
+        "positives": 441,
+        "precision": 0.9014084507042254,
+        "recall": 0.5804988662131519,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.00013624044492236727,
+        "alert_count": 284,
+        "confusion": {
+          "tp": 256,
+          "fp": 28,
+          "fn": 185,
+          "tn": 205491
+        },
+        "precision_wilson_95": [
+          0.8611980686887881,
+          0.9309046427626178
+        ],
+        "recall_wilson_95": [
+          0.533940696504521,
+          0.6256667289998958
+        ],
+        "alert_rate": 0.0013789085259273645,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 87,
+            "detected": 32,
+            "missed": 55,
+            "recall": 0.367816091954023,
+            "recall_wilson_95": [
+              0.2740868906114333,
+              0.4727247491554031
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 204,
+            "detected": 121,
+            "missed": 83,
+            "recall": 0.5931372549019608,
+            "recall_wilson_95": [
+              0.5246079386005832,
+              0.6582237265330936
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 144,
+            "detected": 103,
+            "missed": 41,
+            "recall": 0.7152777777777778,
+            "recall_wilson_95": [
+              0.6367251888093108,
+              0.7826429674207707
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "recall_wilson_95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          }
+        }
+      },
+      "goal_checks": {
+        "precision": true,
+        "recall": false,
+        "each_observed_type_recall": false,
+        "maximum_alert_rate": true
+      },
+      "all_goals_passed": false,
+      "periods": {
+        "november": {
+          "ap": 0.8713294821371604,
+          "policy": {
+            "feasible": true,
+            "threshold": 0.7088950872421265,
+            "target_precision": 0.9,
+            "max_alert_rate": 0.02
+          },
+          "diagnostic": {
+            "rows": 86282,
+            "positives": 164,
+            "precision": 0.9090909090909091,
+            "recall": 0.6097560975609756,
+            "precision_defined": true,
+            "recall_defined": true,
+            "false_positive_rate": 0.00011611974267865022,
+            "alert_count": 110,
+            "confusion": {
+              "tp": 100,
+              "fp": 10,
+              "fn": 64,
+              "tn": 86108
+            },
+            "precision_wilson_95": [
+              0.8407034728180641,
+              0.9498696710288924
+            ],
+            "recall_wilson_95": [
+              0.5334033189423291,
+              0.6810848072509672
+            ],
+            "alert_rate": 0.0012748893164275282,
+            "subtypes": {
+              "1.0": {
+                "name": "갑작스러운 거래패턴의 변화",
+                "positives": 25,
+                "detected": 12,
+                "missed": 13,
+                "recall": 0.48,
+                "recall_wilson_95": [
+                  0.30031285954112974,
+                  0.6650148304964322
+                ]
+              },
+              "2.0": {
+                "name": "신규 수신처 거래",
+                "positives": 86,
+                "detected": 59,
+                "missed": 27,
+                "recall": 0.686046511627907,
+                "recall_wilson_95": [
+                  0.5817959683851581,
+                  0.7743870279736356
+                ]
+              },
+              "3.0": {
+                "name": "분할 거래",
+                "positives": 52,
+                "detected": 28,
+                "missed": 24,
+                "recall": 0.5384615384615384,
+                "recall_wilson_95": [
+                  0.4050361132695787,
+                  0.6665952531824317
+                ]
+              },
+              "5.0": {
+                "name": "거액 입금 후 당일 인출",
+                "positives": 1,
+                "detected": 1,
+                "missed": 0,
+                "recall": 1.0,
+                "recall_wilson_95": [
+                  0.20654931437723745,
+                  1.0
+                ]
+              }
+            }
+          },
+          "goal_checks": {
+            "precision": true,
+            "recall": false,
+            "each_observed_type_recall": false,
+            "maximum_alert_rate": true
+          },
+          "all_goals_passed": false,
+          "score_sha256": "c51cb7c20f72de13a5e0b4fa3801ad7988395d868f8978c27a741e12563b9532"
+        },
+        "december": {
+          "ap": 0.8727483209378194,
+          "policy": {
+            "feasible": true,
+            "threshold": 0.97930908203125,
+            "target_precision": 0.9,
+            "max_alert_rate": 0.02
+          },
+          "diagnostic": {
+            "rows": 119678,
+            "positives": 277,
+            "precision": 0.9007633587786259,
+            "recall": 0.4259927797833935,
+            "precision_defined": true,
+            "recall_defined": true,
+            "false_positive_rate": 0.00010887681007696753,
+            "alert_count": 131,
+            "confusion": {
+              "tp": 118,
+              "fp": 13,
+              "fn": 159,
+              "tn": 119388
+            },
+            "precision_wilson_95": [
+              0.837607144602738,
+              0.9410851130924571
+            ],
+            "recall_wilson_95": [
+              0.36916301324837414,
+              0.48484714546477786
+            ],
+            "alert_rate": 0.0010946038536740253,
+            "subtypes": {
+              "1.0": {
+                "name": "갑작스러운 거래패턴의 변화",
+                "positives": 62,
+                "detected": 8,
+                "missed": 54,
+                "recall": 0.12903225806451613,
+                "recall_wilson_95": [
+                  0.06685878059283037,
+                  0.2344932729017363
+                ]
+              },
+              "2.0": {
+                "name": "신규 수신처 거래",
+                "positives": 118,
+                "detected": 51,
+                "missed": 67,
+                "recall": 0.4322033898305085,
+                "recall_wilson_95": [
+                  0.3463537604731341,
+                  0.522328048207882
+                ]
+              },
+              "3.0": {
+                "name": "분할 거래",
+                "positives": 92,
+                "detected": 59,
+                "missed": 33,
+                "recall": 0.6413043478260869,
+                "recall_wilson_95": [
+                  0.5394527182418936,
+                  0.7318286282643436
+                ]
+              },
+              "5.0": {
+                "name": "거액 입금 후 당일 인출",
+                "positives": 5,
+                "detected": 0,
+                "missed": 5,
+                "recall": 0.0,
+                "recall_wilson_95": [
+                  0.0,
+                  0.43448246478317476
+                ]
+              }
+            }
+          },
+          "goal_checks": {
+            "precision": true,
+            "recall": false,
+            "each_observed_type_recall": false,
+            "maximum_alert_rate": true
+          },
+          "all_goals_passed": false,
+          "score_sha256": "0520c36dc178526876b4a8760c8d2f84b9afa43a61f6e06d9da97bc702fa0841"
+        }
+      },
+      "pooled_score_sha256": "f7ea715fad886da78797c6f212c585e739747f07f35741038f09c02b4d9c7ca3"
+    }
+  },
+  "selected_key": "8",
+  "selected_weight": 8,
+  "selected_rounds": 800,
+  "frozen_threshold": 0.9084705114364624,
+  "fit_records_sha256": {
+    "reports/bank_xgb_primary_rolling_november_fit.json": "37ef8527ac0f142a52e93c7f2e3f0da598ce604e04edf2ec1f9399dcadbba8a3",
+    "reports/bank_xgb_primary_rolling_december_fit.json": "04226463fbdcb209822d515ff92ffa92d020b77d71340af607626b76156bb512",
+    "reports/bank_xgb_type3_weighted_w3-november_fit.json": "540765cea7ab0a395c07bcbc04bba29e48c3125295d5cfaed03d9aec200c15af",
+    "reports/bank_xgb_type3_weighted_w3-december_fit.json": "2008757217bcb74e366351066413e47e532be23e8a4342655885d31c2fa5e8df",
+    "reports/bank_xgb_type3_weighted_w8-november_fit.json": "92ba4ae9339fe9d2b6d4ca821d7efc1fd485e13e85286aa64e92d041b98a1ed5",
+    "reports/bank_xgb_type3_weighted_w8-december_fit.json": "9e55a1fb2efd96326e6c6610e2dc545ef2907dc84c1f9887ae90782877a0b2e1"
+  },
+  "development_rows_used": 0
+}

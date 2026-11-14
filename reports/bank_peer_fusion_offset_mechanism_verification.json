@@ -1,0 +1,26 @@
+{
+  "stage": "offset_past_split_witnesses_and_new_composition_verified",
+  "new_models_fit": 0,
+  "audit_sha256": "2cfb0ed3a04d2fad17a9485b897ed05ae26a9fe935d21346412c8c37b826244e",
+  "verification_code_sha256": "6126d9e2e3904db822852683778dfef6f22706c03df598d197771b5fc04f8962",
+  "past_snapshots_verified": [
+    0,
+    24,
+    49
+  ],
+  "direct_best_split_witnesses": 352,
+  "direct_same_positive_saturated_weight_witnesses": 324,
+  "direct_vs_sorted_maximum_sum_error": 7.617054507136345e-07,
+  "direct_vs_sorted_maximum_weight_error": 5.291839189069947e-10,
+  "full_new_composition_scores_exact": true,
+  "fixed_numeric_tolerance": 1e-05,
+  "old_native_numeric_failure_not_overwritten": true,
+  "all50_constant_roots_verified": true,
+  "new_training_or_unrestricted_setting_selected": false,
+  "all_histogram_bins_or_all50_snapshots_independently_replayed": false,
+  "shared_feature_generation_not_independent_labels": true,
+  "candidate_remains_rejected": true,
+  "runtime_model_changed": false,
+  "common_policy_selected": false,
+  "independent_fraud_validation": false
+}

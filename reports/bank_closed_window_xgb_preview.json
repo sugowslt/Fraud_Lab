@@ -1,0 +1,302 @@
+{
+  "model_version": "bank-window-xgb-preview-6e4dbf798e7c",
+  "algorithm": "XGBoost",
+  "release_ready": false,
+  "artifact_sha256": "6e4dbf798e7c220d74199b584930f317a54fc426d1cedc1135c777700a89b6ab",
+  "feature_names": [
+    "amount_log",
+    "time_bucket",
+    "fund_code",
+    "channel_code",
+    "same_institution",
+    "day_of_week",
+    "sender_7d_count_log",
+    "sender_30d_count_log",
+    "sender_90d_count_log",
+    "sender_30d_mean_amount_log",
+    "sender_90d_mean_amount_log",
+    "sender_90d_max_amount_log",
+    "amount_to_30d_mean",
+    "amount_to_90d_mean",
+    "amount_to_90d_max",
+    "sender_90d_distinct_recipients_log",
+    "recipient_90d_count_log",
+    "recipient_bank_90d_count_log",
+    "same_channel_90d_share",
+    "same_fund_90d_share",
+    "same_time_90d_share",
+    "days_since_sender",
+    "days_since_recipient",
+    "sender_all_count_log",
+    "sender_all_mean_amount_log",
+    "sender_all_max_amount_log",
+    "amount_to_all_mean",
+    "amount_to_all_max",
+    "sender_all_distinct_recipients_log",
+    "recipient_all_count_log",
+    "recipient_bank_all_count_log",
+    "same_channel_all_share",
+    "same_fund_all_share",
+    "days_since_first_sender",
+    "days_since_last_sender_all",
+    "days_since_last_recipient_all",
+    "graph_senderDayCount_log",
+    "graph_senderDayAmount_log",
+    "graph_senderDayDistinctRecipients_log",
+    "graph_senderPairDayCount_log",
+    "graph_sender24hCount_log",
+    "graph_sender24hAmount_log",
+    "graph_senderInflow7dCount_log",
+    "graph_senderInflow30dCount_log",
+    "graph_senderInflow90dCount_log",
+    "graph_senderInflow90dAmount_log",
+    "graph_senderInflow90dDistinctSources_log",
+    "graph_senderDayInflowCount_log",
+    "graph_senderDayInflowAmount_log",
+    "graph_recipientInflow7dCount_log",
+    "graph_recipientInflow30dCount_log",
+    "graph_recipientInflow90dCount_log",
+    "graph_recipientInflow90dAmount_log",
+    "graph_recipientInflow90dDistinctSources_log",
+    "graph_recipientDayInflowCount_log",
+    "graph_recipientDayInflowAmount_log",
+    "graph_recipientOutflow90dCount_log",
+    "graph_recipientOutflow90dAmount_log",
+    "graph_recipientDayOutflowCount_log",
+    "graph_recipientDayOutflowAmount_log",
+    "graph_amount_to_sender_day_mean",
+    "graph_amount_to_sender_inflow_90d_mean",
+    "graph_amount_to_sender_day_inflow",
+    "graph_recipient_net_90d_signed_log",
+    "graph_sender_net_day_signed_log",
+    "graph_sender_pair_day_share",
+    "window_sender_count_log",
+    "window_sender_amount_log",
+    "window_sender_mean_log",
+    "window_sender_max_log",
+    "window_sender_min_log",
+    "window_sender_std_log",
+    "window_sender_amount_cv",
+    "window_amount_sender_total_share",
+    "window_sender_distinct_recipients_log",
+    "window_sender_distinct_amounts_log",
+    "window_sender_same_amount_share",
+    "window_pair_count_log",
+    "window_pair_amount_log",
+    "window_sender_pair_share",
+    "window_recipient_count_log",
+    "window_recipient_amount_log",
+    "window_recipient_mean_log",
+    "window_recipient_std_log",
+    "window_recipient_distinct_senders_log",
+    "window_reciprocal_count_log",
+    "v3_sender_cold_start",
+    "v3_pair_cold_start",
+    "v3_sender_log_amount_mean",
+    "v3_sender_log_amount_std",
+    "v3_amount_log_zscore",
+    "v3_amount_log_hist_percentile",
+    "v3_sender_hour_entropy",
+    "v3_hour_surprisal",
+    "v3_hour_circular_distance",
+    "v3_sender_channel_entropy",
+    "v3_sender_fund_entropy",
+    "v3_sender_recipient_entropy",
+    "v3_sender_recipient_concentration",
+    "v3_channel_surprisal",
+    "v3_fund_surprisal",
+    "v3_recipient_surprisal",
+    "v3_window_sender_recipient_entropy",
+    "v3_window_sender_recipient_concentration",
+    "v3_window_sender_amount_concentration",
+    "v3_window_sender_amount_percentile",
+    "v3_window_sender_channel_entropy",
+    "v3_window_sender_fund_entropy",
+    "v3_window_sender_inflow_count_log",
+    "v3_window_sender_inflow_amount_log",
+    "v3_window_sender_net_flow_share",
+    "v3_window_recipient_outflow_count_log",
+    "v3_window_recipient_outflow_amount_log",
+    "v3_window_recipient_net_flow_share",
+    "v4_all_windows_cold",
+    "v4_all_windows_history_count_log",
+    "v4_all_windows_count_log_mean",
+    "v4_all_windows_count_log_std",
+    "v4_all_windows_count_log_zscore",
+    "v4_all_windows_count_log_percentile",
+    "v4_all_windows_amount_log_mean",
+    "v4_all_windows_amount_log_std",
+    "v4_all_windows_amount_log_zscore",
+    "v4_all_windows_amount_log_percentile",
+    "v4_all_windows_recipients_log_mean",
+    "v4_all_windows_recipients_log_std",
+    "v4_all_windows_recipients_log_zscore",
+    "v4_all_windows_recipients_log_percentile",
+    "v4_same_hour_windows_cold",
+    "v4_same_hour_windows_history_count_log",
+    "v4_same_hour_windows_count_log_mean",
+    "v4_same_hour_windows_count_log_std",
+    "v4_same_hour_windows_count_log_zscore",
+    "v4_same_hour_windows_count_log_percentile",
+    "v4_same_hour_windows_amount_log_mean",
+    "v4_same_hour_windows_amount_log_std",
+    "v4_same_hour_windows_amount_log_zscore",
+    "v4_same_hour_windows_amount_log_percentile",
+    "v4_same_hour_windows_recipients_log_mean",
+    "v4_same_hour_windows_recipients_log_std",
+    "v4_same_hour_windows_recipients_log_zscore",
+    "v4_same_hour_windows_recipients_log_percentile"
+  ],
+  "source_mappings": {
+    "자금구분": {
+      "0": 0,
+      "3": 1,
+      "4": 2,
+      "1": 3
+    },
+    "매체구분": {
+      "4": 0,
+      "7": 1,
+      "2": 2,
+      "6": 3,
+      "5": 4,
+      "3": 5,
+      "1": 6
+    }
+  },
+  "category_vocabulary": {
+    "2": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "3": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0
+    ]
+  },
+  "threshold_policy": {
+    "threshold": 0.5186218023300171
+  },
+  "fit_rows": 785769,
+  "fit_positives": 1734,
+  "rounds": 800,
+  "evaluation": {
+    "development": {
+      "ap": 0.8404617857419909,
+      "policy": {
+        "threshold": 0.5186218023300171,
+        "feasible": true
+      },
+      "diagnostic": {
+        "rows": 2216637,
+        "positives": 8805,
+        "precision": 0.8210467079347215,
+        "recall": 0.6628052243043725,
+        "precision_defined": true,
+        "recall_defined": true,
+        "false_positive_rate": 0.0005761307925603035,
+        "alert_count": 7108,
+        "confusion": {
+          "tp": 5836,
+          "fp": 1272,
+          "fn": 2969,
+          "tn": 2206560
+        },
+        "precision_wilson_95": [
+          0.811962978773521,
+          0.829783610548904
+        ],
+        "recall_wilson_95": [
+          0.6528615862869129,
+          0.6726068664491891
+        ],
+        "alert_rate": 0.003206659457547627,
+        "subtypes": {
+          "1.0": {
+            "name": "갑작스러운 거래패턴의 변화",
+            "positives": 1715,
+            "detected": 792,
+            "missed": 923,
+            "recall": 0.4618075801749271,
+            "recall_wilson_95": [
+              0.4383244149959553,
+              0.48546145872279955
+            ]
+          },
+          "2.0": {
+            "name": "신규 수신처 거래",
+            "positives": 5512,
+            "detected": 4100,
+            "missed": 1412,
+            "recall": 0.7438316400580551,
+            "recall_wilson_95": [
+              0.7321408448755343,
+              0.7551828064780534
+            ]
+          },
+          "3.0": {
+            "name": "분할 거래",
+            "positives": 1016,
+            "detected": 843,
+            "missed": 173,
+            "recall": 0.8297244094488189,
+            "recall_wilson_95": [
+              0.8053802266960933,
+              0.8515846321112378
+            ]
+          },
+          "4.0": {
+            "name": "다중 거래의 동시 요청",
+            "positives": 441,
+            "detected": 9,
+            "missed": 432,
+            "recall": 0.02040816326530612,
+            "recall_wilson_95": [
+              0.010773214902579435,
+              0.038326207796458914
+            ]
+          },
+          "5.0": {
+            "name": "거액 입금 후 당일 인출",
+            "positives": 117,
+            "detected": 88,
+            "missed": 29,
+            "recall": 0.7521367521367521,
+            "recall_wilson_95": [
+              0.6667224221025372,
+              0.8215206078624093
+            ]
+          },
+          "7.0": {
+            "name": "심야·새벽 대량 거래",
+            "positives": 4,
+            "detected": 4,
+            "missed": 0,
+            "recall": 1.0,
+            "recall_wilson_95": [
+              0.5101091635454027,
+              1.0
+            ]
+          }
+        }
+      },
+      "goal_checks": {
+        "precision": false,
+        "recall": false,
+        "each_observed_type_recall": false,
+        "maximum_alert_rate": true
+      },
+      "all_goals_passed": false
+    }
+  },
+  "scope": "Frozen 2022 development synthetic-label candidate; local incomplete-history preview, not production validation",
+  "source_artifact_path": "models/bank_window_candidates/xgb-recent-inflow/142-full_past_fit.ubj",
+  "source_selection_sha256": "03d2418ebf9725b025e161ed347616bf9018e6bc67ad7fe9df7c28072fbdb231"
+}

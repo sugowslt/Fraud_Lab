@@ -1,0 +1,56 @@
+{
+  "id": "paired122-128-relative-amount-no-fit-residual-20261009-v2",
+  "failed_v1_protocol_sha256": "37bb2f5e9f98e66d4f3e28623be74184481c3b065b1f8615d8bdcb1b1675b544",
+  "failed_v1_archive_sha256": "5f539d74abe46582c83633859a6c0bbd4358598393661c5b0be323466916db1e",
+  "prior_state_sha256": "3355dc74b2b3da589782c07da7e8de037af8b1e23591d0f5d02fd19d1471ef1e",
+  "design_code_sha256": "6ed4e24cc47da7a2933917c45130ad83e0d2bfdf6d43e3c0d1af6b57743f2ddd",
+  "code_sha256": {
+    "scripts/audit_bank_peer_fusion_relative_amount_residual.py": "2848ebdf47c253d086bf17c052e085f79cdf7d2869cbe6a1e3f9813d7fb961e4",
+    "scripts/verify_bank_peer_fusion_relative_amount_residual.py": "353e5c62f84cb0b1d7f25862af64c06eb946858101b535ea0eb27c4595202bbf",
+    "tests/test_bank_peer_fusion_relative_amount_residual.py": "28fd3e328daaaffe99357f72ecb4b3421ed3a629654167a8fa174c1051153970"
+  },
+  "candidate_record_sha256": "6cf7b7fd5cc4996a870055b3ed655364421f8fbd92acb7d0e92d2e0c146b62e8",
+  "candidate_verification_sha256": "29c8dbfcb15fea9629f0f7607dd35c169dfc60cc6404d0fb8c5b6e6f9fedb776",
+  "targets": {
+    "precision": 0.9,
+    "recall": 0.8,
+    "each_observed_type_recall": 0.5,
+    "maximum_alert_rate": 0.02
+  },
+  "new_research_fits": 0,
+  "new_scalar_fits": 0,
+  "past_oof_rows": 307971,
+  "past_positives": 609,
+  "development_rows": 385429,
+  "development_positives": 1034,
+  "case_rule": "Union of ALL1034 positives, FN485/FP61, every positive/normal exchange versus122/history142, both score-only and threshold-only exchanges, and every normal at the128 inclusive night12 cut; no chosen examples",
+  "score_stages": [
+    "old122_at_old122_p90",
+    "new128_at_old122_p90",
+    "new128_at_new128_p90"
+  ],
+  "transition_rule": "All eight boolean stage memberships, partition each positive type and normals; do not add stage losses as net loss",
+  "paths": "Both122 and128, all50 native/manual float32 paths and native contributions for all detailed rows",
+  "identity_rules": [
+    "derived101_numeric_plus5_categories",
+    "tree128_plus_raw_margin",
+    "tree128_only",
+    "native50_leaves_only",
+    "native50_leaves_plus_raw_margin",
+    "old122_tree_only"
+  ],
+  "support": "All-past relative6/type/cold statistics; full50-leaf signature groups with mixed labels and no-past-positive support; each actual root descendant leaf support; descriptive initial gradients, not a reproduction of training-round histogram gains",
+  "source": "Full normalized ordered source and all OOF/dev labels/types; detailed SQLite raw rows/categories/amounts; frozen independently replayed relative6 arrays, not a new regeneration of v1-v4 histories",
+  "ties": "Inclusive>=, every exact tie, no top-k tie breaking",
+  "night": "Recompute128 requirement and550 optimistic pooled budget; do not copy122575-FP exclusion to128 or call the bound a measured common policy",
+  "numeric_tolerance": 1e-05,
+  "context_absolute_bound": 1.0,
+  "official_api_reference": "https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.Booster.predict",
+  "official_docs_version": "3.4.2",
+  "actual_runtime_version": "3.4.1",
+  "causal_feature_ablation": false,
+  "independent_fraud_validation": false,
+  "runtime_model_changed": false,
+  "common_policy_selected": false,
+  "operational_release_ready": false
+}

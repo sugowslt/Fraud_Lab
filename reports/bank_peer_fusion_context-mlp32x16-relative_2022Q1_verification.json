@@ -1,0 +1,72 @@
+{
+  "stage": "relative_context_mlp_first_fold_verified",
+  "record_sha256": "de2a7fff40397f80970085b0d69d166e90f70bb4ac22e42467001e36d47f5231",
+  "verification_code_sha256": "a7eb340377aed0ed0d2c440c573de425982b91b3135be94c54b68033c43be6da",
+  "new_models_fit": 0,
+  "full_scores_exact": true,
+  "native_export_reload_exact": true,
+  "retained_past_statistics_and_original_category_vocabulary_exact": true,
+  "original_type_balanced_weights_verified": true,
+  "all_past_rows_per_epoch_verified": true,
+  "fit_rows": 307971,
+  "development_rows": 385429,
+  "numeric_features": 95,
+  "encoded_features": 123,
+  "numeric_export_version": 3,
+  "unknown_counts": {
+    "time_bucket": 0,
+    "fund_code": 0,
+    "channel_code": 0,
+    "same_institution": 0,
+    "day_of_week": 0
+  },
+  "training_in_sample_ap": 0.8372424491353995,
+  "training_in_sample_not_generalization": true,
+  "same_fold_changes_at_each_candidate_diagnostic_threshold": {
+    "history142": {
+      "positive_recovered": 18,
+      "positive_lost": 346,
+      "new_false_positives": 13,
+      "removed_false_positives": 49
+    },
+    "score-linear": {
+      "positive_recovered": 27,
+      "positive_lost": 312,
+      "new_false_positives": 14,
+      "removed_false_positives": 46
+    },
+    "context-linear": {
+      "positive_recovered": 74,
+      "positive_lost": 57,
+      "new_false_positives": 12,
+      "removed_false_positives": 10
+    },
+    "context-mlp32x16": {
+      "positive_recovered": 98,
+      "positive_lost": 86,
+      "new_false_positives": 17,
+      "removed_false_positives": 16
+    },
+    "context-mlp32x16-row-uniform": {
+      "positive_recovered": 117,
+      "positive_lost": 36,
+      "new_false_positives": 24,
+      "removed_false_positives": 15
+    }
+  },
+  "night_common_threshold_optimistic_bound": {
+    "maximum_cohort_detected_with_fp_budget": 0,
+    "cohort_positives": 23,
+    "required_cohort_detected": 12,
+    "minimum_first_fold_fp_for_required": 797,
+    "inclusive_threshold_for_required_diagnostic_only": 0.9942839179408561,
+    "optimistic_global_fp_budget": 550,
+    "cannot_reach_required_even_with_all_other_folds_perfect": true
+  },
+  "later_fit_expansion_blocked_by_night_bound": true,
+  "scope_of_input_ablation": "Same seed and hidden widths; narrower input layer changes fan-in and random draws, so this is not a universal causal attribution; viewed synthetic first fold only, no universal causal or future-performance claim",
+  "independent_features_regenerated": false,
+  "independent_fraud_validation": false,
+  "operational_policy_selected": false,
+  "runtime_model_changed": false
+}

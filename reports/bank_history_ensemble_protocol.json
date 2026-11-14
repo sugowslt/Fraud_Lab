@@ -1,0 +1,92 @@
+{
+  "protocol_id": "bank-history-ensemble-past-only-20261006",
+  "dependencies": {
+    "history": "58d32fa8192743b461befc3910821c68b1561090822f2afe630aff11c70e9c49",
+    "fine": "8d07fb14d9c0ba78f30adcd4b49661648f7c44d726c5ffd05279dd0b0fe6c6a5",
+    "deep": "c7c901f2cc26a57af8a2df7ec9c37daa0c31bdacbd1fafc5e47a96b6f149a589",
+    "copula": "b1092bca6a6e43fdcf4e9b27267f11bc2fbf59475b301b7149a3d56cce7715af"
+  },
+  "folds": [
+    "2022Q1",
+    "2022Q4",
+    "2023Q2",
+    "2023Q4"
+  ],
+  "targets": {
+    "precision": 0.9,
+    "recall": 0.8,
+    "each_observed_type_recall": 0.5,
+    "maximum_alert_rate": 0.02
+  },
+  "past_end": "20231231",
+  "configurations": {
+    "history": [
+      "history"
+    ],
+    "fine": [
+      "fine"
+    ],
+    "deep": [
+      "deep"
+    ],
+    "history_fine": [
+      "history",
+      "fine"
+    ],
+    "history_deep": [
+      "history",
+      "deep"
+    ],
+    "history_fine_deep": [
+      "history",
+      "fine",
+      "deep"
+    ]
+  },
+  "gated_configurations": [
+    "history",
+    "history_fine",
+    "history_deep",
+    "history_fine_deep"
+  ],
+  "novelty_tail_levels": [
+    0.1,
+    0.05,
+    0.02,
+    0.01,
+    0.005,
+    0.002,
+    0.001,
+    0.0005,
+    0.0002,
+    0.0001,
+    5E-05,
+    2E-05,
+    1E-05,
+    5E-06,
+    2E-06,
+    1E-06
+  ],
+  "gate_thresholds": [
+    0,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.125,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "mixing": "Equal arithmetic mean of declared verified scores after float64 promotion. No fitted weights. Ensemble score is not calibrated fraud probability.",
+  "selection": "Fixed inherited normal novelty and supervised-gate grid; all distinct common supervised cuts with ties; disabled normal head included. Maximize TP then minimize FP only among policies passing all four unchanged targets. Report diagnostic precision-budget maxima separately.",
+  "new_model_fits": 0,
+  "source_verification": "Recompute prior-only fit/development features and targets signatures; hash saved models and scores; require previous exact serialized replay. No new model replay or training in this score reuse stage.",
+  "freeze_note": "Protocol written before any new score combination/policy search. Responds to previously observed errors; not preregistration of original study.",
+  "evaluation_limit": "Repeated selection on the same four past development windows. Not independent future validation or real-fraud performance. All 2024 rows excluded from fit/selection. Closed-window inputs do not support immediate per-event inference. No verified low-amount anomaly labels.",
+  "runtime_model_changed": false,
+  "operational_release_ready": false
+}

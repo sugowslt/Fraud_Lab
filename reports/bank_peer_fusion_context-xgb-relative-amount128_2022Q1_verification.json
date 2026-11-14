@@ -1,0 +1,35 @@
+{
+  "stage": "relative_amount_candidate_saved_outputs_verified",
+  "new_models_fit": 0,
+  "record_sha256": "6cf7b7fd5cc4996a870055b3ed655364421f8fbd92acb7d0e92d2e0c146b62e8",
+  "protocol_sha256": "f672a4c20edf2fad355b57488fb530732f2eeb06b8bdb4ac4d2ecfa7afcbc050",
+  "verification_code_sha256": "380232e633c03e6d60f63eb03995ae98548e2ccc7b46510fd364c5323f7aaad6",
+  "past_split_witnesses_checked": 120,
+  "maximum_direct_sum_gap": 0.0,
+  "original123_122_plus_relative6_inputs_verified": true,
+  "full_saved_checkpoint_artifact_processor_selection_scaler_scores_exact": true,
+  "original_scalar_reused_without_optimization": true,
+  "all_types_and_four_goals_checked": true,
+  "confusion": {
+    "tp": 549,
+    "fp": 61,
+    "fn": 485,
+    "tn": 384334
+  },
+  "numeric_development": {
+    "maximum_absolute_context": 0.9999995827674866,
+    "tree_vs_leaf_sum_max_error": 3.986060619354248e-07,
+    "float64_addition_max_error": 0.0,
+    "scalar_separate_from_context_bound": true
+  },
+  "numeric_training": {
+    "maximum_absolute_context": 0.9999995827674866,
+    "tree_vs_leaf_sum_max_error": 3.986060619354248e-07,
+    "float64_addition_max_error": 0.0,
+    "scalar_separate_from_context_bound": true
+  },
+  "runtime_model_changed": false,
+  "common_policy_selected": false,
+  "independent_fraud_validation": false,
+  "operational_release_ready": false
+}

@@ -1,0 +1,141 @@
+{
+  "stage": "27-51_original_csv_support_independently_verified",
+  "plan_sha256": "540b44b1d2d39d81d4298158f92c66bf066b7a808b64aa5824d7e503a3f34152",
+  "report_sha256": "168816dcc7617c78b2be4fbb43822f75c64a632a46799835570c2c26dfc5c639",
+  "daily_ledger_sha256": "962b91e559c4c151358803ff8f2211ac16b87b1556497f42a0bd119689270efb",
+  "original_source_files": [
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2021_3분기.csv",
+      "sha256": "b45bc854d7cac9920594743aa0d38b84096e327e10b67d07e7d098b34e25f7d3",
+      "rows": 82050,
+      "positives": 83
+    },
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2021_4분기.csv",
+      "sha256": "f03d6eee1ddbe78e87a4e35be0aa6d5ba51587d4184a6be8b3ae64310590d4db",
+      "rows": 274136,
+      "positives": 546
+    },
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2022_1분기.csv",
+      "sha256": "30613b69f3287928543e86548d74619425629860c5c23240d7662ca45e088f43",
+      "rows": 342558,
+      "positives": 910
+    },
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2022_2분기.csv",
+      "sha256": "fe0953e37103951fe866cc36db3801b191e34e781c3e7c437e700cd87c9eac10",
+      "rows": 256532,
+      "positives": 995
+    },
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2022_3분기.csv",
+      "sha256": "d5fbb12c006504fa11e4e47a93b46531a1d19839ec2c8410e7ee3768604049ff",
+      "rows": 292259,
+      "positives": 1236
+    },
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2022_4분기.csv",
+      "sha256": "2df2b335faed8e37d74be91b4f0c4d3f2639ebdbb7cedb15aff897acea937457",
+      "rows": 260228,
+      "positives": 1011
+    },
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2023_1분기.csv",
+      "sha256": "fad53a94c8042c7c42c967c193b0dfad917350eef700d5f58284fe98dd0508ac",
+      "rows": 274648,
+      "positives": 851
+    },
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2023_2분기.csv",
+      "sha256": "da804da5e0c290ce8fd03ea47784135e03898764f2b1ba6908ed12327fbeb552",
+      "rows": 298749,
+      "positives": 840
+    },
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2023_3분기.csv",
+      "sha256": "811b561c86888dda0c5fab286678a5d93c473f916853893d430be92dfb9e0b04",
+      "rows": 301285,
+      "positives": 1254
+    },
+    {
+      "path": "data/training/전자금융공동망/21-2_전자금융공동망_데이터_2023_4분기.csv",
+      "sha256": "b59d2cfd4c683bc3d1203341f22265a14c237ca8abdefa6b92d79cc0f3cca7fb",
+      "rows": 286663,
+      "positives": 1630
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2021_3분기.csv",
+      "sha256": "016e00aee8b9d1862c0185dd6000be4685471f19d94d5ea4d796ada64ad27439",
+      "rows": 10319,
+      "positives": 8
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2021_4분기.csv",
+      "sha256": "9d37b56a32f4a4e0eac435acba42079331e7be06977ecf8c9cc69539a0805610",
+      "rows": 33835,
+      "positives": 63
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2022_1분기.csv",
+      "sha256": "4827eb2cc8a637c7dbe190e008c64b3c5e78b8ebac82588fc49b9c2d9abd56a8",
+      "rows": 42871,
+      "positives": 124
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2022_2분기.csv",
+      "sha256": "89b095c391e0c39f3cb76721154dfc26c3e182a8a84b8a84e645a8345dfa6161",
+      "rows": 32109,
+      "positives": 119
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2022_3분기.csv",
+      "sha256": "c5ea4e8377da5a152473b8f35a3b487a1f68cec5bc58e782e651ae5655160a4f",
+      "rows": 36141,
+      "positives": 174
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2022_4분기.csv",
+      "sha256": "d04d50d08d09bf1d5c434b1cfae29f10bbd551ffdbdcba19ab0b4fef619ef265",
+      "rows": 32582,
+      "positives": 133
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2023_1분기.csv",
+      "sha256": "ba1a1f3e0c0d645a8c4f2cb304dd1327b2b420bf23951e5c77edee5c8a354989",
+      "rows": 34413,
+      "positives": 117
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2023_2분기.csv",
+      "sha256": "4220562fad9c928788029af682482dd1c83b6baacd0dc3fa795fd51c0d73eff5",
+      "rows": 37436,
+      "positives": 109
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2023_3분기.csv",
+      "sha256": "9eac8e76257c2ed34f87f458034b40be9fdc9276608613552cb7d0e6608f50c0",
+      "rows": 37679,
+      "positives": 142
+    },
+    {
+      "path": "data/validation/전자금융공동망/21-2_전자금융공동망_데이터_2023_4분기.csv",
+      "sha256": "d0461a2cb014551959285f57db15d286b72188971e59c7b6385de1cf1247701b",
+      "rows": 35913,
+      "positives": 194
+    }
+  ],
+  "source_rows_verified": 3002406,
+  "all_daily_label_type_counts_verified": true,
+  "all_positive_account_date_support_verified": true,
+  "strict_cut_exhaustively_checked": true,
+  "all_142_input_names_and_time_boundaries_verified": true,
+  "earliest_all_type_cut": "20220206",
+  "new_research_fits": 0,
+  "research_fits_total": 79,
+  "model_predictions": 0,
+  "feature_reconstructions": 0,
+  "no_2024_rows_read": true,
+  "runtime_model_changed": false,
+  "seconds": 10.894
+}

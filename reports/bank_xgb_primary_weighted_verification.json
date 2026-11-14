@@ -1,0 +1,158 @@
+{
+  "stage": "27-46_weighted_independently_verified",
+  "plan_sha256": "13b3eb80e8c37fc32a5b7578944455399f492dde2dca8bca4556c8d199f1e3b3",
+  "selection_sha256": "c494dc1b86f3b0394b7fe7dd57d81afd776f00a12e36606f4a3f42637c6eb40d",
+  "report_sha256": "28131e151fe1ceb5c9c05248125a027ef4178cb1beda18fb3f32bb724933f67a",
+  "source": {
+    "source_rows": 785769,
+    "unique_original_ids": 785769,
+    "source_identity_sha256": "f6d4021377dd95b7de0095708abb0b0a7c24b3de88f5e99304faaf6c3621faee",
+    "disjoint_past_validation_rows": 205960,
+    "support": {
+      "november": {
+        "fit": {
+          "rows": 194380,
+          "positives": 259,
+          "positive_types": {
+            "1.0": 11,
+            "2.0": 194,
+            "3.0": 44,
+            "5.0": 10
+          },
+          "feature_sha256": "feb10616bc588dfe66836855f32237064dc0421b1f6e4ff703b3c161bb882cfc",
+          "target_sha256": "755fa131a9ee5a0e9227f141b8251eb1a6aadfe3691d00be3d6a92afc5fa1762"
+        },
+        "validation": {
+          "rows": 86282,
+          "positives": 164,
+          "positive_types": {
+            "1.0": 25,
+            "2.0": 86,
+            "3.0": 52,
+            "5.0": 1
+          },
+          "feature_sha256": "5eb09f4f7437548bd5d27e1f351da7b6a5da181ada6256178e1e823194bdc004",
+          "target_sha256": "04fe797d382d3541793d401d3d151422dc70b9950e74eee343ec1dd20a458e0c"
+        }
+      },
+      "december": {
+        "fit": {
+          "rows": 280662,
+          "positives": 423,
+          "positive_types": {
+            "1.0": 36,
+            "2.0": 280,
+            "3.0": 96,
+            "5.0": 11
+          },
+          "feature_sha256": "164cc0e0df5e8e6073f1fe360446b2f1695dd7023cb017f09dab52590677e222",
+          "target_sha256": "44734f9ef5f14b2369d480917cf441e975e310fb25e7c9073c94359689fb028b"
+        },
+        "validation": {
+          "rows": 119678,
+          "positives": 277,
+          "positive_types": {
+            "1.0": 62,
+            "2.0": 118,
+            "3.0": 92,
+            "5.0": 5
+          },
+          "feature_sha256": "c1cfe456cdfe3f3186d8ff6ade8397f244b53240439f064a72369915c7588ae5",
+          "target_sha256": "44966bcaa370e701383c6674c01f7eeb649d06801660be670785968669c0f6d6"
+        }
+      },
+      "full": {
+        "fit": {
+          "rows": 400340,
+          "positives": 700,
+          "positive_types": {
+            "1.0": 98,
+            "2.0": 398,
+            "3.0": 188,
+            "5.0": 16
+          },
+          "feature_sha256": "11fc6fd3dc89514cc76bcbe259ca4ca7f40f1b3bdf8560bf66fea0518d8d0cdf",
+          "target_sha256": "9751a4d8377d82405b34da4ae595f3be591362f425a2dbc6f4f72f7db544eba4"
+        },
+        "validation": {
+          "rows": 385429,
+          "positives": 1034,
+          "positive_types": {
+            "1.0": 195,
+            "2.0": 529,
+            "3.0": 253,
+            "4.0": 18,
+            "5.0": 16,
+            "7.0": 23
+          },
+          "feature_sha256": "f60c76e36249377806a4feb7ad1f7a863fa50883c46c738a0a874bb693400f98",
+          "target_sha256": "3e585c006cef3aebadae6a4d0e9205547b19fe74be78361e2df6dc804e7e2182"
+        }
+      }
+    },
+    "source_dates_labels_order_and_fit_only_vocabulary_verified": true,
+    "feature_history_limit": "Reconstructs all142 immutable cached inputs and raw fields; no independent full historical feature algorithm.",
+    "prior_source_reconstruction_reused": true,
+    "prior_verification_sha256": "af44ef48b75b1c52561a403704065ecab052315a735f8ab794f76f796bf89898",
+    "all_current_input_and_target_hashes_verified": true,
+    "new_source_sql_reconstruction_run": false
+  },
+  "actual_fits": {
+    "w3-november": {
+      "weight": 3,
+      "rounds": 800,
+      "fit_rows": 194380,
+      "positives": 259,
+      "actual_base_score": 0.12088741,
+      "actual_max_depth": 6
+    },
+    "w3-december": {
+      "weight": 3,
+      "rounds": 800,
+      "fit_rows": 280662,
+      "positives": 423,
+      "actual_base_score": 0.121109135,
+      "actual_max_depth": 6
+    },
+    "w8-november": {
+      "weight": 8,
+      "rounds": 800,
+      "fit_rows": 194380,
+      "positives": 259,
+      "actual_base_score": 0.1237101,
+      "actual_max_depth": 6
+    },
+    "w8-december": {
+      "weight": 8,
+      "rounds": 800,
+      "fit_rows": 280662,
+      "positives": 423,
+      "actual_base_score": 0.12430554,
+      "actual_max_depth": 6
+    },
+    "full": {
+      "weight": 8,
+      "rounds": 800,
+      "fit_rows": 400340,
+      "positives": 700,
+      "actual_base_score": 0.12512979,
+      "actual_max_depth": 6
+    }
+  },
+  "selected_key": "8-800",
+  "full_fit_rows": 400340,
+  "development_rows": 385429,
+  "past_candidate_count": 18,
+  "per_period_prefix_count": 36,
+  "new_research_fits": 5,
+  "research_fits_total": 68,
+  "goal_search": {
+    "distinct_thresholds_checked": 356692,
+    "eligible_thresholds": 0,
+    "selected": null
+  },
+  "runtime_model_changed": false,
+  "operational_release_ready": false,
+  "seconds": 13.029,
+  "evaluation_limit": "Seen synthetic development labels, not independent real-fraud validation."
+}

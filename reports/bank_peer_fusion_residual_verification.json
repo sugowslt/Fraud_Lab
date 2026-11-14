@@ -1,0 +1,20 @@
+{
+  "stage": "context122_residual_directly_verified",
+  "new_research_fits": 0,
+  "audit_sha256": "3a3df69d49a6f9a958020c31a15320e5e2c0b8ece72a7c95411d86d257e6c50e",
+  "protocol_sha256": "fbb0b88d57464b7bd2ec675397aa6fe285fa9b20cc94782b1ea624d56227cdae",
+  "verification_code_sha256": "389ec3243dc1eab51a6680f7be5b597efc77f2edd4af7d4ab887ce424c19c548",
+  "original_case_rows_verified": 1108,
+  "native_manual_tree_paths_verified": 55400,
+  "direct_case_rank_tie_checks": 4432,
+  "exact_identity_definitions_independently_checked": 5,
+  "direct_original_core_fields_checked": true,
+  "manual_leaf_sum_max_error": 3.864988684654236e-07,
+  "native_contribution_sum_max_error": 4.4143234845250845e-07,
+  "all_residuals_types_four_goals_night_checked": true,
+  "independent_features_regenerated": false,
+  "independent_fraud_validation": false,
+  "runtime_model_changed": false,
+  "common_policy_selected": false,
+  "operational_release_ready": false
+}

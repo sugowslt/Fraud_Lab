@@ -1,0 +1,41 @@
+{
+  "stage": "standalone_no_fit_residual_verified",
+  "new_models_fit": 0,
+  "record_sha256": "5e691ce2d539304dd2ef8ac2141921de4946391186f88c9a27d8fbe9b0f0bf2b",
+  "verification_code_sha256": "b26e84e8475d701b965ab71721d200773384277675da5bde255b9c5f73d5f5be",
+  "raw_rows_verified": 2641,
+  "positive_rows_verified": 1034,
+  "distribution_population_checks": 1232,
+  "prefix_exact_tie_threshold_checks": 808181,
+  "manual_native_paths": {
+    "past_positive": {
+      "paths_checked": 487200,
+      "maximum_manual_native_margin_gap": 8.735314622754231e-06,
+      "maximum_per_row_error_bound": 0.0004966355539364926,
+      "all_per_row_bounds_passed": true
+    },
+    "development_cases": {
+      "paths_checked": 2112800,
+      "maximum_manual_native_margin_gap": 1.2730186426779255e-05,
+      "maximum_per_row_error_bound": 0.0005133596412844862,
+      "all_per_row_bounds_passed": true
+    }
+  },
+  "representative_native_contribution_rows": 22,
+  "maximum_contribution_margin_gap": 4.407218511914834e-06,
+  "all_native_prefixes_independently_checked": [
+    0,
+    1,
+    50,
+    100,
+    200,
+    400,
+    600,
+    800
+  ],
+  "causal_failure_proved": false,
+  "model_or_policy_selected": false,
+  "independent_fraud_validation": false,
+  "runtime_model_changed": false,
+  "operational_release_ready": false
+}

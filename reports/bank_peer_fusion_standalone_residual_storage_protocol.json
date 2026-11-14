@@ -1,0 +1,10 @@
+{
+  "id": "standalone-residual-missing-storage-binding-20261009-v1",
+  "code_sha256": "998705fc58f5e92423089f880bb750b9d06237ba2e79826f3489262f26ef6051",
+  "archive_sha256": "9d51deac10a05f08b45cd4a132b054afff2a576f13979104b9b84b07419f86a1",
+  "original_protocol_sha256": "5d2d5cba46f320085979aea4777cc72c584257a2c9c8d172a826539dbea3d2d0",
+  "storage_code_sha256": "a58be10806d9a7ba7c031a89c5da2983adbd668c4f66d1f13d81792825ee9f4c",
+  "only_change": "Temporarily supply legacy.save_npz with previously signed atomic NPZ writer",
+  "original_audit_assertions_contract_metrics_unchanged": true,
+  "new_models_fit": 0
+}

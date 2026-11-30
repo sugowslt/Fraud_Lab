@@ -9,12 +9,14 @@ CREATE TABLE IF NOT EXISTS bank_decision (
     alert BOOLEAN NOT NULL,
     threshold DOUBLE PRECISION NOT NULL CHECK (threshold >= 0 AND threshold <= 1),
     model_version VARCHAR(64) NOT NULL,
+    policy_version VARCHAR(64),
     request_key VARCHAR(64),
     request_hash VARCHAR(64)
 );
 
 ALTER TABLE bank_decision ADD COLUMN IF NOT EXISTS request_key VARCHAR(64);
 ALTER TABLE bank_decision ADD COLUMN IF NOT EXISTS request_hash VARCHAR(64);
+ALTER TABLE bank_decision ADD COLUMN IF NOT EXISTS policy_version VARCHAR(64);
 
 CREATE INDEX IF NOT EXISTS idx_bank_decision_alert_created
     ON bank_decision (alert, created_at DESC);
@@ -44,6 +46,9 @@ CREATE TABLE IF NOT EXISTS bank_contextual_event (
     observed_context CLOB NOT NULL,
     feature_snapshot CLOB NOT NULL
 );
+
+ALTER TABLE bank_contextual_event ADD COLUMN IF NOT EXISTS display_occurred_at TIMESTAMP;
+ALTER TABLE bank_contextual_event ADD COLUMN IF NOT EXISTS display_name VARCHAR(80);
 
 CREATE INDEX IF NOT EXISTS idx_bank_contextual_source_date
     ON bank_contextual_event (source_account, transaction_date, decision_id);

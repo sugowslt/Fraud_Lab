@@ -77,6 +77,9 @@ data class BankContextualEvidence(
     val observedContext: Map<String, Double>,
     val featureSnapshot: Map<String, Double>,
 ) {
+    val policyVersion: String?
+        get() = decision.policyVersion
+
     // The fixed v1 model has the same observed amount range as v2. Derive
     // this policy from immutable saved values, never a later account history.
     val supportAssessment: BankSupportAssessment
@@ -103,11 +106,14 @@ class BankContextualEventRepository(
         )
     }
 
-    fun latestDate(transaction: BankContextualTransaction): LocalDate? = jdbc.query(
+    fun latestDate(transaction: BankContextualTransaction): LocalDate? =
+        latestDate(transaction.sourceAccount, transaction.sourceInstitution)
+
+    internal fun latestDate(sourceAccount: String, sourceInstitution: String): LocalDate? = jdbc.query(
         "SELECT MAX(transaction_date) FROM bank_contextual_event WHERE source_account = ? AND source_institution = ?",
         RowMapper { result: ResultSet, _: Int -> result.getObject(1, LocalDate::class.java) },
-        transaction.sourceAccount,
-        transaction.sourceInstitution,
+        sourceAccount,
+        sourceInstitution,
     ).singleOrNull()
 
     /** Returns at most maxRows + 1 so the caller can reject overflow, never truncate. */
@@ -189,6 +195,8 @@ class BankContextualEventRepository(
         observedContext: Map<String, Double>,
         featureSnapshotJson: String,
         featureSnapshot: Map<String, Double>,
+        policyVersion: String? = null,
+        display: DashboardTransactionDisplay? = null,
     ): BankContextualEvidence = transactionTemplate.execute {
         val decision = decisions.save(
             amount = transaction.amount,
@@ -201,14 +209,16 @@ class BankContextualEventRepository(
             modelVersion = modelVersion,
             requestKey = requestKey,
             requestHash = requestHash,
+            policyVersion = policyVersion,
         )
         jdbc.update(
             """INSERT INTO bank_contextual_event
                 (decision_id, transaction_date, source_account, destination_account,
                  source_institution, destination_institution, history_count,
                  history_window_start, history_status, context_status, evidence_type,
-                 feature_schema_version, prior_summary, observed_context, feature_snapshot)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(),
+                 feature_schema_version, prior_summary, observed_context, feature_snapshot,
+                 display_occurred_at, display_name)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(),
             decision.id,
             transaction.transactionDate,
             transaction.sourceAccount,
@@ -224,6 +234,8 @@ class BankContextualEventRepository(
             priorSummaryJson,
             observedContextJson,
             featureSnapshotJson,
+            display?.occurredAt,
+            display?.name,
         )
         BankContextualEvidence(
             decision, transaction.transactionDate, historyCount, historyWindowStart,
@@ -235,7 +247,7 @@ class BankContextualEventRepository(
     fun findEvidence(decisionId: String, mapper: tools.jackson.databind.ObjectMapper): BankContextualEvidence? {
         val stored = jdbc.query(
             """SELECT d.id, d.created_at, d.amount, d.time_bucket, d.fund_type, d.channel,
-                      d.risk_score, d.alert, d.threshold, d.model_version,
+                      d.risk_score, d.alert, d.threshold, d.model_version, d.policy_version,
                       e.transaction_date, e.history_count, e.history_window_start,
                       e.history_status, e.context_status, e.evidence_type, e.feature_schema_version,
                       e.prior_summary, e.observed_context, e.feature_snapshot
@@ -264,7 +276,7 @@ class BankContextualEventRepository(
         parameters += limit
         return jdbc.query(
             """SELECT d.id, d.created_at, d.amount, d.time_bucket, d.fund_type, d.channel,
-                      d.risk_score, d.alert, d.threshold, d.model_version,
+                      d.risk_score, d.alert, d.threshold, d.model_version, d.policy_version,
                       e.transaction_date, e.history_count, e.history_window_start,
                       e.history_status, e.context_status, e.evidence_type, e.feature_schema_version,
                       e.prior_summary, e.observed_context, e.feature_snapshot
@@ -306,6 +318,7 @@ class BankContextualEventRepository(
                     alert = result.getBoolean("alert"),
                     threshold = result.getDouble("threshold"),
                     modelVersion = result.getString("model_version"),
+                    policyVersion = result.getString("policy_version"),
                 ),
                 transactionDate = result.getObject("transaction_date", LocalDate::class.java),
                 historyCount = result.getInt("history_count"),

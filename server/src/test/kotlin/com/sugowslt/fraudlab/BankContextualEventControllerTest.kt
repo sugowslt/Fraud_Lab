@@ -1,10 +1,12 @@
 package com.sugowslt.fraudlab
 
+import com.sugowslt.fraudlab.fiveclass.CardFiveClassAnalysisRepository
 import com.sun.net.httpserver.HttpServer
 import java.net.InetSocketAddress
 import java.math.BigDecimal
 import java.nio.charset.StandardCharsets
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import java.time.format.DateTimeFormatter
 import java.util.UUID
@@ -15,9 +17,11 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.support.DefaultListableBeanFactory
 import org.springframework.core.io.ClassPathResource
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.jdbc.datasource.DriverManagerDataSource
@@ -26,6 +30,270 @@ import tools.jackson.databind.json.JsonMapper
 
 class BankContextualEventControllerTest {
     private val mapper = JsonMapper.builder().build()
+
+    @Test
+    fun `dashboard transfer uses the real request contract and retains precision policy and limitations`() {
+        val jdbc = database()
+        val decisions = BankDecisionRepository(jdbc)
+        val contextual = BankContextualEventRepository(jdbc, decisions)
+        val received = CopyOnWriteArrayList<String>()
+        val server = fakeModel(received)
+        try {
+            val url = "http://127.0.0.1:${server.address.port}"
+            fun dashboard(threshold: String) = dashboard(jdbc, url, BankContextualEventController(
+                url, decisions, contextual, mapper, AlertPolicies(bankThreshold = threshold),
+            ))
+            val date = "2025-06-14T13:42:27"
+            val input = dashboardInput(date, "mobile", "14500")
+            val initial = dashboard("0.5")
+            val dateRange = initial.inputCatalog().getValue("bank") as Map<*, *>
+            val today = dashboardBankToday()
+            assertNull(dateRange["minDate"])
+            assertEquals(today.toString(), dateRange["maxDate"])
+            val future = initial.bank(dashboardInput("${today.plusDays(1)}T00:00", "mobile", "14500"), "dashboard-future")
+            assertEquals(400, future.statusCode.value())
+            assertEquals("future_date", (future.body as Map<*, *>)["code"])
+            val outsideAmount = initial.bank(dashboardInput(date, "mobile", "99999999999999992"), "dashboard-large")
+            assertEquals(400, outsideAmount.statusCode.value())
+            assertEquals("amount", (outsideAmount.body as Map<*, *>)["field"])
+            assertTrue(received.isEmpty())
+            val original = initial.bank(input, "dashboard-original")
+            assertEquals(201, original.statusCode.value())
+            val decision = original.body as DashboardDecision
+            assertEquals(date, decision.occurredAt)
+            assertEquals("시연 수취처", decision.displayName)
+            assertEquals("14500", decision.amount)
+            assertFalse(decision.alert)
+            assertEquals(0.4, decision.score)
+            assertEquals(0.5, decision.threshold)
+            assertEquals(AlertPolicies(bankThreshold = "0.5").bank(0.3).version, decision.policyVersion)
+            assertEquals(0L, decision.historyCount)
+            assertTrue(decision.limitations.any { "2024년" in it })
+            assertTrue(decision.limitations.any { "출금 이력" in it })
+            val request = mapper.readTree(received.single())
+            val transaction = request["transaction"]
+            assertEquals("20250614", transaction["거래일자"].stringValue())
+            assertEquals(12, transaction["거래시간대"].intValue())
+            assertEquals(14500, transaction["거래금액"].intValue())
+            assertEquals("4", transaction["매체구분"].stringValue())
+            assertEquals("0", transaction["자금구분"].stringValue())
+            assertEquals(DashboardDemoCatalog.bankSourceAccount, transaction["출금계좌일련번호"].stringValue())
+            assertEquals(DashboardDemoCatalog.bankDestinationAccount, transaction["입금계좌일련번호"].stringValue())
+            assertTrue(request["history"].isEmpty)
+
+            val saved = jdbc.query("SELECT display_occurred_at,display_name FROM bank_contextual_event", { row, _ ->
+                DashboardTransactionDisplay(row.getObject(1, LocalDateTime::class.java), row.getString(2))
+            }).single()
+            assertEquals(DashboardTransactionDisplay(LocalDateTime.parse(date), decision.displayName), saved)
+            val savedRange = initial.inputCatalog().getValue("bank") as Map<*, *>
+            assertEquals("2025-06-14", savedRange["minDate"])
+            val earlier = initial.bank(dashboardInput("2025-06-13T23:59", "mobile", "14500"), "dashboard-earlier")
+            assertEquals(409, earlier.statusCode.value())
+            assertEquals("date_order", (earlier.body as Map<*, *>)["code"])
+            assertEquals(1, received.size)
+
+            val adjusted = dashboard("0.2")
+            val replay = adjusted.bank(input, "dashboard-original")
+            assertEquals(200, replay.statusCode.value())
+            assertEquals(decision, replay.body)
+            assertEquals(409, adjusted.bank(dashboardInput("2025-06-14T13:42:28", "mobile", "14500"), "dashboard-original").statusCode.value())
+            val changed = adjusted.bank(dashboardInput("2025-06-15T02:15:01", "internet", "28000"), "dashboard-next")
+            assertEquals(201, changed.statusCode.value())
+            val next = changed.body as DashboardDecision
+            assertTrue(next.alert)
+            assertEquals(1L, next.historyCount)
+            assertEquals(0.2, next.threshold)
+            assertEquals(2, received.size)
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
+    fun `dashboard transfer distinguishes model failure from uncertain storage and retries with one saved record`() {
+        val jdbc = database()
+        val decisions = BankDecisionRepository(jdbc)
+        val contextual = BankContextualEventRepository(jdbc, decisions)
+        val received = CopyOnWriteArrayList<String>()
+        val server = fakeModel(received)
+        val url = "http://127.0.0.1:${server.address.port}"
+        try {
+            val dashboard = dashboard(jdbc, url, controller(server, decisions, contextual))
+            val input = dashboardInput("2024-06-14T13:42", "internet", "14500")
+            jdbc.execute("ALTER TABLE bank_contextual_event ADD CONSTRAINT reject_dashboard CHECK (display_name IS NULL)")
+            val uncertain = dashboard.bank(input, "dashboard-retry")
+            assertEquals(503, uncertain.statusCode.value())
+            assertEquals("storage_unconfirmed", (uncertain.body as Map<*, *>)["code"])
+            assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM bank_decision", Int::class.java))
+
+            jdbc.execute("ALTER TABLE bank_contextual_event DROP CONSTRAINT reject_dashboard")
+            assertEquals(201, dashboard.bank(input, "dashboard-retry").statusCode.value())
+            server.stop(0)
+            jdbc.execute("ALTER TABLE bank_decision RENAME TO unavailable_bank_decision")
+            try {
+                val cannotReadSaved = dashboard.bank(input, "dashboard-retry")
+                assertEquals(503, cannotReadSaved.statusCode.value())
+                assertEquals("storage_unconfirmed", (cannotReadSaved.body as Map<*, *>)["code"])
+            } finally {
+                jdbc.execute("ALTER TABLE unavailable_bank_decision RENAME TO bank_decision")
+            }
+            assertEquals(200, dashboard.bank(input, "dashboard-retry").statusCode.value())
+            val unavailable = dashboard.bank(input, "dashboard-model-offline")
+            assertEquals(503, unavailable.statusCode.value())
+            assertEquals("model_unavailable", (unavailable.body as Map<*, *>)["code"])
+            assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM bank_decision", Int::class.java))
+            assertEquals(2, received.size)
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    private fun dashboard(jdbc: JdbcTemplate, url: String, controller: BankContextualEventController): DashboardInputController {
+        val factory = DefaultListableBeanFactory()
+        return DashboardInputController(
+            DashboardDemoCatalog(factory.getBeanProvider(CardCalendarCandidateRepository::class.java), jdbc, mapper),
+            factory.getBeanProvider(CardFiveClassAnalysisRepository::class.java), controller, mapper, url, url,
+        )
+    }
+
+    private fun dashboardInput(occurredAt: String, method: String, amount: String): tools.jackson.databind.JsonNode =
+        mapper.valueToTree(mapOf("occurredAt" to occurredAt, "method" to method, "recipient" to "demo-recipient", "amount" to amount))
+
+    @Test
+    fun `configured bank policy changes the stored alert without changing the model response contract`() {
+        val jdbc = database()
+        val decisions = BankDecisionRepository(jdbc)
+        val contextual = BankContextualEventRepository(jdbc, decisions)
+        val received = CopyOnWriteArrayList<String>()
+        val server = fakeModel(received)
+        try {
+            val policies = AlertPolicies(bankThreshold = "0.5")
+            val controller = BankContextualEventController("http://127.0.0.1:${server.address.port}", decisions, contextual, mapper, policies)
+            val result = controller.scoreAndStore(input("A", "B", "20240502", 100), "policy-override")
+            assertEquals(201, result.statusCode.value())
+            val evidence = mapper.readTree(result.body!!)
+            val decision = evidence["decision"]
+            assertEquals(0.4, decision["riskScore"].doubleValue())
+            assertEquals(0.5, decision["threshold"].doubleValue())
+            assertFalse(decision["alert"].booleanValue())
+            assertEquals("test-v1", decision["modelVersion"].stringValue())
+            assertEquals(policies.bank(0.3).version, evidence["policyVersion"].stringValue())
+            assertEquals(setOf("id", "createdAt", "amount", "timeBucket", "fundType", "channel", "riskScore", "alert", "threshold", "modelVersion"),
+                decision.properties().map { it.key }.toSet())
+            assertEquals(setOf("transaction", "history", "priorSummary"), mapper.readTree(received.single()).properties().map { it.key }.toSet())
+            val stored = decisions.findByRequestKey("policy-override")!!.decision
+            assertEquals(0.5, stored.threshold)
+            assertFalse(stored.alert)
+            assertEquals("test-v1", stored.modelVersion)
+            assertEquals(evidence["policyVersion"].stringValue(), stored.policyVersion)
+            assertEquals(result.body, controller.evidence(stored.id).body)
+            assertEquals(stored.policyVersion, controller.evidencePage(10, alert = false).items.single().policyVersion)
+            assertEquals(0, controller.evidencePage(10, alert = true).items.size)
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
+    fun `default policy retains upstream threshold and policy boundary is inclusive`() {
+        listOf(null to 0.3, "0.4" to 0.4).forEachIndexed { index, (override, expectedThreshold) ->
+            val jdbc = database()
+            val decisions = BankDecisionRepository(jdbc)
+            val contextual = BankContextualEventRepository(jdbc, decisions)
+            val server = fakeModel(CopyOnWriteArrayList())
+            try {
+                val controller = if (override == null) controller(server, decisions, contextual) else
+                    BankContextualEventController("http://127.0.0.1:${server.address.port}", decisions, contextual, mapper, AlertPolicies(bankThreshold = override))
+                val response = controller.scoreAndStore(input("A", "B", "20240502", 100), "policy-boundary-$index")
+                assertEquals(201, response.statusCode.value())
+                val evidence = mapper.readTree(response.body!!)
+                assertEquals(expectedThreshold, evidence["decision"]["threshold"].doubleValue())
+                assertTrue(evidence["decision"]["alert"].booleanValue())
+                assertTrue(evidence["policyVersion"].stringValue().isNotBlank())
+            } finally {
+                server.stop(0)
+            }
+        }
+    }
+
+    @Test
+    fun `policy changes do not rewrite stored evidence on idempotent replay`() {
+        val jdbc = database()
+        val decisions = BankDecisionRepository(jdbc)
+        val contextual = BankContextualEventRepository(jdbc, decisions)
+        val received = CopyOnWriteArrayList<String>()
+        val server = fakeModel(received)
+        try {
+            val url = "http://127.0.0.1:${server.address.port}"
+            val oldController = BankContextualEventController(url, decisions, contextual, mapper, AlertPolicies(bankThreshold = "0.5"))
+            val body = input("A", "B", "20240502", 100)
+            val original = oldController.scoreAndStore(body, "policy-replay")
+            val newController = BankContextualEventController(url, decisions, contextual, mapper, AlertPolicies(bankThreshold = "0.2"))
+            val replay = newController.scoreAndStore(body, "policy-replay")
+            assertEquals(200, replay.statusCode.value())
+            assertEquals(original.body, replay.body)
+            assertEquals(1, received.size)
+            assertEquals(409, newController.scoreAndStore(input("A", "B", "20240502", 200), "policy-replay").statusCode.value())
+            val changed = newController.scoreAndStore(input("A", "C", "20240503", 100), "policy-new")
+            assertEquals(201, changed.statusCode.value())
+            val evidence = mapper.readTree(changed.body!!)
+            assertEquals(0.2, evidence["decision"]["threshold"].doubleValue())
+            assertTrue(evidence["decision"]["alert"].booleanValue())
+            assertFalse(evidence["policyVersion"].stringValue() == mapper.readTree(original.body!!)["policyVersion"].stringValue())
+            assertEquals(2, received.size)
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
+    fun `override cannot hide an inconsistent upstream alert or enter through the request`() {
+        val jdbc = database()
+        val decisions = BankDecisionRepository(jdbc)
+        val contextual = BankContextualEventRepository(jdbc, decisions)
+        val received = CopyOnWriteArrayList<String>()
+        val server = fakeModel(received) { it.replace("\"alert\":true", "\"alert\":false") }
+        try {
+            val controller = BankContextualEventController("http://127.0.0.1:${server.address.port}", decisions, contextual, mapper, AlertPolicies(bankThreshold = "0.5"))
+            val body = input("A", "B", "20240502", 100)
+            assertEquals(502, controller.scoreAndStore(body, "invalid-upstream-with-policy").statusCode.value())
+            assertEquals(400, controller.scoreAndStore(body.dropLast(1) + ",\"threshold\":0.2}", "invalid-user-policy").statusCode.value())
+            assertEquals(1, received.size)
+            assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM bank_decision", Int::class.java))
+            assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM bank_contextual_event", Int::class.java))
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
+    fun `schema upgrade preserves old bank decisions without inventing a policy version`() {
+        val source = DriverManagerDataSource("jdbc:h2:mem:${UUID.randomUUID()};DB_CLOSE_DELAY=-1", "sa", "")
+        val jdbc = JdbcTemplate(source)
+        jdbc.execute("""CREATE TABLE bank_decision (
+            id VARCHAR(36) PRIMARY KEY, created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+            amount DECIMAL(19, 2) NOT NULL, time_bucket INTEGER NOT NULL,
+            fund_type VARCHAR(10) NOT NULL, channel VARCHAR(10) NOT NULL,
+            risk_score DOUBLE PRECISION NOT NULL, alert BOOLEAN NOT NULL,
+            threshold DOUBLE PRECISION NOT NULL, model_version VARCHAR(64) NOT NULL
+        )""")
+        val id = UUID.randomUUID().toString()
+        jdbc.update("""INSERT INTO bank_decision VALUES (?, CURRENT_TIMESTAMP, 100, 9, '0', '2', 0.4, TRUE, 0.3, 'legacy-v1')""", id)
+        ResourceDatabasePopulator(ClassPathResource("schema.sql")).execute(source)
+        ResourceDatabasePopulator(ClassPathResource("schema.sql")).execute(source)
+        val decisions = BankDecisionRepository(jdbc)
+        val legacy = decisions.findAlerts(10).single()
+        assertEquals(id, legacy.id)
+        assertEquals(null, legacy.policyVersion)
+        assertEquals("legacy-v1", legacy.modelVersion)
+        assertEquals(0.3, legacy.threshold)
+        assertTrue(legacy.alert)
+        assertEquals(legacy, decisions.findDecisions(10, null, null).single())
+        val current = decisions.save(BigDecimal("200"), 9, "0", "2", 0.4, false, 0.5, "new-v1", policyVersion = "bank-policy-new")
+        assertEquals("bank-policy-new", decisions.findDecisions(10, false, null).single().policyVersion)
+        assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM bank_decision", Int::class.java))
+        assertEquals(current.id, decisions.findDecisions(10, false, null).single().id)
+    }
 
     @Test
     fun `v1 low scores retain amount history and temporal support limitations on replay`() {

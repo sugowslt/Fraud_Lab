@@ -149,7 +149,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .panel, .metric { background: var(--surface); border: 0; border-radius: 19px; box-shadow: none; }
 .workspace-grid > .panel { border: 0; }
-.workspace-grid > .panel:first-child { border: 0; }
+.workspace-grid > .panel:is(:first-child, .candidate-demo-list) { border: 0; }
 .workspace-grid > .panel:last-child { position: sticky; top: 12px; }
 .panel { padding: 20px; min-width: 0; }
 .panel h2 { margin: 0 0 5px; color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.035em; }
@@ -432,9 +432,9 @@ footer { margin-top: 44px; padding-top: 19px; border-top: 1px solid #e5e8eb; col
   .kind-nav { display: flex; width: 100%; margin-bottom: 13px; }
   .kind-nav button { flex: 1; min-height: 48px; }
   .workspace-grid { gap: 13px; }
-  .workspace-grid > .panel:first-child .table-wrap { overflow: visible; }
-  .workspace-grid > .panel:first-child table { display: block; width: 100%; }
-  .workspace-grid > .panel:first-child tbody {
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) .table-wrap { overflow: visible; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) table { display: block; width: 100%; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: min(78%, 270px);
@@ -445,9 +445,9 @@ footer { margin-top: 44px; padding-top: 19px; border-top: 1px solid #e5e8eb; col
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
-  .workspace-grid > .panel:first-child tbody::-webkit-scrollbar { display: none; }
-  .workspace-grid > .panel:first-child thead { display: none; }
-  .workspace-grid > .panel:first-child tbody tr[data-id] {
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody::-webkit-scrollbar { display: none; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) thead { display: none; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody tr[data-id] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "scenario verdict" "id verdict" "amount score";
@@ -460,15 +460,15 @@ footer { margin-top: 44px; padding-top: 19px; border-top: 1px solid #e5e8eb; col
     background: #f9fafb;
     scroll-snap-align: start;
   }
-  .workspace-grid > .panel:first-child tbody tr[data-id].selected { background: #e8f3ff; box-shadow: inset 3px 0 #3182f6; }
-  .workspace-grid > .panel:first-child tbody td { display: block; padding: 0; border: 0; white-space: normal; }
-  .workspace-grid > .panel:first-child tbody td:nth-child(1) { grid-area: id; color: #6b7684; font-size: 11px; }
-  .workspace-grid > .panel:first-child tbody td:nth-child(2) { grid-area: scenario; color: var(--ink); font-size: 15px; font-weight: 700; }
-  .workspace-grid > .panel:first-child tbody td:nth-child(3) { grid-area: amount; color: #4e5968; font-size: 13px; }
-  .workspace-grid > .panel:first-child tbody td:nth-child(4) { grid-area: score; color: #4e5968; font-size: 13px; text-align: right; }
-  .workspace-grid > .panel:first-child tbody td:nth-child(5) { grid-area: verdict; text-align: right; }
-  .workspace-grid > .panel:first-child tbody tr:not([data-id]) { display: block; }
-  .workspace-grid > .panel:first-child tbody tr:not([data-id]) td { display: block; white-space: normal; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody tr[data-id].selected { background: #e8f3ff; box-shadow: inset 3px 0 #3182f6; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody td { display: block; padding: 0; border: 0; white-space: normal; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody td:nth-child(1) { grid-area: id; color: #6b7684; font-size: 11px; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody td:nth-child(2) { grid-area: scenario; color: var(--ink); font-size: 15px; font-weight: 700; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody td:nth-child(3) { grid-area: amount; color: #4e5968; font-size: 13px; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody td:nth-child(4) { grid-area: score; color: #4e5968; font-size: 13px; text-align: right; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody td:nth-child(5) { grid-area: verdict; text-align: right; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody tr:not([data-id]) { display: block; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody tr:not([data-id]) td { display: block; white-space: normal; }
   .preview-view[data-view="history"] table,
   .preview-view[data-view="history"] tbody { display: block; width: 100%; }
   .preview-view[data-view="history"] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -658,9 +658,9 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .detail-facts dd { overflow-wrap: anywhere; }
 @media (min-width: 721px) {
   .workspace-grid > .review-panel { max-height: calc(100dvh - 190px); overflow-y: auto; }
-  .workspace-grid > .panel:first-child { max-height: calc(100dvh - 190px); display: flex; flex-direction: column; }
-  .workspace-grid > .panel:first-child .table-wrap { max-height: calc(100dvh - 350px); min-height: 160px; overflow: auto; flex: 1; }
-  .workspace-grid > .panel:first-child thead { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) { max-height: calc(100dvh - 190px); display: flex; flex-direction: column; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) .table-wrap { max-height: calc(100dvh - 350px); min-height: 160px; overflow: auto; flex: 1; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) thead { position: sticky; top: 0; z-index: 1; background: var(--surface); }
 }
 @media (max-width: 720px) {
   .evaluation-disclosure .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -711,21 +711,21 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   .preview-view[data-view="workbench"] .view-heading p { display: none; }
   .workspace-grid { grid-template-columns: minmax(220px, .74fr) minmax(0, 1.26fr); gap: 8px; }
   .workspace-grid > .panel { padding: 10px; }
-  .workspace-grid > .panel:first-child .table-wrap { max-height: calc(100dvh - 330px); min-height: 220px; overflow: auto; }
-  .workspace-grid > .panel:first-child table, .workspace-grid > .panel:first-child tbody { display: block; width: 100%; }
-  .workspace-grid > .panel:first-child thead { display: none; }
-  .workspace-grid > .panel:first-child tr[data-id] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id verdict" "amount score" "scenario scenario"; gap: 1px 5px; padding: 6px 3px; border-bottom: 1px solid var(--quiet); }
-  .workspace-grid > .panel:first-child td { display: block; padding: 0; border: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
-  .workspace-grid > .panel:first-child td:nth-child(1) { grid-area: id; }
-  .workspace-grid > .panel:first-child td:nth-child(2) { grid-area: scenario; color: var(--muted); font-size: 10px; }
-  .workspace-grid > .panel:first-child td:nth-child(3) { grid-area: amount; }
-  .workspace-grid > .panel:first-child td:nth-child(4) { grid-area: score; text-align: right; }
-  .workspace-grid > .panel:first-child td:nth-child(5) { grid-area: verdict; text-align: right; }
-  #cardWorkspace > .panel:first-child .table-header { display: block; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) .table-wrap { max-height: calc(100dvh - 330px); min-height: 220px; overflow: auto; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) table, .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody { display: block; width: 100%; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) thead { display: none; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tr[data-id] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id verdict" "amount score" "scenario scenario"; gap: 1px 5px; padding: 6px 3px; border-bottom: 1px solid var(--quiet); }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) td { display: block; padding: 0; border: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) td:nth-child(1) { grid-area: id; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) td:nth-child(2) { grid-area: scenario; color: var(--muted); font-size: 10px; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) td:nth-child(3) { grid-area: amount; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) td:nth-child(4) { grid-area: score; text-align: right; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) td:nth-child(5) { grid-area: verdict; text-align: right; }
+  #cardWorkspace > .panel:is(:first-child, .candidate-demo-list) .table-header { display: block; }
   #cardWorkspace .filters { margin: 5px 0; gap: 3px; }
   #cardWorkspace .filters button { min-height: 28px; padding: 4px 6px; font-size: 11px; }
-  #cardWorkspace > .panel:first-child .table-wrap { max-height: calc(100dvh - 360px); }
-  #bankWorkspace > .panel:first-child > p { display: none; }
+  #cardWorkspace > .panel:is(:first-child, .candidate-demo-list) .table-wrap { max-height: calc(100dvh - 360px); }
+  #bankWorkspace > .panel:is(:first-child, .candidate-demo-list) > p { display: none; }
   .review-source { gap: 3px; margin: 5px 0; }
   .review-source button { padding: 4px 6px; font-size: 11px; }
   .workspace-grid .card-data-status { margin: 3px 0; }
@@ -740,8 +740,8 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 }
 
 @media (max-width: 620px) {
-  .workspace-grid > .panel:first-child .table-wrap { max-height: 128px; min-height: 105px; overflow: hidden; }
-  .workspace-grid > .panel:first-child tbody { max-height: 120px; }
-  #bankWorkspace > .panel:first-child > p { display: none; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) .table-wrap { max-height: 128px; min-height: 105px; overflow: hidden; }
+  .workspace-grid > .panel:is(:first-child, .candidate-demo-list) tbody { max-height: 120px; }
+  #bankWorkspace > .panel:is(:first-child, .candidate-demo-list) > p { display: none; }
   .case-detail .case-detail-note, #bankDetailPanel .case-code-note { display: none; }
 }

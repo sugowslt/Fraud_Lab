@@ -24,7 +24,14 @@ class CardFiveClassCandidateController(private val repository: CardFiveClassAnal
     private val reader = mapper.reader().with(JsonNodeFeature.USE_BIG_DECIMAL_FOR_FLOATS)
 
     @PostMapping(consumes = [MediaType.APPLICATION_JSON_VALUE], produces = [MediaType.APPLICATION_JSON_VALUE])
-    fun create(@RequestBody body: ByteArray, @RequestHeader("Idempotency-Key", required = false) key: String?): ResponseEntity<ByteArray> {
+    fun create(@RequestBody body: ByteArray, @RequestHeader("Idempotency-Key", required = false) key: String?): ResponseEntity<ByteArray> =
+        createAnalysis(body, key, configured = false)
+
+    @PostMapping("/configured", consumes = [MediaType.APPLICATION_JSON_VALUE], produces = [MediaType.APPLICATION_JSON_VALUE])
+    fun createConfigured(@RequestBody body: ByteArray, @RequestHeader("Idempotency-Key", required = false) key: String?): ResponseEntity<ByteArray> =
+        createAnalysis(body, key, configured = true)
+
+    private fun createAnalysis(body: ByteArray, key: String?, configured: Boolean): ResponseEntity<ByteArray> {
         if (body.size > 65536) return error(413,"Body too large")
         if (key == null || !key.matches(Regex("[A-Za-z0-9._~-]{1,64}"))) return error(400,"Invalid Idempotency-Key")
         val node = try {
@@ -36,16 +43,22 @@ class CardFiveClassCandidateController(private val repository: CardFiveClassAnal
                 parsed
             }
         } catch (_: Exception) { return error(400,"Invalid JSON") }
-        if (!node.isObject || node.properties().map { it.key }.toSet() != setOf("transaction", "policyId")) return error(400,"Invalid fields")
-        val policy = node["policyId"]
-        if (!policy.isString || policy.stringValue() !in CardFiveClassCodec.policyIds) return error(400,"Invalid policy")
+        val fields = if (configured) setOf("transaction") else setOf("transaction", "policyId")
+        if (!node.isObject || node.properties().map { it.key }.toSet() != fields) {
+            return error(400,"Invalid fields")
+        }
+        val policy = node.get("policyId")
+        if (policy != null && (!policy.isString || policy.stringValue() !in CardFiveClassCodec.policyIds)) return error(400,"Invalid policy")
         val transaction = CardCalendarTransaction.parse(node["transaction"]) ?: return error(400,"Invalid transaction")
         if (transaction.fields.getValue("통합승인금액")!!.toDouble() >= 1e17) return error(400,"Invalid transaction")
-        val result = try { repository.execute(AnalysisCommand(key,transaction,policy.stringValue())) } catch (_: Exception) { return error(503,"Analysis unavailable or uncertain") }
+        if (configured && listOf("할부가능개월수", "카드이용한도금액").any {
+                (transaction.fields[it]?.toDoubleOrNull() ?: 0.0) > Float.MAX_VALUE.toDouble()
+            }) return error(400,"Card numeric field exceeds the model input range")
+        val result = try { repository.execute(AnalysisCommand(key,transaction,policy?.stringValue())) } catch (_: Exception) { return error(503,"Analysis unavailable or uncertain") }
         return when (result) {
             is AnalysisOutcome.Complete -> ResponseEntity.status(201).contentType(MediaType.APPLICATION_JSON).body(result.body)
             AnalysisOutcome.Conflict -> error(409,"Idempotency-Key belongs to another request")
-            AnalysisOutcome.Unavailable -> error(503,"Analysis unavailable or uncertain")
+            AnalysisOutcome.Unavailable, AnalysisOutcome.StorageUnconfirmed, AnalysisOutcome.InProgress -> error(503,"Analysis unavailable or uncertain")
             AnalysisOutcome.TooLarge -> error(413,"History exceeds supported size")
             AnalysisOutcome.BadUpstream -> error(502,"Invalid model response")
         }

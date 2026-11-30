@@ -465,6 +465,7 @@
           ['최근 90일 상세 이력', `${number.format(evidence.historyCount)}건`],
           ['같은 수신계좌 이전 거래', `${number.format(evidence.observedContext?.recipientLifetimeCount ?? 0)}건`],
           ['이력 범위', evidence.historyStatus === 'cold_start' ? '이전 거래 없음' : '로컬 저장 기록만 반영'],
+          ...(evidence.policyVersion ? [['경보 정책 버전', evidence.policyVersion]] : []),
           ['검증 범위', supportLabel(evidence)],
         ]) {
           const group = document.createElement('div');

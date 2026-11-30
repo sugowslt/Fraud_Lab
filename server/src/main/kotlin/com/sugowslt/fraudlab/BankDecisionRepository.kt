@@ -1,5 +1,6 @@
 package com.sugowslt.fraudlab
 
+import com.fasterxml.jackson.annotation.JsonIgnore
 import java.math.BigDecimal
 import java.sql.ResultSet
 import java.time.OffsetDateTime
@@ -20,6 +21,7 @@ data class BankDecision(
     val alert: Boolean,
     val threshold: Double,
     val modelVersion: String,
+    @get:JsonIgnore val policyVersion: String? = null,
 )
 
 data class BankMonitoringDecision(
@@ -57,6 +59,7 @@ class BankDecisionRepository(private val jdbc: JdbcTemplate) {
             alert = result.getBoolean("alert"),
             threshold = result.getDouble("threshold"),
             modelVersion = result.getString("model_version"),
+            policyVersion = result.getString("policy_version"),
         )
     }
     private val monitoringRowMapper = RowMapper { result: ResultSet, _: Int ->
@@ -84,6 +87,7 @@ class BankDecisionRepository(private val jdbc: JdbcTemplate) {
         createdAt: OffsetDateTime = OffsetDateTime.now(ZoneOffset.UTC),
         requestKey: String? = null,
         requestHash: String? = null,
+        policyVersion: String? = null,
     ): BankDecision {
         val decision = BankDecision(
             id = UUID.randomUUID().toString(),
@@ -96,11 +100,12 @@ class BankDecisionRepository(private val jdbc: JdbcTemplate) {
             alert = alert,
             threshold = threshold,
             modelVersion = modelVersion,
+            policyVersion = policyVersion,
         )
         jdbc.update(
             """INSERT INTO bank_decision
-                (id, created_at, amount, time_bucket, fund_type, channel, risk_score, alert, threshold, model_version, request_key, request_hash)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(),
+                (id, created_at, amount, time_bucket, fund_type, channel, risk_score, alert, threshold, model_version, request_key, request_hash, policy_version)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(),
             decision.id,
             decision.createdAt,
             decision.amount,
@@ -113,13 +118,14 @@ class BankDecisionRepository(private val jdbc: JdbcTemplate) {
             decision.modelVersion,
             requestKey,
             requestHash,
+            decision.policyVersion,
         )
         return decision
     }
 
     fun findByRequestKey(key: String): BankStoredRequest? = jdbc.query(
         """SELECT id, created_at, amount, time_bucket, fund_type, channel,
-                  risk_score, alert, threshold, model_version, request_hash
+                  risk_score, alert, threshold, model_version, request_hash, policy_version
            FROM bank_decision
            WHERE request_key = ?""".trimIndent(),
         RowMapper { result: ResultSet, index: Int ->
@@ -130,7 +136,7 @@ class BankDecisionRepository(private val jdbc: JdbcTemplate) {
 
     fun findAlerts(limit: Int): List<BankDecision> = jdbc.query(
         """SELECT id, created_at, amount, time_bucket, fund_type, channel,
-                  risk_score, alert, threshold, model_version
+                  risk_score, alert, threshold, model_version, policy_version
            FROM bank_decision
            WHERE alert = TRUE
            ORDER BY created_at DESC
@@ -154,7 +160,7 @@ class BankDecisionRepository(private val jdbc: JdbcTemplate) {
         parameters += limit
         return jdbc.query(
             """SELECT id, created_at, amount, time_bucket, fund_type, channel,
-                      risk_score, alert, threshold, model_version
+                      risk_score, alert, threshold, model_version, policy_version
                FROM bank_decision
                $where
                ORDER BY created_at DESC, id DESC

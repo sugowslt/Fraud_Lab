@@ -57,6 +57,7 @@ class BankContextualEventController(
     private val decisions: BankDecisionRepository,
     private val contextual: BankContextualEventRepository,
     private val mapper: ObjectMapper,
+    private val alertPolicies: AlertPolicies = AlertPolicies(),
 ) {
     private val reader = mapper.reader().with(JsonNodeFeature.USE_BIG_DECIMAL_FOR_FLOATS)
     private val client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build()
@@ -79,14 +80,46 @@ class BankContextualEventController(
             null
         } ?: return error(HttpStatus.BAD_REQUEST, "Invalid contextual bank transaction")
 
+        return score(input, requestKey, hash)
+    }
+
+    internal fun scoreDashboard(
+        input: BankContextualTransaction,
+        requestKey: String,
+        hash: String,
+        display: DashboardTransactionDisplay,
+    ): ResponseEntity<String> = score(input, requestKey, hash, display)
+
+    internal fun latestDashboardDate(): LocalDate? =
+        contextual.latestDate(DashboardDemoCatalog.bankSourceAccount, DashboardDemoCatalog.bankSourceInstitution)
+
+    private fun score(
+        input: BankContextualTransaction,
+        requestKey: String,
+        hash: String,
+        display: DashboardTransactionDisplay? = null,
+    ): ResponseEntity<String> {
         // A fixed number of stripes bounds memory use. The file-backed H2
         // configuration permits one server process; this serializes one sender's
         // read -> model call -> save within that process.
         return senderLocks[lockIndex(input.sourceInstitution, input.sourceAccount)].withLock {
-            replay(requestKey, hash)?.let { return@withLock it }
+            val existing = try {
+                replay(requestKey, hash)
+            } catch (exception: RuntimeException) {
+                if (display == null) throw exception
+                return@withLock storageUnconfirmed()
+            }
+            existing?.let { return@withLock it }
+            if (display != null && input.transactionDate.isAfter(dashboardBankToday())) {
+                return@withLock error(HttpStatus.BAD_REQUEST, "Dashboard transfer date is in the future", "future_date")
+            }
             val latest = contextual.latestDate(input)
             if (latest != null && input.transactionDate.isBefore(latest)) {
-                return@withLock error(HttpStatus.CONFLICT, "A later transaction for this sender was already scored")
+                return@withLock error(
+                    HttpStatus.CONFLICT,
+                    "A later transaction for this sender was already scored",
+                    if (display == null) null else "date_order",
+                )
             }
             val history = contextual.history(input, MAX_HISTORY_ROWS)
             if (history.size > MAX_HISTORY_ROWS) {
@@ -127,13 +160,15 @@ class BankContextualEventController(
             }
             val evidenceValues = validModelResponse(model, input, history, priorSummary)
                 ?: return@withLock error(HttpStatus.BAD_GATEWAY, "Invalid model response")
+            val riskScore = model["riskScore"].doubleValue()
+            val policy = alertPolicies.bank(model["threshold"].doubleValue())
             val historyStatus = if (priorSummary.senderCount == 0L) "cold_start" else "local_history_unverified"
             val evidence = try {
                 contextual.save(
                     transaction = input,
-                    riskScore = model["riskScore"].doubleValue(),
-                    alert = model["alert"].booleanValue(),
-                    threshold = model["threshold"].doubleValue(),
+                    riskScore = riskScore,
+                    alert = policy.alerts(riskScore),
+                    threshold = policy.threshold,
                     modelVersion = model["modelVersion"].stringValue(),
                     requestKey = requestKey,
                     requestHash = hash,
@@ -149,16 +184,39 @@ class BankContextualEventController(
                     observedContext = evidenceValues.first,
                     featureSnapshotJson = mapper.writeValueAsString(evidenceValues.second),
                     featureSnapshot = evidenceValues.second,
+                    policyVersion = policy.version,
+                    display = display,
                 )
             } catch (exception: DataIntegrityViolationException) {
-                return@withLock replay(requestKey, hash) ?: throw exception
+                if (display == null) return@withLock replay(requestKey, hash) ?: throw exception
+                return@withLock dashboardSaveFailure(requestKey, hash)
+            } catch (exception: RuntimeException) {
+                if (display == null) throw exception
+                return@withLock dashboardSaveFailure(requestKey, hash)
             }
-            val stored = contextual.findEvidence(evidence.decision.id, mapper)
-                ?: error("Saved contextual evidence could not be loaded")
-            ResponseEntity.status(HttpStatus.CREATED).contentType(MediaType.APPLICATION_JSON)
-                .body(mapper.writeValueAsString(stored))
+            try {
+                val stored = contextual.findEvidence(evidence.decision.id, mapper)
+                    ?: error("Saved contextual evidence could not be loaded")
+                ResponseEntity.status(HttpStatus.CREATED).contentType(MediaType.APPLICATION_JSON)
+                    .body(mapper.writeValueAsString(stored))
+            } catch (exception: RuntimeException) {
+                if (display == null) throw exception
+                storageUnconfirmed()
+            }
         }
     }
+
+    private fun dashboardSaveFailure(key: String, hash: String): ResponseEntity<String> {
+        val committed = try {
+            replay(key, hash)
+        } catch (_: RuntimeException) {
+            null
+        }
+        return committed ?: storageUnconfirmed()
+    }
+
+    private fun storageUnconfirmed() =
+        error(HttpStatus.SERVICE_UNAVAILABLE, "Saved contextual evidence could not be confirmed", "storage_unconfirmed")
 
     @GetMapping("/contextual-decisions/{id}", produces = [MediaType.APPLICATION_JSON_VALUE])
     fun evidence(@PathVariable id: String): ResponseEntity<String> {
@@ -336,9 +394,9 @@ class BankContextualEventController(
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(mapper.writeValueAsString(evidence))
     }
 
-    private fun error(status: HttpStatus, message: String): ResponseEntity<String> =
+    private fun error(status: HttpStatus, message: String, code: String? = null): ResponseEntity<String> =
         ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON)
-            .body(mapper.writeValueAsString(mapOf("error" to message)))
+            .body(mapper.writeValueAsString(if (code == null) mapOf("error" to message) else mapOf("error" to message, "code" to code)))
 
     private companion object {
         val TRANSACTION_FIELDS = setOf(

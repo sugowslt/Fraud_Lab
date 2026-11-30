@@ -99,6 +99,8 @@ object CardFiveClassCodec {
     private val mappings: List<Map<String, Long>>
     internal val identities: Map<String, String> get() = frozenMap(contract["identities"].properties().associate { it.key to it.value.text() })
     internal val policyIds: List<String> get() = frozenList(contract["policies"].values().map { it["policyId"].text() })
+    internal fun policyThreshold(id: String): Double = contract["policies"].values()
+        .single { it["policyId"].text() == id }["threshold"].f32().toDouble()
     init {
         val bytes = javaClass.getResourceAsStream("/model-contracts/card-fiveclass-v1.json")!!.use { it.readBytes() }
         checkValue(sha(bytes) == "7f40b844cf1d473fc180328dbdba8b332496320a3cc6e2796dbb1d596e444e8e")

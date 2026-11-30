@@ -17,13 +17,20 @@ import tools.jackson.databind.ObjectMapper
 data class CardCalendarStoredAnalysis(val id: String, val createdMillis: Long, val requestHash: String, val response: String)
 data class CardCalendarReferenceEvent(val id: String, val fields: Map<String, String?>)
 data class CardCalendarReferenceSnapshot(val datasetId: String, val months: List<String>, val events: List<CardCalendarReferenceEvent>)
-internal data class CardCalendarActiveDescriptor(val datasetId: String, val declaredMonths: List<String>)
+internal data class CardCalendarActiveDescriptor(
+    val datasetId: String,
+    val declaredMonths: List<String>,
+    val dashboardAnchors: Map<String, String>? = null,
+)
 
 @Repository
 @ConditionalOnExpression("\${fraud.card-calendar.enabled:false} or \${fraud.card-fiveclass.enabled:false}")
 class CardCalendarCandidateRepository(private val jdbc: JdbcTemplate, private val mapper: ObjectMapper) {
     private val transactions = TransactionTemplate(DataSourceTransactionManager(requireNotNull(jdbc.dataSource)))
-    private data class Reference(val id: String, val months: List<String>, val numbers: Set<String>, val categories: Set<String>, val rows: Long)
+    private data class Reference(
+        val id: String, val months: List<String>, val numbers: Set<String>, val categories: Set<String>, val rows: Long,
+        val dashboardAnchors: Map<String, String>?,
+    )
     @Volatile private var reference: Reference? = null
     @Volatile private var processedRows = 0L
     @Volatile private var activeReferenceRows = 0L
@@ -58,7 +65,7 @@ class CardCalendarCandidateRepository(private val jdbc: JdbcTemplate, private va
 
     internal fun activeDescriptor(): CardCalendarActiveDescriptor? {
         val current = reference ?: return null
-        return CardCalendarActiveDescriptor(current.id, current.months)
+        return CardCalendarActiveDescriptor(current.id, current.months, current.dashboardAnchors)
     }
 
     fun ready(): Boolean = reference != null
@@ -84,6 +91,15 @@ class CardCalendarCandidateRepository(private val jdbc: JdbcTemplate, private va
         val numbers = node["numerical_names"].values().map { it.stringValue() }.toSet()
         val categories = node["categorical_names"].values().map { it.stringValue() }.toSet()
         require(numbers.size == 134 && categories == CardCalendarTransaction.categories)
+        val dashboardAnchors = node.get("dashboard_anchors")?.let { anchors ->
+            require(anchors.isObject && anchors.size() <= 32)
+            anchors.properties().associate { (industry, event) ->
+                require(industry.matches(Regex("[a-z][a-z0-9-]{0,31}")))
+                val eventId = requireNotNull(event.stringValue())
+                require(eventId.matches(Regex("[a-f0-9]{64}")))
+                industry to eventId
+            }.let { java.util.Map.copyOf(it) }
+        }
         val member = node["file"].stringValue(); require(member.matches(Regex("[A-Za-z0-9._-]+")) && member != "." && member != "..")
         val data = manifest.parent.resolve(member).normalize(); require(data.startsWith(manifest.parent) && !Files.isSymbolicLink(data))
         val expectedHash = node["sha256"].stringValue(); val expectedRows = node["rows"].longValue()
@@ -121,7 +137,8 @@ class CardCalendarCandidateRepository(private val jdbc: JdbcTemplate, private va
             jdbc.update("UPDATE card_calendar_dataset SET complete=TRUE WHERE id=?", id)
         } else require(jdbc.queryForObject("SELECT expected_rows FROM card_calendar_dataset WHERE id=?", Long::class.java, id) == expectedRows)
         return Reference(id, java.util.Collections.unmodifiableList(coverage.toList()),
-            java.util.Collections.unmodifiableSet(numbers.toSet()), java.util.Collections.unmodifiableSet(categories.toSet()), expectedRows)
+            java.util.Collections.unmodifiableSet(numbers.toSet()), java.util.Collections.unmodifiableSet(categories.toSet()),
+            expectedRows, dashboardAnchors)
     }
 
     fun history(transaction: CardCalendarTransaction, maximum: Int, includeObserved: Boolean = false): List<Map<String, String?>> {

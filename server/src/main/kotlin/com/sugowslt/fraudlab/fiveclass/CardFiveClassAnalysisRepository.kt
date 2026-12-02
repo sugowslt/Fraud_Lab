@@ -1,5 +1,9 @@
 package com.sugowslt.fraudlab.fiveclass
 
+import com.sugowslt.fraudlab.dashboardCardReviewThreshold
+import com.sugowslt.fraudlab.dashboardCardIndustryReviewLimit
+import com.sugowslt.fraudlab.validateDashboardCardIndustryReview
+
 import com.sugowslt.fraudlab.CardCalendarCandidateRepository
 import com.sugowslt.fraudlab.CardCalendarTransaction
 import com.sugowslt.fraudlab.AlertDomain
@@ -64,11 +68,13 @@ class CardFiveClassAnalysisRepository(
     private val tx = TransactionTemplate(DataSourceTransactionManager(requireNotNull(jdbc.dataSource)))
     private data class Row(val id: String, val token: String, val state: String, val binding: ByteArray,
                            val response: ByteArray?, val configuredThreshold: Double?, val dashboardHash: String?,
-                           val leaseExpired: Boolean, val displayName: String?)
+                           val leaseExpired: Boolean, val displayName: String?, val amountReview: Boolean,
+                           val industryReviewLimit: Long?)
 
     private companion object {
         const val CONFIGURED_POLICY = "configured"
         const val REFERENCE_POLICY = "current_reference"
+        const val DASHBOARD_POLICY = "sensitivity_6pct_development"
         const val ANALYSIS_PATH = "/api/card/fiveclass-candidate/analyses"
         const val CONFIGURED_PATH = "$ANALYSIS_PATH/configured"
     }
@@ -82,6 +88,8 @@ class CardFiveClassAnalysisRepository(
             model_request_sha256 VARCHAR(64), upstream BLOB, upstream_sha256 VARCHAR(64),
             status INT, content_type VARCHAR(128), response BLOB)""")
         jdbc.execute("ALTER TABLE card_fiveclass_analysis ADD COLUMN IF NOT EXISTS configured_threshold DOUBLE PRECISION")
+        jdbc.execute("ALTER TABLE card_fiveclass_analysis ADD COLUMN IF NOT EXISTS amount_review BOOLEAN DEFAULT FALSE NOT NULL")
+        jdbc.execute("ALTER TABLE card_fiveclass_analysis ADD COLUMN IF NOT EXISTS industry_review_limit BIGINT")
         jdbc.execute("ALTER TABLE card_fiveclass_analysis ADD COLUMN IF NOT EXISTS dashboard_request_hash VARCHAR(64)")
         jdbc.execute("ALTER TABLE card_fiveclass_analysis ADD COLUMN IF NOT EXISTS display_occurred_at TIMESTAMP")
         jdbc.execute("ALTER TABLE card_fiveclass_analysis ADD COLUMN IF NOT EXISTS display_name VARCHAR(80)")
@@ -95,9 +103,10 @@ class CardFiveClassAnalysisRepository(
 
     private fun hash(bytes: ByteArray): String = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))
     private fun row(key: String): Row? = jdbc.query("""SELECT id,owner_token,state,binding,response,configured_threshold,
-        dashboard_request_hash,lease_until<CURRENT_TIMESTAMP,display_name FROM card_fiveclass_analysis WHERE request_key=?""",
+        dashboard_request_hash,lease_until<CURRENT_TIMESTAMP,display_name,amount_review,industry_review_limit FROM card_fiveclass_analysis WHERE request_key=?""",
         { rs, _ -> Row(rs.getString(1),rs.getString(2),rs.getString(3),rs.getBytes(4),rs.getBytes(5),
-            rs.getObject(6, java.lang.Double::class.java)?.toDouble(), rs.getString(7), rs.getBoolean(8), rs.getString(9)) }, key).singleOrNull()
+            rs.getObject(6, java.lang.Double::class.java)?.toDouble(), rs.getString(7),
+            rs.getBoolean(8), rs.getString(9), rs.getBoolean(10), rs.getObject(11, java.lang.Long::class.java)?.toLong()) }, key).singleOrNull()
     internal fun find(id: String): ByteArray? = jdbc.query("SELECT response FROM card_fiveclass_analysis WHERE id=? AND state='COMPLETED'",
         { rs, _ -> rs.getBytes(1) }, id).singleOrNull()?.copyOf()
 
@@ -153,7 +162,8 @@ class CardFiveClassAnalysisRepository(
         return SavedPage(records, if (rows.size > request.limit) "v1:" + records.last().id else null)
     }
 
-    internal fun record(id: String): SavedRecord? = jdbc.query("""SELECT binding,binding_sha256,response,upstream,upstream_sha256,configured_threshold
+    internal fun record(id: String): SavedRecord? = jdbc.query("""SELECT binding,binding_sha256,response,upstream,upstream_sha256,configured_threshold,amount_review,
+        industry_review_limit,dashboard_request_hash
         FROM card_fiveclass_analysis WHERE id=? AND state='COMPLETED'""", { rs, _ ->
         val (fields, policy) = binding(rs.getBlob(1), rs.getString(2))
         val analysis = strictJson(bounded(rs.getBlob(3), 131072))
@@ -169,8 +179,12 @@ class CardFiveClassAnalysisRepository(
         val upstream = bounded(rs.getBlob(4), 65536)
         require(hash(upstream) == rs.getString(5) && analysis["modelResult"] == strictJson(upstream))
         val model = CardFiveClassCodec.decode(upstream)
+        val industryReviewLimit = rs.getObject(8, java.lang.Long::class.java)?.toLong()
+        validateDashboardCardIndustryReview(industryReviewLimit, fields.getValue("통합승인금액")!!.toBigDecimal(),
+            rs.getBoolean(7), rs.getString(9), policy == CONFIGURED_POLICY)
         val alert = if (policy == CONFIGURED_POLICY) {
-            val saved = AlertPolicy.of(AlertDomain.CARD, requireNotNull(rs.getObject(6, java.lang.Double::class.java)).toDouble())
+            val saved = AlertPolicy.of(AlertDomain.CARD,
+                requireNotNull(rs.getObject(6, java.lang.Double::class.java)).toDouble(), rs.getBoolean(7), industryReviewLimit)
             require(analysis["policyVersion"].isString && analysis["policyVersion"].stringValue() == saved.version &&
                 analysis["threshold"].isNumber && analysis["threshold"].doubleValue() == saved.threshold)
             saved.alerts(model.riskScore.toDouble())
@@ -194,7 +208,15 @@ class CardFiveClassAnalysisRepository(
 
     internal fun execute(command: AnalysisCommand): AnalysisOutcome {
         val policyId = command.policyId ?: CONFIGURED_POLICY
-        val configuredThreshold = if (command.policyId == null) policies.card(CardFiveClassCodec.policyThreshold(REFERENCE_POLICY)).threshold else null
+        val basePolicy = if (command.dashboard == null) REFERENCE_POLICY else DASHBOARD_POLICY
+        val configuredThreshold = if (command.policyId == null) policies.card(CardFiveClassCodec.policyThreshold(basePolicy)).threshold else null
+        val amount = command.transaction.fields.getValue("통합승인금액")!!.toBigDecimal()
+        val amountReview = command.dashboard != null && amount > dashboardCardReviewThreshold
+        val industryReviewLimit = if (command.dashboard != null && configuredThreshold != null && !amountReview) {
+            dashboardCardIndustryReviewLimit(command.transaction.fields)?.takeIf {
+                it > 0 && it.toBigDecimal() < dashboardCardReviewThreshold && amount > it.toBigDecimal()
+            }
+        } else null
         val path = if (command.policyId == null) CONFIGURED_PATH else ANALYSIS_PATH
         val binding = mapper.writeValueAsBytes(listOf("fiveclass-analysis-v1", path,
             CardFiveClassCodec.identities, policyId, CardCalendarTransaction.fields.map { command.transaction.fields[it] }))
@@ -202,9 +224,9 @@ class CardFiveClassAnalysisRepository(
         val id = UUID.randomUUID().toString()
         val owner = tx.execute {
             try {
-                jdbc.update("""INSERT INTO card_fiveclass_analysis(id,request_key,owner_token,state,lease_until,binding,binding_sha256,configured_threshold,dashboard_request_hash)
-                    VALUES(?,?,?,'RESERVED',DATEADD('SECOND',30,CURRENT_TIMESTAMP),?,?,?,?)""",
-                    id, command.key, token, binding, hash(binding), configuredThreshold, command.dashboard?.hash)
+                jdbc.update("""INSERT INTO card_fiveclass_analysis(id,request_key,owner_token,state,lease_until,binding,binding_sha256,configured_threshold,dashboard_request_hash,amount_review,industry_review_limit)
+                    VALUES(?,?,?,'RESERVED',DATEADD('SECOND',30,CURRENT_TIMESTAMP),?,?,?,?,?,?)""",
+                    id, command.key, token, binding, hash(binding), configuredThreshold, command.dashboard?.hash, amountReview, industryReviewLimit)
                 true
             } catch (_: DuplicateKeyException) { false }
         } == true
@@ -223,6 +245,8 @@ class CardFiveClassAnalysisRepository(
             }
         }
         val current = row(command.key) ?: return AnalysisOutcome.Unavailable
+        validateDashboardCardIndustryReview(current.industryReviewLimit, amount, current.amountReview,
+            current.dashboardHash, current.configuredThreshold != null)
         fun release() { jdbc.update("DELETE FROM card_fiveclass_analysis WHERE request_key=? AND owner_token=? AND state IN ('RESERVED','PREPARED')", command.key,token) }
         val snapshot = try { reference.snapshot(command.transaction,40000) } catch (_: IllegalStateException) { release(); return AnalysisOutcome.Unavailable }
         if (snapshot.events.size > 40000) { release(); return AnalysisOutcome.TooLarge }
@@ -250,7 +274,7 @@ class CardFiveClassAnalysisRepository(
             rejectModelResponse(command, token)
             return AnalysisOutcome.BadUpstream
         }
-        val configured = current.configuredThreshold?.let { AlertPolicy.of(AlertDomain.CARD, it) }
+        val configured = current.configuredThreshold?.let { AlertPolicy.of(AlertDomain.CARD, it, current.amountReview, current.industryReviewLimit) }
         val alert = if (configured != null) configured.alerts(result.riskScore.toDouble())
             else result.policyComparisons.single { it.policyId == policyId }.alert
         val raw = evidence.bytes()

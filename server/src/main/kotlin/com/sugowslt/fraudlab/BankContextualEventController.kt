@@ -161,7 +161,10 @@ class BankContextualEventController(
             val evidenceValues = validModelResponse(model, input, history, priorSummary)
                 ?: return@withLock error(HttpStatus.BAD_GATEWAY, "Invalid model response")
             val riskScore = model["riskScore"].doubleValue()
-            val policy = alertPolicies.bank(model["threshold"].doubleValue())
+            val modelThreshold = model["threshold"].doubleValue()
+            val modelVersion = model["modelVersion"].stringValue()
+            val policy = if (display == null) alertPolicies.bank(modelThreshold)
+                else alertPolicies.dashboardBank(modelVersion, modelThreshold, input.amount)
             val historyStatus = if (priorSummary.senderCount == 0L) "cold_start" else "local_history_unverified"
             val evidence = try {
                 contextual.save(
@@ -169,7 +172,7 @@ class BankContextualEventController(
                     riskScore = riskScore,
                     alert = policy.alerts(riskScore),
                     threshold = policy.threshold,
-                    modelVersion = model["modelVersion"].stringValue(),
+                    modelVersion = modelVersion,
                     requestKey = requestKey,
                     requestHash = hash,
                     historyCount = history.size,

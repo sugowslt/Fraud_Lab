@@ -7,6 +7,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.HexFormat
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import org.springframework.dao.DataAccessException
@@ -132,7 +133,7 @@ internal class DashboardHistoryRepository(
         val hasCardProjection = "DASHBOARD_ALERT" in cardColumns
         val legacy = legacyCardItems(cardColumns, hasCardProjection).filter { alert == null || it.alert == alert }
         val sources = listOfNotNull(
-            if (hasCardProjection) cardProjectionSql else null,
+            if (hasCardProjection) cardProjectionSql(cardColumns) else null,
             if (type != "card") bankProjectionSql(columns("BANK_CONTEXTUAL_EVENT")) else null,
         )
         if (sources.isEmpty()) {
@@ -158,7 +159,7 @@ internal class DashboardHistoryRepository(
         val overlap = minOf(offset, legacy.size.toLong())
         val modern = jdbc.query(
             """SELECT id, kind, occurred_at, amount, display_name, alert, exact_time, history_count,
-                      transaction_date, context_status
+                      transaction_date, context_status, amount_review, industry_review_limit
                $from $filter ORDER BY occurred_at DESC, kind, id DESC LIMIT ? OFFSET ?""".trimIndent(),
             RowMapper { row, _ -> projectionItem(row) },
             *(params + listOf(size + overlap, offset - overlap)).toTypedArray(),
@@ -189,7 +190,9 @@ internal class DashboardHistoryRepository(
         val name = displayColumn(columns, "display_name")
         return """SELECT d.id, 'bank' AS kind, COALESCE($time, DATEADD(HOUR, d.time_bucket, CAST(e.transaction_date AS TIMESTAMP))) AS occurred_at,
                   CAST(d.amount AS VARCHAR) AS amount, $name AS display_name, d.alert, ($time IS NOT NULL) AS exact_time,
-                  e.history_count, e.transaction_date, e.context_status
+                  e.history_count, e.transaction_date, e.context_status,
+                  COALESCE(d.policy_version LIKE '%${AlertPolicy.amountReviewSuffix}', FALSE) AS amount_review,
+                  CAST(NULL AS BIGINT) AS industry_review_limit
            FROM bank_contextual_event e JOIN bank_decision d ON d.id = e.decision_id""".trimIndent()
     }
 
@@ -206,7 +209,8 @@ internal class DashboardHistoryRepository(
             row.getString("id"), kind, dateTime(row.getObject("occurred_at", LocalDateTime::class.java)),
             amount, row.getString("display_name"), row.getBoolean("alert"),
             if (exact) "exact" else if (kind == "card") "hour" else "three_hour",
-            limitations,
+            limitations + dashboardAmountReviewNotes(row.getBoolean("amount_review")) +
+                dashboardIndustryReviewNotes(row.getObject("industry_review_limit", java.lang.Long::class.java)?.toLong(), row.getString("display_name")),
         )
     }
 
@@ -246,6 +250,9 @@ internal class DashboardHistoryRepository(
         if ("CONFIGURED_THRESHOLD" !in columns) return emptyList()
         return jdbc.query(
             """SELECT id, binding, binding_sha256, response, configured_threshold,
+                      ${displayColumn(columns, "amount_review")} AS amount_review,
+                      ${displayColumn(columns, "industry_review_limit")} AS industry_review_limit,
+                      ${displayColumn(columns, "dashboard_request_hash")} AS dashboard_request_hash,
                       ${displayColumns(columns)}
                FROM card_fiveclass_analysis
                WHERE state = 'COMPLETED' AND configured_threshold IS NOT NULL AND id = ?""".trimIndent(),
@@ -273,11 +280,20 @@ internal class DashboardHistoryRepository(
         val threshold = analysis.path("threshold")
         val alert = analysis.path("alert")
         val version = analysis.path("policyVersion")
+        val amountReview = row.getBoolean("amount_review")
+        val industryReviewLimit = row.getObject("industry_review_limit", java.lang.Long::class.java)?.toLong()
+        validateDashboardCardIndustryReview(industryReviewLimit, amount, amountReview, row.getString("dashboard_request_hash"), true)
+        val savedPolicy = AlertPolicy.of(AlertDomain.CARD, row.getDouble("configured_threshold"), amountReview, industryReviewLimit)
         require(analysis.path("id").stringValue() == id && analysis.path("policyId").stringValue() == "configured")
         require(score.isNumber && score.doubleValue() in 0.0..1.0 && threshold.isNumber &&
             threshold.doubleValue() == row.getDouble("configured_threshold") && alert.isBoolean &&
-            alert.booleanValue() == (score.floatValue().toDouble() >= threshold.doubleValue()) &&
+            alert.booleanValue() == savedPolicy.alerts(score.floatValue().toDouble()) &&
             version.isString && version.stringValue().isNotBlank())
+        if (industryReviewLimit != null || version.stringValue().contains(AlertPolicy.industryReviewSuffix)) {
+            require(version.stringValue() == savedPolicy.version)
+        } else {
+            require(amountReview == version.stringValue().endsWith(AlertPolicy.amountReviewSuffix))
+        }
         val historyCount = checkedCount(analysis, "historyCount")
         val occurredAt = row.getObject("display_occurred_at", LocalDateTime::class.java)
         val knownIndustry = row.getString("display_name") ?: dashboardCardIndustryLabel(
@@ -287,7 +303,9 @@ internal class DashboardHistoryRepository(
             DashboardHistoryItem(
                 id, "card", dateTime(occurredAt ?: date.atTime(hour, 0)),
                 amount.toPlainString(), knownIndustry, alert.booleanValue(),
-                if (occurredAt != null) "exact" else "hour", dashboardCardLimitations(historyCount),
+                if (occurredAt != null) "exact" else "hour",
+                dashboardCardLimitations(historyCount) + dashboardAmountReviewNotes(amountReview) +
+                    dashboardIndustryReviewNotes(industryReviewLimit, knownIndustry),
             ),
             analysis,
         )
@@ -347,12 +365,17 @@ internal class DashboardHistoryRepository(
     )
 
     private companion object {
-        val cardProjectionSql = """SELECT id, 'card' AS kind, dashboard_occurred_at AS occurred_at,
+        fun cardProjectionSql(columns: Set<String>): String {
+            val amountReview = if ("AMOUNT_REVIEW" in columns) "amount_review" else "FALSE"
+            val industryReviewLimit = if ("INDUSTRY_REVIEW_LIMIT" in columns) "industry_review_limit" else "CAST(NULL AS BIGINT)"
+            return """SELECT id, 'card' AS kind, dashboard_occurred_at AS occurred_at,
                   dashboard_amount AS amount, display_name, dashboard_alert AS alert,
                   (display_occurred_at IS NOT NULL) AS exact_time, dashboard_history_count AS history_count,
-                  CAST(NULL AS DATE) AS transaction_date, CAST(NULL AS VARCHAR) AS context_status
+                  CAST(NULL AS DATE) AS transaction_date, CAST(NULL AS VARCHAR) AS context_status, $amountReview AS amount_review,
+                  $industryReviewLimit AS industry_review_limit
            FROM card_fiveclass_analysis
            WHERE state = 'COMPLETED' AND configured_threshold IS NOT NULL AND dashboard_alert IS NOT NULL""".trimIndent()
+        }
     }
 }
 
@@ -360,6 +383,20 @@ private class InvalidHistoryRecord(cause: Exception) : RuntimeException(cause)
 
 internal fun dashboardCardLimitations(historyCount: Long): List<String> =
     if (historyCount == 0L) listOf("거래 시점 이전에 참조할 카드·가맹점 이력이 없습니다.") else emptyList()
+
+internal fun dashboardAmountReviewNotes(required: Boolean): List<String> =
+    if (required) listOf("고액 거래 검토 기준을 넘어 모델 점수와 별도로 검토가 필요합니다.") else emptyList()
+
+internal fun dashboardAmountReviewNotes(policyVersion: String?): List<String> =
+    dashboardAmountReviewNotes(policyVersion?.endsWith(AlertPolicy.amountReviewSuffix) == true)
+
+internal fun dashboardIndustryReviewLimitFromVersion(policyVersion: String?): Long? =
+    policyVersion?.substringAfter(AlertPolicy.industryReviewSuffix, "")?.toLongOrNull()?.takeIf { it > 0 }
+
+internal fun dashboardIndustryReviewNotes(limit: Long?, displayName: String? = null): List<String> =
+    if (limit == null) emptyList() else listOf(
+        "${displayName?.takeIf { it.isNotBlank() } ?: "해당 업종"}의 같은 결제 경로에서 관측한 정상 거래 상한(${String.format(Locale.US, "%,d", limit)}원)을 넘어 검토가 필요합니다.",
+    )
 
 internal fun dashboardBankLimitations(assessment: BankSupportAssessment): List<String> =
     assessment.reasons.mapNotNull { reason ->

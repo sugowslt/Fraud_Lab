@@ -12,12 +12,14 @@ data class BankSupportAssessment(
     val validationYear: Int,
 ) {
     companion object {
+        internal val fitAmountMax = BigDecimal("500000000")
+
         fun expected(transaction: BankContextualTransaction, contextStatus: String): BankSupportAssessment {
             return assess(transaction.amount, transaction.transactionDate, contextStatus)
         }
 
         fun assess(amount: BigDecimal, date: LocalDate, contextStatus: String, researchCandidate: Boolean = true): BankSupportAssessment {
-            val outsideAmount = amount < BigDecimal.ONE || amount > BigDecimal("500000000")
+            val outsideAmount = amount < BigDecimal.ONE || amount > fitAmountMax
             val cold = contextStatus == "cold_start"
             val outsideDate = date.year != 2024
             val status = when {
@@ -31,7 +33,7 @@ data class BankSupportAssessment(
             if (outsideAmount) reasons += "amount_outside_fit_range"
             if (cold) reasons += "cold_context"
             if (outsideDate) reasons += "date_outside_retrospective_evaluation"
-            return BankSupportAssessment(status, reasons, 1.0, 500000000.0, 2024)
+            return BankSupportAssessment(status, reasons, 1.0, fitAmountMax.toDouble(), 2024)
         }
 
         fun validate(node: JsonNode?, transaction: BankContextualTransaction, contextStatus: String): BankSupportAssessment? {
@@ -40,7 +42,7 @@ data class BankSupportAssessment(
                 node["fitAmountMin"]?.isNumber != true || node["fitAmountMax"]?.isNumber != true ||
                 !node["fitAmountMin"].doubleValue().isFinite() || !node["fitAmountMax"].doubleValue().isFinite() ||
                 node["fitAmountMin"].decimalValue().compareTo(BigDecimal.ONE) != 0 ||
-                node["fitAmountMax"].decimalValue().compareTo(BigDecimal("500000000")) != 0 ||
+                node["fitAmountMax"].decimalValue().compareTo(fitAmountMax) != 0 ||
                 node["validationYear"]?.isIntegralNumber != true || !node["validationYear"].canConvertToInt() || node["validationYear"].intValue() != 2024) return null
             val expected = expected(transaction, contextStatus)
             if (node["status"].stringValue() != expected.status || node["reasons"].values().map { it.stringValue() }.toList() != expected.reasons) return null

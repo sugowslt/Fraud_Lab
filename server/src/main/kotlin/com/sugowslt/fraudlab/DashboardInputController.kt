@@ -171,13 +171,14 @@ class DashboardInputController(
             }
         }
         val decision = node["decision"]
+        val policyVersion = node["policyVersion"]?.takeUnless { it.isNull }?.stringValue()
         val limits = BankSupportAssessment.assess(transaction.amount, transaction.transactionDate, node["contextStatus"].stringValue(), false)
         return ResponseEntity.status(status).body(
             DashboardDecision(
                 decision["id"].stringValue(), occurredAt.toString(), recipient.label, amount,
                 decision["alert"].booleanValue(), decision["riskScore"].doubleValue(), decision["threshold"].doubleValue(),
-                node["policyVersion"]?.takeUnless { it.isNull }?.stringValue(), node["historyCount"].longValue(),
-                dashboardBankLimitations(limits),
+                policyVersion, node["historyCount"].longValue(),
+                dashboardBankLimitations(limits) + dashboardAmountReviewNotes(policyVersion),
             ),
         )
     }
@@ -187,10 +188,12 @@ class DashboardInputController(
             is AnalysisOutcome.Complete -> {
                 val node = mapper.readTree(outcome.body)
                 val count = node["historyCount"].longValue()
+                val policyVersion = node["policyVersion"].stringValue()
                 ResponseEntity.status(status).body(DashboardDecision(
                     node["id"].stringValue(), display.occurredAt.toString(), outcome.displayName ?: display.name, amount,
                     node["alert"].booleanValue(), node["modelResult"]["riskScore"].doubleValue(), node["threshold"].doubleValue(),
-                    node["policyVersion"].stringValue(), count, dashboardCardLimitations(count),
+                    policyVersion, count, dashboardCardLimitations(count) + dashboardAmountReviewNotes(policyVersion) +
+                        dashboardIndustryReviewNotes(dashboardIndustryReviewLimitFromVersion(policyVersion), outcome.displayName ?: display.name),
                 ))
             }
             AnalysisOutcome.Conflict -> conflict()

@@ -113,6 +113,54 @@ class DashboardHistoryTest {
     }
 
     @Test
+    fun `bank amount review preserves the score cutoff on both sides of fit boundary`() {
+        val policies = AlertPolicies(bankThreshold = "0.4")
+        val atLimit = policies.dashboardBank("candidate", 0.6, BigDecimal("500000000"))
+        val outsideLimit = policies.dashboardBank("candidate", 0.6, BigDecimal("500000001"))
+        assertFalse(atLimit.alerts(0.0))
+        assertTrue(outsideLimit.alerts(0.0))
+        assertEquals(atLimit.threshold, outsideLimit.threshold)
+        assertTrue(dashboardAmountReviewNotes(atLimit.version).isEmpty())
+        assertEquals(1, dashboardAmountReviewNotes(outsideLimit.version).size)
+        assertFalse(policies.bank(0.6).alerts(0.0))
+        val defaults = AlertPolicies()
+        assertTrue(defaults.dashboardBank("bank-context-v1-5d4d2a74a9b5", 0.6, BigDecimal.TEN).alerts(0.4))
+        assertFalse(defaults.dashboardBank("future-model", 0.6, BigDecimal.TEN).alerts(0.4))
+    }
+
+    @Test
+    fun `industry amount limits require an exact supported card context`() {
+        val fields = mapOf(
+            "국내해외여부" to "1", "승인거래코드" to "60", "승인발생경로코드" to "O",
+            "카드구분코드" to "4", "가맹점승인업종코드" to "5814",
+        )
+        assertEquals(284_000L, dashboardCardIndustryReviewLimit(fields))
+        assertEquals(290_000L, dashboardCardIndustryReviewLimit(fields + ("가맹점승인업종코드" to "4121")))
+        assertNull(dashboardCardIndustryReviewLimit(fields + ("가맹점승인업종코드" to "4511")))
+        assertNull(dashboardCardIndustryReviewLimit(fields + ("카드구분코드" to "1")))
+        assertNull(dashboardCardIndustryReviewLimit(fields + ("국내해외여부" to "0")))
+        assertNull(dashboardCardIndustryReviewLimit(fields + ("승인발생경로코드" to "I")))
+        assertNull(dashboardCardIndustryReviewLimit(fields + ("승인거래코드" to "61")))
+    }
+
+    @Test
+    fun `saved industry review keeps the cutoff and model score and rejects mismatched cutoff`() {
+        enableCard()
+        val card = saveCard(LocalDate.of(2024, 5, 2), "COMPLETED", threshold = 0.75, industryLimit = 284_000L)
+        val detail = controller.detail("card", card)
+        assertTrue(detail.alert)
+        assertEquals(0.5, detail.score)
+        assertEquals(0.75, detail.threshold)
+        assertTrue(detail.limitations.single().contains("284,000원"))
+        assertEquals(listOf(card), controller.list(null, "true", 0, 10).items.map { it.id })
+
+        jdbc.update("UPDATE card_fiveclass_analysis SET industry_review_limit = ? WHERE id = ?", 200_000L, card)
+        assertEquals(503, assertThrows(ResponseStatusException::class.java) {
+            controller.detail("card", card)
+        }.statusCode.value())
+    }
+
+    @Test
     fun `database pagination merges new projections and older retained records`() {
         enableCard()
         val newest = saveBank(LocalDate.of(2024, 5, 5))
@@ -141,13 +189,13 @@ class DashboardHistoryTest {
         CardFiveClassAnalysisRepository(jdbc, CardCalendarCandidateRepository(jdbc, mapper), "http://127.0.0.1:1").close()
     }
 
-    private fun saveCard(date: LocalDate, state: String, threshold: Double?): String {
+    private fun saveCard(date: LocalDate, state: String, threshold: Double?, industryLimit: Long? = null): String {
         val id = UUID.randomUUID().toString()
         val policy = if (threshold == null) "current_reference" else "configured"
         val transaction = mapOf(
             "승인일자" to date.toString().replace("-", ""),
             "승인시간대" to "14",
-            "통합승인금액" to "12000.25",
+            "통합승인금액" to if (industryLimit == null) "12000.25" else "1500000",
             "가맹점KEY" to "private-merchant",
             "카드KEY" to "private-card",
         )
@@ -156,9 +204,10 @@ class DashboardHistoryTest {
             policy, CardCalendarTransaction.fields.map { transaction[it] },
         ))
         val hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(binding))
+        val appliedPolicy = industryLimit?.let { AlertPolicy.of(AlertDomain.CARD, requireNotNull(threshold), industryReviewLimit = it) }
         val response = mapper.writeValueAsBytes(mapOf(
-            "id" to id, "policyId" to policy, "policyVersion" to "stored-card-policy",
-            "threshold" to threshold, "alert" to (threshold != null && 0.5 >= threshold),
+            "id" to id, "policyId" to policy, "policyVersion" to (appliedPolicy?.version ?: "stored-card-policy"),
+            "threshold" to threshold, "alert" to (appliedPolicy?.alerts(0.5) ?: (threshold != null && 0.5 >= threshold)),
             "historyCount" to 3,
             "modelResult" to mapOf(
                 "riskScore" to 0.5,
@@ -167,9 +216,10 @@ class DashboardHistoryTest {
         ))
         jdbc.update(
             """INSERT INTO card_fiveclass_analysis
-               (id, request_key, owner_token, state, lease_until, binding, binding_sha256, configured_threshold, response)
-               VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP, ?, ?, ?, ?)""".trimIndent(),
-            id, id, id, state, binding, hash, threshold, response,
+               (id, request_key, owner_token, state, lease_until, binding, binding_sha256, configured_threshold, response,
+                industry_review_limit, dashboard_request_hash)
+               VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP, ?, ?, ?, ?, ?, ?)""".trimIndent(),
+            id, id, id, state, binding, hash, threshold, response, industryLimit, industryLimit?.let { hash },
         )
         return id
     }

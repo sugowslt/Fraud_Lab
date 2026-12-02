@@ -28,31 +28,35 @@
       </header>
       <div class="workbench">
         <form class="form-panel" id="card-form">
-          <fieldset disabled>
-            <legend>결제 정보</legend>
-            <div class="fields">
-              <div class="field">
-                <label for="card-date">결제 일시 <span class="label-note">한국 시간</span></label>
-                <input id="card-date" name="occurredAt" type="datetime-local" step="1" required>
-              </div>
-              <div class="field">
-                <label for="card-industry">사용처 업종</label>
-                <select id="card-industry" name="industry" required><option value="">업종을 선택하세요</option></select>
-              </div>
-              <div class="field">
-                <label for="card-payment">결제수단</label>
-                <select id="card-payment" name="paymentMethod" required disabled><option value="">업종을 먼저 선택하세요</option></select>
-              </div>
-              <div class="field">
-                <label for="card-amount">결제 금액</label>
-                <div class="amount-input">
-                  <input id="card-amount" name="amount" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="금액 입력" aria-describedby="card-amount-unit" required>
-                  <span id="card-amount-unit">원</span>
+          <fieldset aria-labelledby="card-form-heading" disabled>
+            <div class="form-content">
+              <header class="form-heading">
+                <h2 id="card-form-heading">결제 정보</h2>
+                <p>시연 카드와 선택한 업종의 예시 가맹점 이력을 사용합니다.</p>
+              </header>
+              <div class="fields">
+                <div class="field">
+                  <label for="card-date">결제 일시 <span class="label-note">한국 시간</span></label>
+                  <input id="card-date" name="occurredAt" type="datetime-local" step="1" required>
+                </div>
+                <div class="field">
+                  <label for="card-industry">사용처 업종</label>
+                  <select id="card-industry" name="industry" required><option value="">업종을 선택하세요</option></select>
+                </div>
+                <div class="field">
+                  <label for="card-amount">결제 금액</label>
+                  <div class="amount-input">
+                    <input id="card-amount" name="amount" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="금액 입력" aria-describedby="card-amount-unit" required>
+                    <span id="card-amount-unit">원</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="card-payment">결제 수단</label>
+                  <select id="card-payment" name="paymentMethod" required disabled><option value="">업종을 먼저 선택하세요</option></select>
                 </div>
               </div>
+              <button type="submit" class="primary" disabled>판별하기</button>
             </div>
-            <p class="form-note">시연 카드와 선택한 업종의 예시 가맹점 이력을 사용합니다.</p>
-            <button type="submit" class="primary" disabled>판별하기</button>
           </fieldset>
         </form>
         <section class="result-panel" aria-labelledby="card-result-heading">
@@ -85,32 +89,36 @@
       </header>
       <div class="workbench">
         <form class="form-panel" id="bank-form">
-          <fieldset disabled>
-            <legend>이체 정보</legend>
-            <div class="fields">
-              <div class="field">
-                <label for="bank-date">이체 일시 <span class="label-note">한국 시간</span></label>
-                <input id="bank-date" name="occurredAt" type="datetime-local" step="1" aria-describedby="bank-date-range" required>
-                <p id="bank-date-range" class="field-note" hidden></p>
-              </div>
-              <div class="field">
-                <label for="bank-amount">이체 금액</label>
-                <div class="amount-input">
-                  <input id="bank-amount" name="amount" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="금액 입력" aria-describedby="bank-amount-unit" required>
-                  <span id="bank-amount-unit">원</span>
+          <fieldset aria-labelledby="bank-form-heading" disabled>
+            <div class="form-content">
+              <header class="form-heading">
+                <h2 id="bank-form-heading">이체 정보</h2>
+                <p>시연 송금 계좌와 선택한 수취처의 이력을 사용합니다.</p>
+              </header>
+              <div class="fields">
+                <div class="field">
+                  <label for="bank-date">이체 일시 <span class="label-note">한국 시간</span></label>
+                  <input id="bank-date" name="occurredAt" type="datetime-local" step="1" aria-describedby="bank-date-range" required>
+                  <p id="bank-date-range" class="field-note" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="bank-amount">이체 금액</label>
+                  <div class="amount-input">
+                    <input id="bank-amount" name="amount" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="금액 입력" aria-describedby="bank-amount-unit" required>
+                    <span id="bank-amount-unit">원</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="bank-method">이체 방식</label>
+                  <select id="bank-method" name="method" required><option value="">이체 방식을 선택하세요</option></select>
+                </div>
+                <div class="field">
+                  <label for="bank-recipient">수취처</label>
+                  <select id="bank-recipient" name="recipient" required><option value="">수취처를 선택하세요</option></select>
                 </div>
               </div>
-              <div class="field">
-                <label for="bank-method">이체 방식</label>
-                <select id="bank-method" name="method" required><option value="">이체 방식을 선택하세요</option></select>
-              </div>
-              <div class="field">
-                <label for="bank-recipient">수취처</label>
-                <select id="bank-recipient" name="recipient" required><option value="">수취처를 선택하세요</option></select>
-              </div>
+              <button type="submit" class="primary" disabled>판별하기</button>
             </div>
-            <p class="form-note">시연 송금 계좌와 선택한 수취처의 이력을 사용합니다.</p>
-            <button type="submit" class="primary" disabled>판별하기</button>
           </fieldset>
         </form>
         <section class="result-panel" aria-labelledby="bank-result-heading">

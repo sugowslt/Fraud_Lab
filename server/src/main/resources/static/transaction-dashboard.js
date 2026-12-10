@@ -213,7 +213,12 @@
       setOptions(state.form.elements.industry, catalog?.industries ?? [], "업종을 선택하세요");
       syncPayment(state);
     } else {
-      setOptions(state.form.elements.method, catalog?.methods ?? [], "이체 방식을 선택하세요");
+      const methodLabels = new Map([["internet", "ATM"], ["mobile", "인터넷 뱅킹"]]);
+      const methods = (catalog?.methods ?? []).map(option => ({
+        ...option,
+        label: methodLabels.get(option.id) ?? option.label,
+      }));
+      setOptions(state.form.elements.method, methods, "이체 방식을 선택하세요");
       setOptions(state.form.elements.recipient, catalog?.recipients ?? [], "수취처를 선택하세요", true);
       syncBankDates(state);
     }

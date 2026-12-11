@@ -19,8 +19,8 @@ Fraud Lab은 새 카드 결제와 계좌이체의 이상 징후를 찾는 웹 �
 Windows PowerShell, Python 3.14, JDK 17이 필요합니다. 첫 실행에는 Python 패키지와 Gradle 의존성을 내려받으므로 인터넷 연결이 필요합니다.
 
 ```powershell
-git clone https://github.com/sugowslt/transaction-anomaly-detection.git
-cd transaction-anomaly-detection
+git clone https://github.com/sugowslt/Fraud_Lab.git
+cd Fraud_Lab
 python scripts\run_demo.py
 ```
 

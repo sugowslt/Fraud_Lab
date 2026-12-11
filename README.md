@@ -4,13 +4,23 @@ Fraud Lab은 새 카드 결제와 계좌이체의 이상 징후를 찾는 웹 �
 
 **카드 결제**에서는 결제 일시·업종·금액을 입력하고, 시연용 결제수단을 확인합니다. **계좌이체**에서는 이체 일시·금액·방식·수취처를 입력합니다. 판별 결과에는 경보 여부, 모델 점수, 적용 기준, 검토 사유가 표시됩니다. **판별 이력**에서 거래를 다시 열면 당시 결과와 참조 이력을 확인할 수 있습니다.
 
+[로컬 실행](#실행) · [모델 검증 결과](#모델과-검증-결과) · [처리 구조](#처리-구조) · [공개 자료 범위](docs/publication-scope.md)
+
+| 바로 보고 싶은 것 | 확인할 수 있는 내용 |
+| --- | --- |
+| 계좌이체 시연 | 저장소에 포함된 HGB 모델로 이체를 입력하고 경보와 검토 사유를 확인합니다. |
+| 카드 결제 시연 | TabM을 사용합니다. 카드 모델과 시연 이력은 별도 패키지가 필요합니다. |
+| 결과 추적 | 판별 당시의 점수·기준·참조 이력을 저장하고 같은 화면에서 다시 조회할 수 있습니다. |
+
+> 합성 거래로 검증한 프로젝트입니다. 경보는 사람이 추가로 검토할 거래를 표시하며, 실제 금융사의 탐지 성능을 뜻하지 않습니다.
+
 ## 실행
 
 Windows PowerShell, Python 3.14, JDK 17이 필요합니다. 첫 실행에는 Python 패키지와 Gradle 의존성을 내려받으므로 인터넷 연결이 필요합니다.
 
 ```powershell
-git clone https://github.com/sugowslt/Fraud_Lab.git
-cd Fraud_Lab
+git clone https://github.com/sugowslt/transaction-anomaly-detection.git
+cd transaction-anomaly-detection
 python scripts\run_demo.py
 ```
 
